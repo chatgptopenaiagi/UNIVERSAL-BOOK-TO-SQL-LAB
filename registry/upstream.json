@@ -1,0 +1,830 @@
+[
+  {
+    "id": "docling",
+    "name": "Docling",
+    "repository": "https://github.com/docling-project/docling",
+    "website": "https://www.docling.ai",
+    "pypi": "docling",
+    "license": "MIT",
+    "formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "description": "Layout-aware document conversion",
+    "capabilities": [
+      "Layout-aware document conversion"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.717697+00:00",
+    "latest_verified": "2.159.0",
+    "upstream_evidence": [
+      "https://www.docling.ai",
+      "https://github.com/docling-project/docling",
+      "https://api.github.com/repos/docling-project/docling",
+      "https://github.com/docling-project/docling/releases/tag/v2.159.0",
+      "https://pypi.org/pypi/docling/json"
+    ],
+    "last_push": "2026-12-15T05:38:17Z",
+    "archived": false
+  },
+  {
+    "id": "ocrmypdf",
+    "name": "OCRmyPDF",
+    "repository": "https://github.com/ocrmypdf/OCRmyPDF",
+    "website": "https://ocrmypdf.readthedocs.io",
+    "pypi": "ocrmypdf",
+    "license": "MPL-2.0",
+    "formats": [
+      "pdf"
+    ],
+    "description": "Searchable PDF and OCR sidecar using Tesseract",
+    "capabilities": [
+      "Searchable PDF and OCR sidecar using Tesseract"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.721215+00:00",
+    "latest_verified": "17.15.1",
+    "upstream_evidence": [
+      "https://ocrmypdf.readthedocs.io",
+      "https://github.com/ocrmypdf/OCRmyPDF",
+      "https://api.github.com/repos/ocrmypdf/OCRmyPDF",
+      "https://github.com/ocrmypdf/OCRmyPDF/releases/tag/v17.15.1",
+      "https://pypi.org/pypi/ocrmypdf/json"
+    ],
+    "last_push": "2026-12-06T05:41:44Z",
+    "archived": false
+  },
+  {
+    "id": "tesseract",
+    "name": "Tesseract OCR",
+    "repository": "https://github.com/tesseract-ocr/tesseract",
+    "website": "https://tesseract-ocr.github.io",
+    "pypi": null,
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpg",
+      "jpeg",
+      "pdf"
+    ],
+    "description": "Page OCR and word confidence",
+    "capabilities": [
+      "Page OCR and word confidence"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.721721+00:00",
+    "latest_verified": "5.5.5",
+    "upstream_evidence": [
+      "https://tesseract-ocr.github.io",
+      "https://github.com/tesseract-ocr/tesseract",
+      "https://api.github.com/repos/tesseract-ocr/tesseract",
+      "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5"
+    ],
+    "last_push": "2026-12-14T13:37:54Z",
+    "archived": false
+  },
+  {
+    "id": "paddleocr",
+    "name": "PaddleOCR",
+    "repository": "https://github.com/PaddlePaddle/PaddleOCR",
+    "website": "https://www.paddleocr.ai",
+    "pypi": "paddleocr",
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpg",
+      "jpeg"
+    ],
+    "description": "Text detection and recognition",
+    "capabilities": [
+      "Text detection and recognition"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.725728+00:00",
+    "latest_verified": "3.8.0",
+    "upstream_evidence": [
+      "https://www.paddleocr.ai",
+      "https://github.com/PaddlePaddle/PaddleOCR",
+      "https://api.github.com/repos/PaddlePaddle/PaddleOCR",
+      "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0",
+      "https://pypi.org/pypi/paddleocr/json"
+    ],
+    "last_push": "2026-12-03T07:14:18Z",
+    "archived": false
+  },
+  {
+    "id": "pymupdf",
+    "name": "PyMuPDF",
+    "repository": "https://github.com/pymupdf/PyMuPDF",
+    "website": "https://pymupdf.readthedocs.io",
+    "pypi": "PyMuPDF",
+    "license": "AGPL-3.0",
+    "formats": [
+      "pdf",
+      "epub"
+    ],
+    "description": "Digital text extraction and rasterization",
+    "capabilities": [
+      "Digital text extraction and rasterization"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.726729+00:00",
+    "latest_verified": "2.2",
+    "upstream_evidence": [
+      "https://pymupdf.readthedocs.io",
+      "https://github.com/pymupdf/PyMuPDF",
+      "https://api.github.com/repos/pymupdf/PyMuPDF",
+      "https://github.com/pymupdf/PyMuPDF/releases/tag/2.2",
+      "https://pypi.org/pypi/PyMuPDF/json"
+    ],
+    "last_push": "2026-12-14T15:25:13Z",
+    "archived": false
+  },
+  {
+    "id": "calibre",
+    "name": "Calibre",
+    "repository": "https://github.com/kovidgoyal/calibre",
+    "website": "https://calibre-ebook.com",
+    "pypi": null,
+    "license": "GPL-3.0",
+    "formats": [
+      "epub",
+      "html",
+      "docx"
+    ],
+    "description": "E-book to plain text",
+    "capabilities": [
+      "E-book to plain text"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:50.708729+00:00",
+    "latest_verified": "v9.20.0",
+    "upstream_evidence": [
+      "https://calibre-ebook.com",
+      "https://github.com/kovidgoyal/calibre",
+      "https://api.github.com/repos/kovidgoyal/calibre",
+      "https://github.com/kovidgoyal/calibre/releases/tag/v9.20.0"
+    ],
+    "last_push": "2026-12-15T03:29:31Z",
+    "archived": false
+  },
+  {
+    "id": "pandoc",
+    "name": "Pandoc",
+    "repository": "https://github.com/jgm/pandoc",
+    "website": "https://pandoc.org",
+    "pypi": null,
+    "license": "GPL-2.0",
+    "formats": [
+      "html",
+      "docx",
+      "epub"
+    ],
+    "description": "Independent plain text rendering",
+    "capabilities": [
+      "Independent plain text rendering"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.278340+00:00",
+    "latest_verified": "3.14",
+    "upstream_evidence": [
+      "https://pandoc.org",
+      "https://github.com/jgm/pandoc",
+      "https://api.github.com/repos/jgm/pandoc",
+      "https://github.com/jgm/pandoc/releases/tag/3.14"
+    ],
+    "last_push": "2026-12-15T07:21:32Z",
+    "archived": false
+  },
+  {
+    "id": "markitdown",
+    "name": "MarkItDown",
+    "repository": "https://github.com/microsoft/markitdown",
+    "website": "https://github.com/microsoft/markitdown",
+    "pypi": "markitdown",
+    "license": "MIT",
+    "formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "description": "Document-to-Markdown conversion",
+    "capabilities": [
+      "Document-to-Markdown conversion"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.648472+00:00",
+    "latest_verified": "0.1.10",
+    "upstream_evidence": [
+      "https://github.com/microsoft/markitdown",
+      "https://github.com/microsoft/markitdown",
+      "https://api.github.com/repos/microsoft/markitdown",
+      "https://github.com/microsoft/markitdown/releases/tag/v0.1.10",
+      "https://pypi.org/pypi/markitdown/json"
+    ],
+    "last_push": "2026-12-14T08:12:46Z",
+    "archived": false
+  },
+  {
+    "id": "biblecompiler",
+    "name": "BibleCompiler",
+    "repository": "https://github.com/Freely-Given-org/BibleCompiler",
+    "website": "https://freely-given.org",
+    "pypi": null,
+    "license": "CC0-1.0",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Planned compiled Bible database",
+    "capabilities": [
+      "Planned compiled Bible database"
+    ],
+    "hardware": "CPU (design)",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.757162+00:00",
+    "latest_verified": "source c73c89213930",
+    "upstream_evidence": [
+      "https://freely-given.org",
+      "https://github.com/Freely-Given-org/BibleCompiler",
+      "https://api.github.com/repos/Freely-Given-org/BibleCompiler",
+      "https://github.com/Freely-Given-org/BibleCompiler/commit/c73c892139304553458a550a13f009a5c6e09064"
+    ],
+    "last_push": "2023-02-22T18:45:24Z",
+    "archived": false
+  },
+  {
+    "id": "u2o",
+    "name": "u2o",
+    "repository": "https://github.com/adyeths/u2o",
+    "website": "https://github.com/adyeths/u2o",
+    "pypi": null,
+    "license": "Unlicense",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM to OSIS",
+    "capabilities": [
+      "USFM to OSIS"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.757162+00:00",
+    "latest_verified": "0.7",
+    "upstream_evidence": [
+      "https://github.com/adyeths/u2o",
+      "https://github.com/adyeths/u2o",
+      "https://api.github.com/repos/adyeths/u2o",
+      "https://github.com/adyeths/u2o/releases/tag/0.7"
+    ],
+    "last_push": "2026-05-17T01:48:29Z",
+    "archived": false
+  },
+  {
+    "id": "bmc",
+    "name": "BibleMultiConverter",
+    "repository": "https://github.com/schierlm/BibleMultiConverter",
+    "website": "https://github.com/schierlm/BibleMultiConverter",
+    "pypi": null,
+    "license": "GPL-3.0",
+    "formats": [
+      "usfm",
+      "sfm",
+      "osis"
+    ],
+    "description": "Bible interchange and OSIS export",
+    "capabilities": [
+      "Bible interchange and OSIS export"
+    ],
+    "hardware": "CPU / JVM",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.255790+00:00",
+    "latest_verified": "v0.0.9",
+    "upstream_evidence": [
+      "https://github.com/schierlm/BibleMultiConverter",
+      "https://github.com/schierlm/BibleMultiConverter",
+      "https://api.github.com/repos/schierlm/BibleMultiConverter",
+      "https://github.com/schierlm/BibleMultiConverter/releases/tag/v0.0.9"
+    ],
+    "last_push": "2026-09-30T21:05:55Z",
+    "archived": false
+  },
+  {
+    "id": "haiola",
+    "name": "Haiola",
+    "repository": "https://github.com/kahunapule/haiola",
+    "website": "https://haiola.org",
+    "pypi": null,
+    "license": "GPL / LGPL components",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM to USFX publishing tools",
+    "capabilities": [
+      "USFM to USFX publishing tools"
+    ],
+    "hardware": "CPU / .NET",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.679588+00:00",
+    "latest_verified": "source 5df979cb8a31",
+    "upstream_evidence": [
+      "https://haiola.org",
+      "https://github.com/kahunapule/haiola",
+      "https://api.github.com/repos/kahunapule/haiola",
+      "https://github.com/kahunapule/haiola/commit/5df979cb8a315b5cfd7ee7828befc0219ca14e0d"
+    ],
+    "last_push": "2024-11-07T03:12:27Z",
+    "archived": false
+  },
+  {
+    "id": "usfmtools",
+    "name": "USFM-Tools",
+    "repository": "https://github.com/openenglishbible/USFM-Tools",
+    "website": "https://github.com/openenglishbible/USFM-Tools",
+    "pypi": null,
+    "license": "MIT",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM markup and typography lint",
+    "capabilities": [
+      "USFM markup and typography lint"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.846475+00:00",
+    "latest_verified": "source 91df2d6f75c2",
+    "upstream_evidence": [
+      "https://github.com/openenglishbible/USFM-Tools",
+      "https://github.com/openenglishbible/USFM-Tools",
+      "https://api.github.com/repos/openenglishbible/USFM-Tools",
+      "https://github.com/openenglishbible/USFM-Tools/commit/91df2d6f75c2468babcff3b55f3d459eeb6c2052"
+    ],
+    "last_push": "2026-07-24T07:06:31Z",
+    "archived": false
+  },
+  {
+    "id": "bibleome",
+    "name": "Bibleome",
+    "repository": "https://github.com/bibleome/bibleome",
+    "website": "https://bibleome.org",
+    "pypi": "bibleome",
+    "license": "Apache-2.0",
+    "formats": [
+      "usfm",
+      "osis"
+    ],
+    "description": "Translation-pack verse extraction",
+    "capabilities": [
+      "Translation-pack verse extraction"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.104714+00:00",
+    "latest_verified": "0.4.3",
+    "upstream_evidence": [
+      "https://bibleome.org",
+      "https://github.com/bibleome/bibleome",
+      "https://api.github.com/repos/bibleome/bibleome",
+      "https://github.com/bibleome/bibleome/releases/tag/v0.3.1",
+      "https://pypi.org/pypi/bibleome/json"
+    ],
+    "last_push": "2026-12-11T23:37:49Z",
+    "archived": false
+  },
+  {
+    "id": "sword",
+    "name": "CrossWire SWORD",
+    "repository": "https://crosswire.org/svn/sword/trunk/",
+    "website": "https://www.crosswire.org/sword/",
+    "pypi": null,
+    "license": "GPL-2.0",
+    "formats": [
+      "osis"
+    ],
+    "description": "Compile OSIS into an indexed SWORD module",
+    "capabilities": [
+      "Compile OSIS into an indexed SWORD module"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://www.crosswire.org/sword/",
+      "https://crosswire.org/svn/sword/trunk/"
+    ]
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite + FTS5",
+    "repository": "https://sqlite.org/src/",
+    "website": "https://sqlite.org",
+    "pypi": null,
+    "license": "Public domain",
+    "formats": [
+      "sqlite",
+      "db"
+    ],
+    "description": "Integrity, full text search, offline reads",
+    "capabilities": [
+      "Integrity, full text search, offline reads"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://sqlite.org",
+      "https://sqlite.org/src/"
+    ]
+  },
+  {
+    "id": "paperless",
+    "name": "Paperless-ngx",
+    "repository": "https://github.com/paperless-ngx/paperless-ngx",
+    "website": "https://docs.paperless-ngx.com",
+    "pypi": null,
+    "license": "GPL-3.0",
+    "formats": [
+      "json"
+    ],
+    "description": "Fetch an existing local document transcription via REST",
+    "capabilities": [
+      "Fetch an existing local document transcription via REST"
+    ],
+    "hardware": "CPU / optional external OCR",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": "v3.6.1",
+    "upstream_evidence": [
+      "https://docs.paperless-ngx.com",
+      "https://github.com/paperless-ngx/paperless-ngx",
+      "https://api.github.com/repos/paperless-ngx/paperless-ngx",
+      "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1"
+    ],
+    "last_push": "2026-12-15T07:36:54Z",
+    "archived": false
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL",
+    "repository": "https://git.postgresql.org/gitweb/?p=postgresql.git",
+    "website": "https://www.postgresql.org",
+    "pypi": null,
+    "license": "PostgreSQL",
+    "formats": [
+      "sql",
+      "dump"
+    ],
+    "description": "Install universal schema and verify native archives",
+    "capabilities": [
+      "Install universal schema and verify native archives"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.191372+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://www.postgresql.org",
+      "https://git.postgresql.org/gitweb/?p=postgresql.git"
+    ]
+  },
+  {
+    "id": "piper",
+    "name": "Piper Neural TTS",
+    "repository": "https://github.com/OHF-Voice/piper1-gpl",
+    "website": "https://github.com/OHF-Voice/piper1-gpl",
+    "pypi": "piper-tts",
+    "license": "GPL-3.0",
+    "formats": [
+      "txt"
+    ],
+    "description": "Generate offline narration with a separately licensed local voice",
+    "capabilities": [
+      "Generate offline narration with a separately licensed local voice"
+    ],
+    "hardware": "CPU / ONNX",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.191372+00:00",
+    "latest_verified": "1.9.1",
+    "upstream_evidence": [
+      "https://github.com/OHF-Voice/piper1-gpl",
+      "https://github.com/OHF-Voice/piper1-gpl",
+      "https://api.github.com/repos/OHF-Voice/piper1-gpl",
+      "https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.9.1",
+      "https://pypi.org/pypi/piper-tts/json"
+    ],
+    "last_push": "2026-12-14T16:22:40Z",
+    "archived": false
+  },
+  {
+    "id": "easyocr",
+    "name": "EasyOCR",
+    "repository": "https://github.com/JaidedAI/EasyOCR",
+    "website": "https://github.com/JaidedAI/EasyOCR",
+    "pypi": "easyocr",
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpeg",
+      "jpg"
+    ],
+    "description": "Neural text detection and reading order",
+    "capabilities": [
+      "Neural text detection and reading order"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:54.134354+00:00",
+    "latest_verified": "1.7.2",
+    "upstream_evidence": [
+      "https://github.com/JaidedAI/EasyOCR",
+      "https://github.com/JaidedAI/EasyOCR",
+      "https://api.github.com/repos/JaidedAI/EasyOCR",
+      "https://github.com/JaidedAI/EasyOCR/releases/tag/v1.7.2",
+      "https://pypi.org/pypi/easyocr/json"
+    ],
+    "last_push": "2026-11-13T00:06:56Z",
+    "archived": false
+  },
+  {
+    "id": "ebible",
+    "name": "BibleNLP/eBible",
+    "repository": "https://github.com/BibleNLP/ebible",
+    "website": "https://github.com/BibleNLP/ebible",
+    "pypi": null,
+    "license": "per-edition",
+    "formats": [
+      "txt"
+    ],
+    "description": "Parallel verse corpus and inventories",
+    "capabilities": [
+      "Parallel verse corpus and inventories"
+    ],
+    "hardware": "data",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.313707+00:00",
+    "latest_verified": "v1.0.2",
+    "upstream_evidence": [
+      "https://github.com/BibleNLP/ebible",
+      "https://github.com/BibleNLP/ebible",
+      "https://api.github.com/repos/BibleNLP/ebible",
+      "https://github.com/BibleNLP/ebible/releases/tag/v1.0.2"
+    ],
+    "last_push": "2026-11-14T05:02:13Z",
+    "archived": false
+  },
+  {
+    "id": "bibleorgsys",
+    "name": "BibleOrgSys",
+    "repository": "https://github.com/Freely-Given-org/BibleOrgSys",
+    "website": "https://freely-given.org",
+    "pypi": "BibleOrgSys",
+    "license": "MPL-2.0",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Bible format processing and validation",
+    "capabilities": [
+      "Bible format processing and validation"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.314707+00:00",
+    "latest_verified": "0.0.20",
+    "upstream_evidence": [
+      "https://freely-given.org",
+      "https://github.com/Freely-Given-org/BibleOrgSys",
+      "https://api.github.com/repos/Freely-Given-org/BibleOrgSys",
+      "https://github.com/Freely-Given-org/BibleOrgSys/releases/tag/v0.44",
+      "https://pypi.org/pypi/BibleOrgSys/json"
+    ],
+    "last_push": "2026-12-15T07:12:08Z",
+    "archived": false
+  },
+  {
+    "id": "usfmgrammar",
+    "name": "usfm-grammar",
+    "repository": "https://github.com/Bridgeconn/usfm-grammar",
+    "website": "https://usfmgrammar.vachanengine.org",
+    "pypi": "usfm-grammar",
+    "license": "MIT",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM grammar and USJ tree",
+    "capabilities": [
+      "USFM grammar and USJ tree"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.539238+00:00",
+    "latest_verified": "3.2.3",
+    "upstream_evidence": [
+      "https://usfmgrammar.vachanengine.org",
+      "https://github.com/Bridgeconn/usfm-grammar",
+      "https://api.github.com/repos/Bridgeconn/usfm-grammar",
+      "https://github.com/Bridgeconn/usfm-grammar/releases/tag/v3.2.3",
+      "https://pypi.org/pypi/usfm-grammar/json"
+    ],
+    "last_push": "2026-12-05T00:55:42Z",
+    "archived": false
+  },
+  {
+    "id": "usfm3",
+    "name": "usfm3",
+    "repository": "https://github.com/jcuenod/usfm3",
+    "website": "https://pypi.org/project/usfm3/",
+    "pypi": "usfm3",
+    "license": "MIT",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Rust-backed USFM parser and native verse map",
+    "capabilities": [
+      "USFM diagnostics and verse extraction"
+    ],
+    "hardware": "CPU / Rust",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.546751+00:00",
+    "latest_verified": "0.3.2",
+    "upstream_evidence": [
+      "https://pypi.org/project/usfm3/",
+      "https://github.com/jcuenod/usfm3",
+      "https://api.github.com/repos/jcuenod/usfm3",
+      "https://github.com/jcuenod/usfm3/releases/tag/v0.3.2",
+      "https://pypi.org/pypi/usfm3/json"
+    ],
+    "last_push": "2026-11-02T16:03:05Z",
+    "archived": false
+  },
+  {
+    "id": "umi",
+    "name": "Umi-OCR",
+    "repository": "https://github.com/hiroi-sora/Umi-OCR",
+    "website": "https://github.com/hiroi-sora/Umi-OCR",
+    "pypi": null,
+    "license": "MIT",
+    "formats": [
+      "png"
+    ],
+    "description": "Desktop OCR client with local HTTP API",
+    "capabilities": [
+      "Desktop OCR client with local HTTP API"
+    ],
+    "hardware": "CPU / backend dependent",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.209021+00:00",
+    "latest_verified": "v2.1.5",
+    "upstream_evidence": [
+      "https://github.com/hiroi-sora/Umi-OCR",
+      "https://github.com/hiroi-sora/Umi-OCR",
+      "https://api.github.com/repos/hiroi-sora/Umi-OCR",
+      "https://github.com/hiroi-sora/Umi-OCR/releases/tag/v2.1.5"
+    ],
+    "last_push": "2025-11-20T14:58:13Z",
+    "archived": false
+  },
+  {
+    "id": "sqlserver",
+    "name": "Microsoft SQL Server 2022",
+    "repository": "https://learn.microsoft.com/sql/",
+    "website": "https://www.microsoft.com/sql-server",
+    "pypi": null,
+    "license": "Proprietary; optional existing export target",
+    "formats": [
+      "sql",
+      "bak"
+    ],
+    "description": "Install scripts and verify native backups",
+    "capabilities": [
+      "Install scripts and verify native backups"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.405439+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://www.microsoft.com/sql-server",
+      "https://learn.microsoft.com/sql/"
+    ]
+  },
+  {
+    "id": "qwen",
+    "name": "Local Qwen models",
+    "repository": "https://github.com/QwenLM/Qwen3",
+    "website": "https://qwenlm.github.io",
+    "pypi": null,
+    "license": "per-model",
+    "formats": [
+      "txt"
+    ],
+    "description": "Generate separate correction proposals",
+    "capabilities": [
+      "Generate separate correction proposals"
+    ],
+    "hardware": "CPU / GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.405439+00:00",
+    "latest_verified": "source 7a2f61ffc7a2",
+    "upstream_evidence": [
+      "https://qwenlm.github.io",
+      "https://github.com/QwenLM/Qwen3",
+      "https://api.github.com/repos/QwenLM/Qwen3",
+      "https://github.com/QwenLM/Qwen3/commit/7a2f61ffc7a20d47efcd2bf97f6f2bf52729042e"
+    ],
+    "last_push": "2026-01-09T03:05:47Z",
+    "archived": false
+  },
+  {
+    "id": "onnx",
+    "name": "ONNX Runtime",
+    "repository": "https://github.com/microsoft/onnxruntime",
+    "website": "https://onnxruntime.ai",
+    "pypi": "onnxruntime",
+    "license": "MIT",
+    "formats": [
+      "onnx"
+    ],
+    "description": "Local inference providers for voice and recognition",
+    "capabilities": [
+      "Local inference providers for voice and recognition"
+    ],
+    "hardware": "CPU / GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.519117+00:00",
+    "latest_verified": "1.32.0",
+    "upstream_evidence": [
+      "https://onnxruntime.ai",
+      "https://github.com/microsoft/onnxruntime",
+      "https://api.github.com/repos/microsoft/onnxruntime",
+      "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0",
+      "https://pypi.org/pypi/onnxruntime/json"
+    ],
+    "last_push": "2026-12-15T06:06:41Z",
+    "archived": false
+  },
+  {
+    "id": "cuda",
+    "name": "CUDA infrastructure",
+    "repository": "https://developer.nvidia.com/cuda-toolkit",
+    "website": "https://developer.nvidia.com/cuda-toolkit",
+    "pypi": null,
+    "license": "Proprietary; optional existing runtime",
+    "formats": [
+      "onnx"
+    ],
+    "description": "Accelerator availability",
+    "capabilities": [
+      "Accelerator availability"
+    ],
+    "hardware": "GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.692963+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://developer.nvidia.com/cuda-toolkit",
+      "https://developer.nvidia.com/cuda-toolkit"
+    ]
+  },
+  {
+    "id": "reader",
+    "name": "Free Bible Reader",
+    "repository": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "website": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "pypi": null,
+    "license": "see repository",
+    "formats": [
+      "sqlite"
+    ],
+    "description": "Inspect, import and search reader packages",
+    "capabilities": [
+      "Inspect, import and search reader packages"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.692963+00:00",
+    "latest_verified": "v0.3.3",
+    "upstream_evidence": [
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+      "https://api.github.com/repos/chatgptopenaiagi/Free-Bible-Reader",
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader/releases/tag/v0.3.3"
+    ],
+    "last_push": "2026-12-14T10:45:54Z",
+    "archived": false
+  }
+]

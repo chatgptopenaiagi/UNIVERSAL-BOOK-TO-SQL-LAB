@@ -1,0 +1,205 @@
+[
+  {
+    "repo": "docling-project/docling",
+    "commit": "64898c1d6c4bb0ce3ad0afb79469b9d8cf1ef715",
+    "source": "https://github.com/docling-project/docling",
+    "license_file": "https://github.com/docling-project/docling/blob/main/LICENSE",
+    "readme": "https://github.com/docling-project/docling/blob/64898c1d6c4bb0ce3ad0afb79469b9d8cf1ef715/README.md"
+  },
+  {
+    "repo": "ocrmypdf/OCRmyPDF",
+    "commit": "208b91959a73bb11ffd5d3203df507bb8487787a",
+    "source": "https://github.com/ocrmypdf/OCRmyPDF",
+    "license_file": "https://github.com/ocrmypdf/OCRmyPDF/blob/main/LICENSE",
+    "readme": "https://github.com/ocrmypdf/OCRmyPDF/blob/208b91959a73bb11ffd5d3203df507bb8487787a/README.md"
+  },
+  {
+    "repo": "tesseract-ocr/tesseract",
+    "commit": "edf18e3da00c9c089282d959ef72f8e767424ada",
+    "source": "https://github.com/tesseract-ocr/tesseract",
+    "license_file": "https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE",
+    "readme": "https://github.com/tesseract-ocr/tesseract/blob/edf18e3da00c9c089282d959ef72f8e767424ada/README.md"
+  },
+  {
+    "repo": "PaddlePaddle/PaddleOCR",
+    "commit": "5cf92330404ea5860077b488557bdce2268e980e",
+    "source": "https://github.com/PaddlePaddle/PaddleOCR",
+    "license_file": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE",
+    "readme": "https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/README.md"
+  },
+  {
+    "repo": "pymupdf/PyMuPDF",
+    "commit": "356f96046a79c1feb3c46e9eba8fdedc6c23d45a",
+    "source": "https://github.com/pymupdf/PyMuPDF",
+    "license_file": "https://github.com/pymupdf/PyMuPDF/blob/356f96046a79c1feb3c46e9eba8fdedc6c23d45a/COPYING",
+    "readme": "https://github.com/pymupdf/PyMuPDF/blob/356f96046a79c1feb3c46e9eba8fdedc6c23d45a/README.md"
+  },
+  {
+    "repo": "kovidgoyal/calibre",
+    "commit": "9c5dd33ed2e1c15de86e53ea20e24346f81a454f",
+    "source": "https://github.com/kovidgoyal/calibre",
+    "license_file": "https://github.com/kovidgoyal/calibre/blob/master/LICENSE",
+    "readme": "https://github.com/kovidgoyal/calibre/blob/9c5dd33ed2e1c15de86e53ea20e24346f81a454f/README.md"
+  },
+  {
+    "repo": "jgm/pandoc",
+    "commit": "531bc7a0e299f36f313951c94a7c8f8f8be1ffd9",
+    "source": "https://github.com/jgm/pandoc",
+    "license_file": "https://github.com/jgm/pandoc/blob/531bc7a0e299f36f313951c94a7c8f8f8be1ffd9/COPYING.md",
+    "readme": "https://github.com/jgm/pandoc/blob/531bc7a0e299f36f313951c94a7c8f8f8be1ffd9/README.md"
+  },
+  {
+    "repo": "microsoft/markitdown",
+    "commit": "3ad018d01cdd2227f8e0942c18b199df547503b5",
+    "source": "https://github.com/microsoft/markitdown",
+    "license_file": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+    "readme": "https://github.com/microsoft/markitdown/blob/3ad018d01cdd2227f8e0942c18b199df547503b5/README.md"
+  },
+  {
+    "repo": "Freely-Given-org/BibleCompiler",
+    "commit": "c73c892139304553458a550a13f009a5c6e09064",
+    "source": "https://github.com/Freely-Given-org/BibleCompiler",
+    "license_file": "https://github.com/Freely-Given-org/BibleCompiler/blob/main/LICENSE",
+    "readme": "https://github.com/Freely-Given-org/BibleCompiler/blob/c73c892139304553458a550a13f009a5c6e09064/README.md"
+  },
+  {
+    "repo": "adyeths/u2o",
+    "commit": "dde28bc545e8d8697fa5496c243187847ec55d31",
+    "source": "https://github.com/adyeths/u2o",
+    "license_file": null,
+    "readme": "https://github.com/adyeths/u2o/blob/dde28bc545e8d8697fa5496c243187847ec55d31/README.md"
+  },
+  {
+    "repo": "schierlm/BibleMultiConverter",
+    "commit": "f6a0647bc330dd7db556f25ec59167f93ea84842",
+    "source": "https://github.com/schierlm/BibleMultiConverter",
+    "license_file": "https://github.com/schierlm/BibleMultiConverter/blob/master/LICENSE",
+    "readme": "https://github.com/schierlm/BibleMultiConverter/blob/f6a0647bc330dd7db556f25ec59167f93ea84842/README.md"
+  },
+  {
+    "repo": "Bible-Translation-Tools/usfm-tools",
+    "commit": "d6218ef0ce6d3026d95b237cdf079c5eff1222f0",
+    "source": "https://github.com/Bible-Translation-Tools/usfm-tools",
+    "license_file": null,
+    "readme": "https://github.com/Bible-Translation-Tools/usfm-tools/blob/d6218ef0ce6d3026d95b237cdf079c5eff1222f0/README.md"
+  },
+  {
+    "repo": "bibleome/bibleome",
+    "commit": "4ddc67fd3a841b0b88f88533b414aa305da60952",
+    "source": "https://github.com/bibleome/bibleome",
+    "license_file": "https://github.com/bibleome/bibleome/blob/main/LICENSE",
+    "readme": "https://github.com/bibleome/bibleome/blob/4ddc67fd3a841b0b88f88533b414aa305da60952/README.md"
+  },
+  {
+    "repo": "paperless-ngx/paperless-ngx",
+    "commit": "8e58b089d9f1b1e63afb0fca1d8413e0ae6626d1",
+    "source": "https://github.com/paperless-ngx/paperless-ngx",
+    "license_file": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE",
+    "readme": "https://github.com/paperless-ngx/paperless-ngx/blob/8e58b089d9f1b1e63afb0fca1d8413e0ae6626d1/README.md"
+  },
+  {
+    "repo": "OHF-Voice/piper1-gpl",
+    "commit": "a85b5ac49f269232d76b64c112ac993797dd0509",
+    "source": "https://github.com/OHF-Voice/piper1-gpl",
+    "license_file": "https://github.com/OHF-Voice/piper1-gpl/blob/a85b5ac49f269232d76b64c112ac993797dd0509/COPYING",
+    "readme": "https://github.com/OHF-Voice/piper1-gpl/blob/a85b5ac49f269232d76b64c112ac993797dd0509/README.md"
+  },
+  {
+    "repo": "JaidedAI/EasyOCR",
+    "commit": "2f77e2e8125d666af859a57d49014731ecbf40c6",
+    "source": "https://github.com/JaidedAI/EasyOCR",
+    "license_file": "https://github.com/JaidedAI/EasyOCR/blob/master/LICENSE",
+    "readme": "https://github.com/JaidedAI/EasyOCR/blob/2f77e2e8125d666af859a57d49014731ecbf40c6/README.md"
+  },
+  {
+    "repo": "hiroi-sora/Umi-OCR",
+    "commit": "83173efc4f4453b41223ea96d63d44534bf0505c",
+    "source": "https://github.com/hiroi-sora/Umi-OCR",
+    "license_file": "https://github.com/hiroi-sora/Umi-OCR/blob/main/LICENSE",
+    "readme": "https://github.com/hiroi-sora/Umi-OCR/blob/83173efc4f4453b41223ea96d63d44534bf0505c/README.md"
+  },
+  {
+    "repo": "Bridgeconn/usfm-grammar",
+    "commit": "9dbe7532e64f81ea8ad5c31f35365b9ed6524cd8",
+    "source": "https://github.com/Bridgeconn/usfm-grammar",
+    "license_file": "https://github.com/Bridgeconn/usfm-grammar/blob/master/LICENSE",
+    "readme": "https://github.com/Bridgeconn/usfm-grammar/blob/9dbe7532e64f81ea8ad5c31f35365b9ed6524cd8/README.md"
+  },
+  {
+    "repo": "Freely-Given-org/BibleOrgSys",
+    "commit": "1b33abd2f604c9b6c8d88e6aadad4e1bf7092869",
+    "source": "https://github.com/Freely-Given-org/BibleOrgSys",
+    "license_file": "https://github.com/Freely-Given-org/BibleOrgSys/blob/main/LICENSE",
+    "readme": "https://github.com/Freely-Given-org/BibleOrgSys/blob/1b33abd2f604c9b6c8d88e6aadad4e1bf7092869/README.md"
+  },
+  {
+    "repo": "BibleNLP/ebible",
+    "commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+    "source": "https://github.com/BibleNLP/ebible",
+    "license_file": "https://github.com/BibleNLP/ebible/blob/main/LICENSE",
+    "readme": "https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/README.md"
+  },
+  {
+    "repo": "getbible/librarian",
+    "commit": "5697ff01062fb3754c6ad75a6bdb98b02b90f638",
+    "source": "https://github.com/getbible/librarian",
+    "license_file": "https://github.com/getbible/librarian/blob/master/LICENSE",
+    "readme": "https://github.com/getbible/librarian/blob/5697ff01062fb3754c6ad75a6bdb98b02b90f638/README.md"
+  },
+  {
+    "repo": "scrollmapper/bible_databases",
+    "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+    "source": "https://github.com/scrollmapper/bible_databases",
+    "license_file": "https://github.com/scrollmapper/bible_databases/blob/master/LICENSE",
+    "readme": "https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/README.md"
+  },
+  {
+    "repo": "HelloAOLab/bible-api",
+    "commit": "c1da4d31470287e58728968625f712dc4e9af5e9",
+    "source": "https://github.com/HelloAOLab/bible-api",
+    "license_file": "https://github.com/HelloAOLab/bible-api/blob/main/LICENSE",
+    "readme": "https://github.com/HelloAOLab/bible-api/blob/c1da4d31470287e58728968625f712dc4e9af5e9/README.md"
+  },
+  {
+    "repo": "python-openxml/python-docx",
+    "commit": "e45454602b53e8e572b179ccf1c91093ec9f4ed7",
+    "source": "https://github.com/python-openxml/python-docx",
+    "license_file": "https://github.com/python-openxml/python-docx/blob/master/LICENSE",
+    "readme": "https://github.com/python-openxml/python-docx/blob/e45454602b53e8e572b179ccf1c91093ec9f4ed7/README.md"
+  },
+  {
+    "repo": "tiran/defusedxml",
+    "commit": "c7445887f5e1bcea470a16f61369d29870cfcfe1",
+    "source": "https://github.com/tiran/defusedxml",
+    "license_file": "https://github.com/tiran/defusedxml/blob/main/LICENSE",
+    "readme": "https://github.com/tiran/defusedxml/blob/c7445887f5e1bcea470a16f61369d29870cfcfe1/README.md"
+  },
+  {
+    "repo": "pypdfium2-team/pypdfium2",
+    "commit": "131befeb2768dae459dfc900ceace5f14dd92a86",
+    "source": "https://github.com/pypdfium2-team/pypdfium2",
+    "license_file": null,
+    "readme": "https://github.com/pypdfium2-team/pypdfium2/blob/131befeb2768dae459dfc900ceace5f14dd92a86/README.md"
+  },
+  {
+    "repo": "postgres/postgres",
+    "commit": "63ff11a408febbc7c8a835bddbb2af2d07cac8f0",
+    "source": "https://github.com/postgres/postgres",
+    "license_file": "https://github.com/postgres/postgres/blob/63ff11a408febbc7c8a835bddbb2af2d07cac8f0/COPYRIGHT",
+    "readme": "https://github.com/postgres/postgres/blob/63ff11a408febbc7c8a835bddbb2af2d07cac8f0/README.md"
+  },
+  {
+    "repo": "sqlite/sqlite",
+    "commit": "955b13ca6dedb8196fcd568ae742155caf67f8f0",
+    "source": "https://github.com/sqlite/sqlite",
+    "license_file": "https://github.com/sqlite/sqlite/blob/955b13ca6dedb8196fcd568ae742155caf67f8f0/LICENSE.md",
+    "readme": "https://github.com/sqlite/sqlite/blob/955b13ca6dedb8196fcd568ae742155caf67f8f0/README.md"
+  },
+  {
+    "repo": "openenglishbible/USFM-Tools",
+    "commit": "91df2d6f75c2468babcff3b55f3d459eeb6c2052",
+    "source": "https://github.com/openenglishbible/USFM-Tools",
+    "license_file": null,
+    "readme": null
+  }
+]

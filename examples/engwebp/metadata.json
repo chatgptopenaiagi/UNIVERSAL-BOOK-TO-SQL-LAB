@@ -1,0 +1,14 @@
+{
+  "id": "engwebp",
+  "title": "World English Bible, Protestant Edition",
+  "work": "World English Bible",
+  "language": "en",
+  "genre": "Bible",
+  "source": "https://ebible.org/Scriptures/engwebp_vpl.zip",
+  "license": {
+    "name": "Public domain",
+    "redistribution": "allowed",
+    "evidence": "https://ebible.org/Scriptures/details.php?id=engwebp",
+    "notice": "eBible.org dedicates the text to the public domain. World English Bible is its trademark. A revision of the actual text must use a different name."
+  }
+}

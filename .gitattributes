@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.sql text eol=lf
+*.sha256 text eol=lf
+*.zip binary
+*.pdf binary
+*.sqlite binary

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-book-to-sql-lab"
+version = "0.1.0"
+description = "Preserve, structure and verify books for offline readers and SQL servers"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["defusedxml>=0.7,<1", "beautifulsoup4>=4.12,<5", "reportlab>=4,<5", "PyMuPDF>=1.24,<2", "langid>=1.1.6,<2", "psutil>=5.9", "rapidfuzz>=3"]
+
+[project.optional-dependencies]
+usfm = ["usfm-grammar>=3.1,<4"]
+sword = ["pysword==0.2.8"]
+test = ["pytest>=8", "pillow>=10"]
+
+[project.scripts]
+booklab = "booklab.cli:main"
+ubsl = "booklab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["booklab*"]
+
+[tool.setuptools.package-data]
+booklab = ["*.sql"]
+
+[tool.setuptools.data-files]
+"share/universal-book-to-sql-lab" = ["registry/*.json"]

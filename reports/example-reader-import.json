@@ -1,0 +1,24 @@
+{
+  "kind": "host runtime using Free Bible Reader source",
+  "edition": "engwebp",
+  "reader_source_kind": "reader-package",
+  "preview": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31103
+  },
+  "before": {
+    "rows": 31103,
+    "sha256": "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8"
+  },
+  "after": {
+    "rows": 31103,
+    "sha256": "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8"
+  },
+  "offline_search": {
+    "word": "the",
+    "hits": 23906
+  },
+  "reopened_chapter_rows": 31,
+  "personal_library_user_version": 0
+}

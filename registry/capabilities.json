@@ -1,0 +1,380 @@
+[
+  {
+    "instrument": "Windows",
+    "availability": "VERIFIED",
+    "verification_command": "platform.win32_edition / platform.version",
+    "exit_code": 0,
+    "functional_test": "Windows Professional build 10.0.29716 [AMD64]",
+    "location": null,
+    "license": "Proprietary"
+  },
+  {
+    "instrument": "Python",
+    "availability": "VERIFIED",
+    "verification_command": "sys.version / sys.prefix != sys.base_prefix",
+    "exit_code": 0,
+    "functional_test": "3.12.14, isolated environment=True",
+    "location": null,
+    "license": "PSF-2.0"
+  },
+  {
+    "instrument": "SQLite and FTS5",
+    "availability": "VERIFIED",
+    "verification_command": "CREATE VIRTUAL TABLE / MATCH",
+    "exit_code": 0,
+    "functional_test": "SQLite 3.53.1; folded Romanian search passed",
+    "location": null,
+    "license": "Public domain"
+  },
+  {
+    "instrument": "PowerShell",
+    "availability": "PARTIAL",
+    "verification_command": "pwsh.exe -NoLogo -NoProfile -Command $PSVersionTable.PSVersion.ToString()",
+    "exit_code": 0,
+    "functional_test": "7.6.9",
+    "location": "pwsh.exe",
+    "license": "MIT"
+  },
+  {
+    "instrument": "Git",
+    "availability": "PARTIAL",
+    "verification_command": "git.EXE --version",
+    "exit_code": 0,
+    "functional_test": "git version 2.56.1.windows.1",
+    "location": "git.EXE",
+    "license": "GPL-2.0-only"
+  },
+  {
+    "instrument": "GitHub CLI",
+    "availability": "PARTIAL",
+    "verification_command": "gh.EXE --version",
+    "exit_code": 0,
+    "functional_test": "gh version 2.106.1 (2026-12-04) https://github.com/cli/cli/releases/tag/v2.106.1",
+    "location": "gh.EXE",
+    "license": "MIT"
+  },
+  {
+    "instrument": "Visual Studio",
+    "availability": "PARTIAL",
+    "verification_command": "vswhere.exe -latest -property installationVersion",
+    "exit_code": 0,
+    "functional_test": "18.12.12430.321",
+    "location": "vswhere.exe",
+    "license": "vendor terms"
+  },
+  {
+    "instrument": "MSVC",
+    "availability": "PARTIAL",
+    "verification_command": "cl.exe /?",
+    "exit_code": 0,
+    "functional_test": "C/C++ COMPILER OPTIONS -OPTIMIZATION- /O1 maximum optimizations (favor space) /O2 maximum optimizations (favor speed) /Ob<n> inline expansion (default n=0)   /Od disable optimizations (default) /Og enable globa",
+    "location": "cl.exe",
+    "license": "Proprietary"
+  },
+  {
+    "instrument": "CMake",
+    "availability": "PARTIAL",
+    "verification_command": "cmake.exe --version",
+    "exit_code": 0,
+    "functional_test": "cmake version 4.3.1-msvc1 CMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "location": "cmake.exe",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "instrument": "Ninja",
+    "availability": "PARTIAL",
+    "verification_command": "ninja.exe --version",
+    "exit_code": 0,
+    "functional_test": "1.13.2",
+    "location": "ninja.exe",
+    "license": "Apache-2.0"
+  },
+  {
+    "instrument": ".NET SDK",
+    "availability": "PARTIAL",
+    "verification_command": "dotnet.EXE --list-sdks",
+    "exit_code": 0,
+    "functional_test": "8.0.428 [C:\\Program Files\\dotnet\\sdk] 10.0.401 [C:\\Program Files\\dotnet\\sdk] 11.0.100-preview.6.26359.118 [C:\\Program Files\\dotnet\\sdk] 11.0.100 [C:\\Program Files\\dotnet\\sdk] 11.0.101 [C:\\Program Files\\dotnet\\s",
+    "location": "dotnet.EXE",
+    "license": "MIT and component notices"
+  },
+  {
+    "instrument": "Rust",
+    "availability": "UNAVAILABLE",
+    "verification_command": "rustc --version",
+    "exit_code": null,
+    "functional_test": "Executable not located",
+    "location": null,
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "instrument": "Cargo",
+    "availability": "UNAVAILABLE",
+    "verification_command": "cargo --version",
+    "exit_code": null,
+    "functional_test": "Executable not located",
+    "location": null,
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "instrument": "Java",
+    "availability": "PARTIAL",
+    "verification_command": "java.exe -version",
+    "exit_code": 0,
+    "functional_test": "openjdk version \"21.0.13.1\" 2026-11-17 LTS OpenJDK Runtime Environment Microsoft-16059585 (build 21.0.13.1+2-LTS) OpenJDK 64-Bit Server VM Microsoft-16059585 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "location": "java.exe",
+    "license": "GPL-2.0 with Classpath exception"
+  },
+  {
+    "instrument": "Kotlin",
+    "availability": "UNAVAILABLE",
+    "verification_command": "kotlinc -version",
+    "exit_code": null,
+    "functional_test": "Executable not located",
+    "location": null,
+    "license": "Apache-2.0"
+  },
+  {
+    "instrument": "Dart",
+    "availability": "PARTIAL",
+    "verification_command": "dart.exe --version",
+    "exit_code": 0,
+    "functional_test": "Dart SDK version: 3.14.2 (stable) (Tue Dec 1 00:07:37 2026 -0800) on \"windows_x64\"",
+    "location": "dart.exe",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "instrument": "Flutter",
+    "availability": "FAILED",
+    "verification_command": "flutter.BAT --version --suppress-analytics",
+    "exit_code": null,
+    "functional_test": "TimeoutExpired",
+    "location": null,
+    "license": "BSD-3-Clause"
+  },
+  {
+    "instrument": "Gradle",
+    "availability": "UNAVAILABLE",
+    "verification_command": "gradle --version",
+    "exit_code": null,
+    "functional_test": "Executable not located",
+    "location": null,
+    "license": "Apache-2.0"
+  },
+  {
+    "instrument": "ADB",
+    "availability": "PARTIAL",
+    "verification_command": "adb.exe version",
+    "exit_code": 0,
+    "functional_test": "Android Debug Bridge version 1.0.41 Version 37.0.3-16887417 Installed as %USERPROFILE%\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe Running on Windows 10.0.29716",
+    "location": "adb.exe",
+    "license": "Android SDK tools terms"
+  },
+  {
+    "instrument": "Android emulator",
+    "availability": "PARTIAL",
+    "verification_command": "emulator.exe -version",
+    "exit_code": 0,
+    "functional_test": "Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A) Copyright (C) 2006-2024 The Android Open Source Project and many others. This program is a derivative of the QEMU CPU emulator (www.qemu.org). Thi",
+    "location": "emulator.exe",
+    "license": "Android SDK tools terms"
+  },
+  {
+    "instrument": "PostgreSQL client",
+    "availability": "PARTIAL",
+    "verification_command": "psql.exe --version",
+    "exit_code": 0,
+    "functional_test": "psql (PostgreSQL) 18.6",
+    "location": "psql.exe",
+    "license": "PostgreSQL"
+  },
+  {
+    "instrument": "PostgreSQL backup",
+    "availability": "PARTIAL",
+    "verification_command": "pg_dump.exe --version",
+    "exit_code": 0,
+    "functional_test": "pg_dump (PostgreSQL) 18.6",
+    "location": "pg_dump.exe",
+    "license": "PostgreSQL"
+  },
+  {
+    "instrument": "PostgreSQL readiness",
+    "availability": "PARTIAL",
+    "verification_command": "pg_isready.exe -h 127.0.0.1 -t 2",
+    "exit_code": 0,
+    "functional_test": "127.0.0.1:5432 - accepting connections",
+    "location": "pg_isready.exe",
+    "license": "PostgreSQL"
+  },
+  {
+    "instrument": "SQL Server client",
+    "availability": "PARTIAL",
+    "verification_command": "sqlcmd.EXE -?",
+    "exit_code": 0,
+    "functional_test": "Microsoft (R) SQL Server Command Line Tool Version 16.0.1000.6 NT Copyright (C) 2022 Microsoft Corporation. All rights reserved. usage: Sqlcmd            [-U login id]          [-P password] [-S server]        ",
+    "location": "sqlcmd.EXE",
+    "license": "Microsoft product terms"
+  },
+  {
+    "instrument": "CUDA compiler",
+    "availability": "PARTIAL",
+    "verification_command": "nvcc.exe --version",
+    "exit_code": 0,
+    "functional_test": "nvcc: NVIDIA (R) Cuda compiler driver Copyright (c) 2005-2026 NVIDIA Corporation Built on Sun_Oct_12_19:25:36_Pacific_Standard_Time_2026 Cuda compilation tools, release 13.5, V13.5.37 Build cuda_13.5.r13.5/comp",
+    "location": "nvcc.exe",
+    "license": "NVIDIA CUDA terms"
+  },
+  {
+    "instrument": "NVIDIA GPU",
+    "availability": "PARTIAL",
+    "verification_command": "nvidia-smi.exe --query-gpu=name,memory.total,memory.free,utilization.gpu --format=csv,noheader",
+    "exit_code": 0,
+    "functional_test": "NVIDIA GeForce RTX 3050, 6144 MiB, 4962 MiB, 4 %",
+    "location": "nvidia-smi.exe",
+    "license": "NVIDIA driver terms"
+  },
+  {
+    "instrument": "Tesseract",
+    "availability": "PARTIAL",
+    "verification_command": "tesseract.exe --version",
+    "exit_code": 0,
+    "functional_test": "tesseract 5.5.5 leptonica-1.87.0 libgif 6.1.3 : libjpeg 8d (libjpeg-turbo 3.2.0) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.3.2 : libwebp 1.6.0 : libopenjp2 2.5.4 Found AVX2 Found AVX Found FMA Found SSE4.1 Found",
+    "location": "tesseract.exe",
+    "license": "Apache-2.0"
+  },
+  {
+    "instrument": "eSpeak NG",
+    "availability": "FAILED",
+    "verification_command": "espeak-ng.exe --version",
+    "exit_code": 3221225477,
+    "functional_test": "Command returned without text",
+    "location": "espeak-ng.exe",
+    "license": "GPL-3.0-or-later"
+  },
+  {
+    "instrument": "llama.cpp server",
+    "availability": "PARTIAL",
+    "verification_command": "llama-server.exe --version",
+    "exit_code": 0,
+    "functional_test": "version: 0.3.0-dev (build 10665, commit ca3d5a3e1) built with Clang 20.1.8 for Windows x86_64",
+    "location": "llama-server.exe",
+    "license": "MIT"
+  },
+  {
+    "instrument": "Android SDK platforms",
+    "availability": "PARTIAL",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "android-36, android-37.0",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "Android NDK",
+    "availability": "PARTIAL",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "28.2.13676358, 30.0.16248370",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "Windows SDK",
+    "availability": "PARTIAL",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "10.0.26100.0",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "onnxruntime",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "1.32.0",
+    "location": null,
+    "license": "MIT License"
+  },
+  {
+    "instrument": "pyodbc",
+    "availability": "UNAVAILABLE",
+    "verification_command": "importlib.metadata",
+    "exit_code": null,
+    "functional_test": "Absent from tested interpreter",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "psycopg",
+    "availability": "UNAVAILABLE",
+    "verification_command": "importlib.metadata",
+    "exit_code": null,
+    "functional_test": "Absent from tested interpreter",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "psycopg2",
+    "availability": "UNAVAILABLE",
+    "verification_command": "importlib.metadata",
+    "exit_code": null,
+    "functional_test": "Absent from tested interpreter",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "pymupdf",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "1.28.2",
+    "location": null,
+    "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"
+  },
+  {
+    "instrument": "reportlab",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "4.5.1",
+    "location": null,
+    "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+  },
+  {
+    "instrument": "usfm-grammar",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "3.2.3",
+    "location": null,
+    "license": "MIT License"
+  },
+  {
+    "instrument": "langid",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "1.1.6",
+    "location": null,
+    "license": "BSD"
+  },
+  {
+    "instrument": "pillow",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "13.0.0",
+    "location": null,
+    "license": "MIT-CMU"
+  },
+  {
+    "instrument": "defusedxml",
+    "availability": "PARTIAL",
+    "verification_command": "importlib.metadata",
+    "exit_code": 0,
+    "functional_test": "0.7.1",
+    "location": null,
+    "license": "PSFL"
+  }
+]

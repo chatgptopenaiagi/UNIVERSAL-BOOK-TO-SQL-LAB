@@ -1,0 +1,250 @@
+﻿{
+    "version":  "18.6",
+    "sqlite":  {
+                   "languages":  {
+                                     "rows":  1,
+                                     "sha256":  "a023d21615cb8b4f1f1799d1106cd2f0d565d404743efbb7544d1b28484abbd1"
+                                 },
+                   "licenses":  {
+                                    "rows":  1,
+                                    "sha256":  "5339f8ed155d1023164744c8a39cd15bbd039795a92d7b34461c5072253712a3"
+                                },
+                   "works":  {
+                                 "rows":  1,
+                                 "sha256":  "4d9c3ac3d98f1151891385e377c7acf126de5749b92634fad6b9d98624bfddad"
+                             },
+                   "authors":  {
+                                   "rows":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                   "work_authors":  {
+                                        "rows":  0,
+                                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                    },
+                   "editions":  {
+                                    "rows":  1,
+                                    "sha256":  "9ef38af7fa71eabe4667c0351a9e180a3fb03511e51368942b64271877e732e3"
+                                },
+                   "sources":  {
+                                   "rows":  3,
+                                   "sha256":  "926194a89788624b92726faf767c34217ebd551ebb7f5c3b0314d07e8ea17e86"
+                               },
+                   "checksums":  {
+                                     "rows":  3,
+                                     "sha256":  "4860a8ab8f3f9e40aa3af3b789605aa8a01e6e5e413954ebb94e460b0fca3785"
+                                 },
+                   "books":  {
+                                 "rows":  67,
+                                 "sha256":  "87467ea107422e37b1771622faf04d26effff344a25af3906a97eddd59d14986"
+                             },
+                   "chapters":  {
+                                    "rows":  1191,
+                                    "sha256":  "f7142b38eedc7c56da7a8ce500fcf1fad81e930f10993ce6b8f22a3ac3a453bd"
+                                },
+                   "paragraphs":  {
+                                      "rows":  31107,
+                                      "sha256":  "ae18d5b42ce0a0a18d2b05a6f8bb9fb1875071f9292d3408d06eb75bef9c1d24"
+                                  },
+                   "verses":  {
+                                  "rows":  31103,
+                                  "sha256":  "594efa9afe4096d9798c8f96154341f6197097fb41901bb839378dc9bb481066"
+                              },
+                   "footnotes":  {
+                                     "rows":  1232,
+                                     "sha256":  "5268bf5f55b17cd73da2db73c4ccd98bad061a4878ef1f5339a9c5753fd2fdac"
+                                 },
+                   "cross_references":  {
+                                            "rows":  340,
+                                            "sha256":  "67c6e1e70e26c458228bcb1f5b9ff81bd7394809f4ec9b39772c37e4110700c9"
+                                        },
+                   "audio_mapping":  {
+                                         "rows":  0,
+                                         "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                     },
+                   "corrections":  {
+                                       "rows":  0,
+                                       "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                   },
+                   "source_members":  {
+                                          "rows":  68,
+                                          "sha256":  "4e6ff006558d05003a5825b986783c6efdca47c481ef8cc23821c77cb6b1093f"
+                                      },
+                   "source_blocks":  {
+                                         "rows":  29995,
+                                         "sha256":  "5177ad62b86647744c4c801ed1940610ed1216c8452e72a484f9698c1ff5ca81"
+                                     },
+                   "verse_blocks":  {
+                                        "rows":  43914,
+                                        "sha256":  "e9de6b6420605518e4c787295f0b701f4a0f3ea3983a897da0cb2ccd6552b9fe"
+                                    },
+                   "source_notes":  {
+                                        "rows":  1572,
+                                        "sha256":  "125e8756d36d2a4817144a3cd0e45402a1a4c8a42885bac835815c7b36ed1df7"
+                                    }
+               },
+    "import":  {
+                   "languages":  {
+                                     "rows":  1,
+                                     "sha256":  "a023d21615cb8b4f1f1799d1106cd2f0d565d404743efbb7544d1b28484abbd1"
+                                 },
+                   "licenses":  {
+                                    "rows":  1,
+                                    "sha256":  "5339f8ed155d1023164744c8a39cd15bbd039795a92d7b34461c5072253712a3"
+                                },
+                   "works":  {
+                                 "rows":  1,
+                                 "sha256":  "4d9c3ac3d98f1151891385e377c7acf126de5749b92634fad6b9d98624bfddad"
+                             },
+                   "authors":  {
+                                   "rows":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                   "work_authors":  {
+                                        "rows":  0,
+                                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                    },
+                   "editions":  {
+                                    "rows":  1,
+                                    "sha256":  "9ef38af7fa71eabe4667c0351a9e180a3fb03511e51368942b64271877e732e3"
+                                },
+                   "sources":  {
+                                   "rows":  3,
+                                   "sha256":  "926194a89788624b92726faf767c34217ebd551ebb7f5c3b0314d07e8ea17e86"
+                               },
+                   "checksums":  {
+                                     "rows":  3,
+                                     "sha256":  "4860a8ab8f3f9e40aa3af3b789605aa8a01e6e5e413954ebb94e460b0fca3785"
+                                 },
+                   "books":  {
+                                 "rows":  67,
+                                 "sha256":  "87467ea107422e37b1771622faf04d26effff344a25af3906a97eddd59d14986"
+                             },
+                   "chapters":  {
+                                    "rows":  1191,
+                                    "sha256":  "f7142b38eedc7c56da7a8ce500fcf1fad81e930f10993ce6b8f22a3ac3a453bd"
+                                },
+                   "paragraphs":  {
+                                      "rows":  31107,
+                                      "sha256":  "ae18d5b42ce0a0a18d2b05a6f8bb9fb1875071f9292d3408d06eb75bef9c1d24"
+                                  },
+                   "verses":  {
+                                  "rows":  31103,
+                                  "sha256":  "594efa9afe4096d9798c8f96154341f6197097fb41901bb839378dc9bb481066"
+                              },
+                   "footnotes":  {
+                                     "rows":  1232,
+                                     "sha256":  "5268bf5f55b17cd73da2db73c4ccd98bad061a4878ef1f5339a9c5753fd2fdac"
+                                 },
+                   "cross_references":  {
+                                            "rows":  340,
+                                            "sha256":  "67c6e1e70e26c458228bcb1f5b9ff81bd7394809f4ec9b39772c37e4110700c9"
+                                        },
+                   "audio_mapping":  {
+                                         "rows":  0,
+                                         "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                     },
+                   "corrections":  {
+                                       "rows":  0,
+                                       "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                   },
+                   "source_members":  {
+                                          "rows":  68,
+                                          "sha256":  "4e6ff006558d05003a5825b986783c6efdca47c481ef8cc23821c77cb6b1093f"
+                                      },
+                   "source_blocks":  {
+                                         "rows":  29995,
+                                         "sha256":  "5177ad62b86647744c4c801ed1940610ed1216c8452e72a484f9698c1ff5ca81"
+                                     },
+                   "verse_blocks":  {
+                                        "rows":  43914,
+                                        "sha256":  "e9de6b6420605518e4c787295f0b701f4a0f3ea3983a897da0cb2ccd6552b9fe"
+                                    },
+                   "source_notes":  {
+                                        "rows":  1572,
+                                        "sha256":  "125e8756d36d2a4817144a3cd0e45402a1a4c8a42885bac835815c7b36ed1df7"
+                                    }
+               },
+    "restore":  {
+                    "languages":  {
+                                      "rows":  1,
+                                      "sha256":  "a023d21615cb8b4f1f1799d1106cd2f0d565d404743efbb7544d1b28484abbd1"
+                                  },
+                    "licenses":  {
+                                     "rows":  1,
+                                     "sha256":  "5339f8ed155d1023164744c8a39cd15bbd039795a92d7b34461c5072253712a3"
+                                 },
+                    "works":  {
+                                  "rows":  1,
+                                  "sha256":  "4d9c3ac3d98f1151891385e377c7acf126de5749b92634fad6b9d98624bfddad"
+                              },
+                    "authors":  {
+                                    "rows":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                    "work_authors":  {
+                                         "rows":  0,
+                                         "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                     },
+                    "editions":  {
+                                     "rows":  1,
+                                     "sha256":  "9ef38af7fa71eabe4667c0351a9e180a3fb03511e51368942b64271877e732e3"
+                                 },
+                    "sources":  {
+                                    "rows":  3,
+                                    "sha256":  "926194a89788624b92726faf767c34217ebd551ebb7f5c3b0314d07e8ea17e86"
+                                },
+                    "checksums":  {
+                                      "rows":  3,
+                                      "sha256":  "4860a8ab8f3f9e40aa3af3b789605aa8a01e6e5e413954ebb94e460b0fca3785"
+                                  },
+                    "books":  {
+                                  "rows":  67,
+                                  "sha256":  "87467ea107422e37b1771622faf04d26effff344a25af3906a97eddd59d14986"
+                              },
+                    "chapters":  {
+                                     "rows":  1191,
+                                     "sha256":  "f7142b38eedc7c56da7a8ce500fcf1fad81e930f10993ce6b8f22a3ac3a453bd"
+                                 },
+                    "paragraphs":  {
+                                       "rows":  31107,
+                                       "sha256":  "ae18d5b42ce0a0a18d2b05a6f8bb9fb1875071f9292d3408d06eb75bef9c1d24"
+                                   },
+                    "verses":  {
+                                   "rows":  31103,
+                                   "sha256":  "594efa9afe4096d9798c8f96154341f6197097fb41901bb839378dc9bb481066"
+                               },
+                    "footnotes":  {
+                                      "rows":  1232,
+                                      "sha256":  "5268bf5f55b17cd73da2db73c4ccd98bad061a4878ef1f5339a9c5753fd2fdac"
+                                  },
+                    "cross_references":  {
+                                             "rows":  340,
+                                             "sha256":  "67c6e1e70e26c458228bcb1f5b9ff81bd7394809f4ec9b39772c37e4110700c9"
+                                         },
+                    "audio_mapping":  {
+                                          "rows":  0,
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                    "corrections":  {
+                                        "rows":  0,
+                                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                    },
+                    "source_members":  {
+                                           "rows":  68,
+                                           "sha256":  "4e6ff006558d05003a5825b986783c6efdca47c481ef8cc23821c77cb6b1093f"
+                                       },
+                    "source_blocks":  {
+                                          "rows":  29995,
+                                          "sha256":  "5177ad62b86647744c4c801ed1940610ed1216c8452e72a484f9698c1ff5ca81"
+                                      },
+                    "verse_blocks":  {
+                                         "rows":  43914,
+                                         "sha256":  "e9de6b6420605518e4c787295f0b701f4a0f3ea3983a897da0cb2ccd6552b9fe"
+                                     },
+                    "source_notes":  {
+                                         "rows":  1572,
+                                         "sha256":  "125e8756d36d2a4817144a3cd0e45402a1a4c8a42885bac835815c7b36ed1df7"
+                                     }
+                },
+    "equivalent":  true
+}

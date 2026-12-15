@@ -1,0 +1,304 @@
+{
+  "multilingual_formats": {
+    ".txt": {
+      "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "exact_equal": true,
+      "words_equal": true,
+      "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+      "nonbreaking_spaces": 0,
+      "elapsed_seconds": 0.229
+    },
+    ".pdf": {
+      "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.\n",
+      "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "exact_equal": false,
+      "words_equal": true,
+      "input_sha256": "96c5b9de84f7b7e16e87e151e6d916ef8ed1a0f0d338d35caa05c8afd74870f0",
+      "nonbreaking_spaces": 6,
+      "elapsed_seconds": 0.193
+    },
+    ".epub": {
+      "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "exact_equal": true,
+      "words_equal": true,
+      "input_sha256": "70e21c4efb708a60320f22ff01d143338e9b876ae4a1625bcab5eb07cb9cada5",
+      "nonbreaking_spaces": 0,
+      "elapsed_seconds": 0.17
+    },
+    ".docx": {
+      "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "exact_equal": true,
+      "words_equal": true,
+      "input_sha256": "4e1ee9c75a542db28cd437e1de4cbd97411da4479497380a56d0a1184736eccd",
+      "nonbreaking_spaces": 0,
+      "elapsed_seconds": 0.169
+    }
+  },
+  "repeatability": {
+    "equivalent": true,
+    "integrity": [
+      true,
+      true
+    ],
+    "projection": "universal",
+    "expected_omissions": [],
+    "tables": {
+      "languages": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c",
+          "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+        ],
+        "mismatches": 0
+      },
+      "licenses": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "c5a6f051ae845f079eaafca5faafb132d1c311ea324f8d86accd02b52347c8d9",
+          "c5a6f051ae845f079eaafca5faafb132d1c311ea324f8d86accd02b52347c8d9"
+        ],
+        "mismatches": 0
+      },
+      "works": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "89455e4049f86f72d6d637540ca962b78a4f98a7543af68e2c3f3fbcc10ad1e3",
+          "89455e4049f86f72d6d637540ca962b78a4f98a7543af68e2c3f3fbcc10ad1e3"
+        ],
+        "mismatches": 0
+      },
+      "authors": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "work_authors": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "editions": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "3ba5a878240dc6ed2123d465eb2c8bb2ceed83fabdd11dcb4dae46e54f426951",
+          "3ba5a878240dc6ed2123d465eb2c8bb2ceed83fabdd11dcb4dae46e54f426951"
+        ],
+        "mismatches": 0
+      },
+      "sources": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "7b340636b6bf86e2c70da9899e650cac3b2d803f8f98ecab0f9946439bd45088",
+          "7b340636b6bf86e2c70da9899e650cac3b2d803f8f98ecab0f9946439bd45088"
+        ],
+        "mismatches": 0
+      },
+      "checksums": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "298b18a0407f95756cdf8ddca7badb5ee31600eb0e38867b7e8662f0b30dee50",
+          "298b18a0407f95756cdf8ddca7badb5ee31600eb0e38867b7e8662f0b30dee50"
+        ],
+        "mismatches": 0
+      },
+      "books": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59",
+          "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+        ],
+        "mismatches": 0
+      },
+      "chapters": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf",
+          "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf"
+        ],
+        "mismatches": 0
+      },
+      "paragraphs": {
+        "rows": [
+          1,
+          1
+        ],
+        "sha256": [
+          "fa486c8931ceeed8e287c5198ccc8808a562094de2d3799d8eb4c9e8e80971fb",
+          "fa486c8931ceeed8e287c5198ccc8808a562094de2d3799d8eb4c9e8e80971fb"
+        ],
+        "mismatches": 0
+      },
+      "verses": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "footnotes": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "cross_references": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "audio_mapping": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "corrections": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "source_members": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "source_blocks": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "verse_blocks": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      },
+      "source_notes": {
+        "rows": [
+          0,
+          0
+        ],
+        "sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "mismatches": 0
+      }
+    }
+  },
+  "literature": {
+    "projection": [
+      [
+        "h1",
+        "Field notebook"
+      ],
+      [
+        "h2",
+        "Riverbank"
+      ],
+      [
+        "p",
+        "Willows shade the river."
+      ]
+    ],
+    "verses": 0,
+    "notes": "One HTML doc-footnote anchored to its preceding passage",
+    "status": "VERIFIED SUCCESS"
+  },
+  "multiple": {
+    "editions": {
+      "lab1": "În grădină.",
+      "lab2": "Im grünen Garten."
+    },
+    "database_sha256": "281788413e6d58051bf0dc9e9a29229a06ca29cf31dc0314e58063678daa985e",
+    "parallel_ui": "UNVERIFIED",
+    "status": "VERIFIED SUCCESS"
+  },
+  "sword": {
+    "passages": 2,
+    "status": "VERIFIED SUCCESS",
+    "source": "authored OSIS via CrossWire osis2mod and PySword"
+  }
+}

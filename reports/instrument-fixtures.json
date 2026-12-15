@@ -1,0 +1,864 @@
+{
+  "docling": {
+    "id": "docling",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 6.75,
+    "peak_tree_rss_bytes": 347832320,
+    "finished_utc": "2026-12-15T07:21:50.469677+00:00",
+    "source_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+    "fixture": "sample.html",
+    "result_sha256": "a511ebdca4cbfc78ab3c5a9167e8473d58500ebc03548bd0ac3f5e3283544e03",
+    "evidence": {
+      "text": "Laboratory sample\n\nȘtiință și înțeles. Grüße aus Köln."
+    }
+  },
+  "ocrmypdf": {
+    "id": "ocrmypdf",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 3.5,
+    "peak_tree_rss_bytes": 141963264,
+    "finished_utc": "2026-12-15T07:22:52.233575+00:00",
+    "source_sha256": "8084de5e8a1227db3b6db49c6a9c21a9b911ae0fd36b6f542e0d4a99199d8806",
+    "fixture": "scan.pdf",
+    "result_sha256": "f8d505443d1d9d281997c92f1acd8165db59f2395da5cc9fecb9aff82b0cfc85",
+    "evidence": {
+      "text": "Laboratory sample\nStiinta și înțeles. Grüße aus Köln.\n"
+    },
+    "ground_truth": {
+      "left": "ground truth",
+      "right": "ocrmypdf",
+      "exact_text_match": false,
+      "characters": [
+        53,
+        54
+      ],
+      "alignment_prefix_limit": 20000,
+      "character_edits": 4,
+      "word_edits": 1,
+      "character_error_rate": 0.07547169811320754,
+      "word_error_rate": 0.125,
+      "paragraphs": [
+        1,
+        1
+      ],
+      "reading_order_exact": false,
+      "disagreement_spans": [
+        {
+          "operation": "replace",
+          "left_offset": 18,
+          "right_offset": 18,
+          "left": "Ș",
+          "right": "S"
+        },
+        {
+          "operation": "replace",
+          "left_offset": 23,
+          "right_offset": 23,
+          "left": "ță",
+          "right": "ta"
+        },
+        {
+          "operation": "insert",
+          "left_offset": 53,
+          "right_offset": 53,
+          "left": "",
+          "right": "\n"
+        }
+      ],
+      "total_edit_spans": 3,
+      "diacritics": [
+        {
+          "Ș": 1,
+          "ț": 2,
+          "ă": 1,
+          "ș": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        },
+        {
+          "ș": 1,
+          "î": 1,
+          "ț": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        }
+      ]
+    }
+  },
+  "tesseract": {
+    "id": "tesseract",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 1.406,
+    "peak_tree_rss_bytes": 128008192,
+    "finished_utc": "2026-12-15T07:21:22.490870+00:00",
+    "source_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+    "fixture": "sample.png",
+    "result_sha256": "51e0827a07eef1e045a6d08f417563e0fcbf4236ed5834193b48de1339d4bb09",
+    "evidence": {
+      "text": "Laboratory sample\nStiinta și înțeles. Grüße aus Köln.\n",
+      "verses": [],
+      "roles": {
+        "ocr": 1
+      },
+      "titles": {},
+      "footnotes": [],
+      "cross_references": []
+    },
+    "ground_truth": {
+      "left": "ground truth",
+      "right": "tesseract",
+      "exact_text_match": false,
+      "characters": [
+        53,
+        54
+      ],
+      "alignment_prefix_limit": 20000,
+      "character_edits": 4,
+      "word_edits": 1,
+      "character_error_rate": 0.07547169811320754,
+      "word_error_rate": 0.125,
+      "paragraphs": [
+        1,
+        1
+      ],
+      "reading_order_exact": false,
+      "disagreement_spans": [
+        {
+          "operation": "replace",
+          "left_offset": 18,
+          "right_offset": 18,
+          "left": "Ș",
+          "right": "S"
+        },
+        {
+          "operation": "replace",
+          "left_offset": 23,
+          "right_offset": 23,
+          "left": "ță",
+          "right": "ta"
+        },
+        {
+          "operation": "insert",
+          "left_offset": 53,
+          "right_offset": 53,
+          "left": "",
+          "right": "\n"
+        }
+      ],
+      "total_edit_spans": 3,
+      "diacritics": [
+        {
+          "Ș": 1,
+          "ț": 2,
+          "ă": 1,
+          "ș": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        },
+        {
+          "ș": 1,
+          "î": 1,
+          "ț": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        }
+      ]
+    }
+  },
+  "paddleocr": {
+    "id": "paddleocr",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 7.156,
+    "peak_tree_rss_bytes": 387055616,
+    "finished_utc": "2026-12-15T07:25:47.852484+00:00",
+    "source_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+    "fixture": "sample.png",
+    "result_sha256": "15638a2849ed46912898b41871ac23038f2f595140e12b8cf29b007a972c7943",
+    "evidence": {
+      "text": "Laboratory sample\nȘtiință şi îneles. Grüße aus Köln.",
+      "regions": [
+        {
+          "text": "Laboratory sample",
+          "confidence": 0.9932063817977905,
+          "box": [
+            [
+              28,
+              24
+            ],
+            [
+              408,
+              26
+            ],
+            [
+              407,
+              76
+            ],
+            [
+              28,
+              74
+            ]
+          ]
+        },
+        {
+          "text": "Știință şi îneles. Grüße aus Köln.",
+          "confidence": 0.9522330164909363,
+          "box": [
+            [
+              31,
+              82
+            ],
+            [
+              702,
+              80
+            ],
+            [
+              702,
+              129
+            ],
+            [
+              31,
+              131
+            ]
+          ]
+        }
+      ]
+    },
+    "ground_truth": {
+      "left": "ground truth",
+      "right": "paddleocr",
+      "exact_text_match": false,
+      "characters": [
+        53,
+        52
+      ],
+      "alignment_prefix_limit": 20000,
+      "character_edits": 2,
+      "word_edits": 2,
+      "character_error_rate": 0.03773584905660377,
+      "word_error_rate": 0.25,
+      "paragraphs": [
+        1,
+        1
+      ],
+      "reading_order_exact": false,
+      "disagreement_spans": [
+        {
+          "operation": "replace",
+          "left_offset": 26,
+          "right_offset": 26,
+          "left": "ș",
+          "right": "ş"
+        },
+        {
+          "operation": "delete",
+          "left_offset": 31,
+          "right_offset": 31,
+          "left": "ț",
+          "right": ""
+        }
+      ],
+      "total_edit_spans": 2,
+      "diacritics": [
+        {
+          "Ș": 1,
+          "ț": 2,
+          "ă": 1,
+          "ș": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        },
+        {
+          "Ș": 1,
+          "ț": 1,
+          "ă": 1,
+          "ş": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        }
+      ]
+    }
+  },
+  "pymupdf": {
+    "id": "pymupdf",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.484,
+    "peak_tree_rss_bytes": 51773440,
+    "finished_utc": "2026-12-15T07:21:23.036574+00:00",
+    "source_sha256": "4a83689e439559d9308e4fd7026e6b8e694e4792f8a3c09968b2edb25eb0f68c",
+    "fixture": "sample.pdf",
+    "result_sha256": "71a70837f3d7027cbcac3688e4201de0c3e2dbd24182f5aa0ec8dd9aea58368f",
+    "evidence": {
+      "text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.\n",
+      "pages": 1
+    }
+  },
+  "calibre": {
+    "id": "calibre",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 4.891,
+    "peak_tree_rss_bytes": 137158656,
+    "finished_utc": "2026-12-15T07:19:54.555825+00:00",
+    "source_sha256": "b6ef4c67b7dd63e9f7c96dd2519a19f10977fb9357d56e18cfde248753d3466a",
+    "fixture": "sample.epub",
+    "result_sha256": "75bd7f9db0ceeceaa2daf6a228e5f4b6fe6e22bd4a71ae1e3842a133023359c3",
+    "evidence": {
+      "text": "Laboratory sample\n\n\n\n\n\n"
+    }
+  },
+  "pandoc": {
+    "id": "pandoc",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.734,
+    "peak_tree_rss_bytes": 42110976,
+    "finished_utc": "2026-12-15T07:19:50.431541+00:00",
+    "source_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+    "fixture": "sample.html",
+    "result_sha256": "3c7eb34402a6dba1caef18de1d07720f2f11b63fb47eb7df436d7a387b1b48ef",
+    "evidence": {
+      "text": "Laboratory sample\r\n\r\nȘtiință și înțeles. Grüße aus Köln.\r\n"
+    }
+  },
+  "markitdown": {
+    "id": "markitdown",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 13.828,
+    "peak_tree_rss_bytes": 105472000,
+    "finished_utc": "2026-12-15T07:19:49.631287+00:00",
+    "source_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+    "fixture": "sample.html",
+    "result_sha256": "9efcb4c66d17772e204a921895d43dd329467a8b6c1eb7ef66f9ed4c76717075",
+    "evidence": {
+      "text": "# Laboratory sample\n\nȘtiință și înțeles. Grüße aus Köln."
+    }
+  },
+  "u2o": {
+    "id": "u2o",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 1.484,
+    "peak_tree_rss_bytes": 80912384,
+    "finished_utc": "2026-12-15T07:30:59.171066+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "c80e04676f9b7ca2f575faf0d44b73ac7b8fa19e68e01c31dc4247bf34b5978a",
+    "evidence": {
+      "text": "In the beginning.\n\nLight appears. ",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "In the beginning.\n"
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears. "
+        ]
+      ],
+      "roles": {
+        "osis": 1,
+        "osisText": 1,
+        "header": 1,
+        "revisionDesc": 1,
+        "date": 1,
+        "p": 2,
+        "work": 1,
+        "title": 1,
+        "description": 1,
+        "type": 1,
+        "identifier": 1,
+        "refSystem": 1,
+        "div": 1,
+        "milestone": 1,
+        "chapter": 2,
+        "verse": 4,
+        "note": 2,
+        "lg": 1,
+        "l": 1,
+        "reference": 1
+      },
+      "titles": [
+        "BookLab"
+      ],
+      "footnotes": [
+        "A sample footnote."
+      ],
+      "cross_references": [
+        "Gen 1:1"
+      ]
+    }
+  },
+  "bmc": {
+    "id": "bmc",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.562,
+    "peak_tree_rss_bytes": 104787968,
+    "finished_utc": "2026-12-15T07:39:58.495807+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "e3357dc4c95c6b84bc1086ff4d99bbeae80a287549e0596097800bce7a26b2df",
+    "evidence": {
+      "text": "Sample headingIn the beginning.\nLight appears.",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "Sample headingIn the beginning."
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears."
+        ]
+      ],
+      "roles": {
+        "osis": 1,
+        "osisText": 1,
+        "header": 1,
+        "work": 1,
+        "title": 4,
+        "div": 1,
+        "chapter": 1,
+        "verse": 4,
+        "note": 2,
+        "lb": 1
+      },
+      "titles": [
+        "Imported Bible",
+        "Genesis",
+        "Gen 1",
+        "Sample heading"
+      ],
+      "footnotes": [
+        "A sample footnote.",
+        "℘ Gen 1:1"
+      ],
+      "cross_references": []
+    }
+  },
+  "haiola": {
+    "id": "haiola",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.969,
+    "peak_tree_rss_bytes": 48824320,
+    "finished_utc": "2026-12-15T07:30:56.303871+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "396037f53c32268b95cdbe2bcbbbaaaf0a0bbf3395005ed7a6fe4359f583577f",
+    "evidence": {
+      "text": "In the beginning.\n\nLight appears.\n",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "In the beginning.\n"
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears.\n"
+        ]
+      ],
+      "roles": {
+        "usfx": 1,
+        "book": 1,
+        "id": 1,
+        "h": 1,
+        "toc": 2,
+        "c": 1,
+        "s": 1,
+        "p": 1,
+        "v": 2,
+        "f": 1,
+        "ft": 1,
+        "ve": 2,
+        "q": 1,
+        "x": 1,
+        "xt": 1
+      },
+      "titles": {
+        "GEN": "Genesis"
+      },
+      "footnotes": [
+        "A sample footnote."
+      ],
+      "cross_references": [
+        "Gen 1:1"
+      ],
+      "interchange": "out.xml"
+    }
+  },
+  "usfmtools": {
+    "id": "usfmtools",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.313,
+    "peak_tree_rss_bytes": 39526400,
+    "finished_utc": "2026-12-15T07:19:28.026031+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "cd9e4cfce092f1e3abfc88800a324006d07e626460179bddc0dddfc777cf071e",
+    "evidence": {
+      "kind": "lint",
+      "diagnostics": "Checking input\r\nbook.usfm\r\n"
+    }
+  },
+  "bibleome": {
+    "id": "bibleome",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.219,
+    "peak_tree_rss_bytes": 25276416,
+    "finished_utc": "2026-12-15T07:19:27.341178+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24",
+    "evidence": {
+      "text": "In the beginning.\nLight appears.",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "In the beginning."
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears."
+        ]
+      ]
+    }
+  },
+  "sword": {
+    "id": "sword",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.546,
+    "peak_tree_rss_bytes": 33497088,
+    "finished_utc": "2026-12-15T07:19:28.609079+00:00",
+    "source_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+    "fixture": "sample.osis",
+    "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a",
+    "evidence": {
+      "kind": "module",
+      "files": {
+        "nt": 0,
+        "nt.vss": 49476,
+        "ot": 265,
+        "ot.vss": 144690
+      }
+    }
+  },
+  "sqlite": {
+    "id": "sqlite",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.469,
+    "peak_tree_rss_bytes": 25460736,
+    "finished_utc": "2026-12-15T07:19:58.430476+00:00",
+    "source_sha256": "9f91cd6e362f14432f6d129d23414c58680c00a59866df8b1c6724549fe5cd59",
+    "fixture": "bible.sqlite",
+    "result_sha256": "e2a69250d8d1dba0b64ffdf0f08305dc6f6597bf3fad06f784cddccf74648a9a",
+    "evidence": {
+      "kind": "database",
+      "sqlite_version": "3.53.1",
+      "integrity": "ok",
+      "fts_hits": 9710
+    }
+  },
+  "postgres": {
+    "id": "postgres",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.406,
+    "peak_tree_rss_bytes": 29143040,
+    "finished_utc": "2026-12-15T07:19:57.888271+00:00",
+    "source_sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412",
+    "fixture": "engwebp.dump",
+    "result_sha256": "a5d3012a89fb87e65d6c485bf8fa2649426d1d9a289a000e50697d420f793b21",
+    "evidence": {
+      "kind": "archive",
+      "table_data_entries": 16
+    }
+  },
+  "piper": {
+    "id": "piper",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 7.094,
+    "peak_tree_rss_bytes": 208941056,
+    "finished_utc": "2026-12-15T07:19:35.755496+00:00",
+    "source_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+    "fixture": "sample.txt",
+    "result_sha256": "81812bb6497092d7073c5388ddbd9c171740e488cefeea1c41bad41297f4e42d",
+    "evidence": {
+      "kind": "audio",
+      "frames": 87808,
+      "sample_rate": 22050,
+      "artifact": "voice.wav"
+    }
+  },
+  "easyocr": {
+    "id": "easyocr",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 46.531,
+    "peak_tree_rss_bytes": 897306624,
+    "finished_utc": "2026-12-15T07:22:51.623273+00:00",
+    "source_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+    "fixture": "sample.png",
+    "result_sha256": "fe63fd4e2bfdfc7cf0961b5a23702e0e801262ce9542cd256e2d0a13f7844780",
+    "evidence": {
+      "text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+      "regions": [
+        {
+          "box": [
+            [
+              26,
+              21
+            ],
+            [
+              413,
+              21
+            ],
+            [
+              413,
+              87
+            ],
+            [
+              26,
+              87
+            ]
+          ],
+          "text": "Laboratory sample",
+          "confidence": 0.9980919098244146
+        },
+        {
+          "box": [
+            [
+              25,
+              81
+            ],
+            [
+              705,
+              81
+            ],
+            [
+              705,
+              143
+            ],
+            [
+              25,
+              143
+            ]
+          ],
+          "text": "Știință și înțeles. Grüße aus Köln.",
+          "confidence": 0.6283843681476755
+        }
+      ]
+    },
+    "ground_truth": {
+      "left": "ground truth",
+      "right": "easyocr",
+      "exact_text_match": true,
+      "characters": [
+        53,
+        53
+      ],
+      "alignment_prefix_limit": 20000,
+      "character_edits": 0,
+      "word_edits": 0,
+      "character_error_rate": 0.0,
+      "word_error_rate": 0.0,
+      "paragraphs": [
+        1,
+        1
+      ],
+      "reading_order_exact": true,
+      "disagreement_spans": [],
+      "total_edit_spans": 0,
+      "diacritics": [
+        {
+          "Ș": 1,
+          "ț": 2,
+          "ă": 1,
+          "ș": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        },
+        {
+          "Ș": 1,
+          "ț": 2,
+          "ă": 1,
+          "ș": 1,
+          "î": 1,
+          "ü": 1,
+          "ß": 1,
+          "ö": 1
+        }
+      ]
+    }
+  },
+  "bibleorgsys": {
+    "id": "bibleorgsys",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.297,
+    "peak_tree_rss_bytes": 29171712,
+    "finished_utc": "2026-12-15T07:39:57.710032+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "7626b928218886d4b4a0aa3d33f531cd38a383ccb6805ea1ddb3143e74fd5446",
+    "evidence": {
+      "text": "¥Sample heading¥¶In the beginning.\n₁Light appears.",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "¥Sample heading¥¶In the beginning."
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "₁Light appears."
+        ]
+      ]
+    }
+  },
+  "usfmgrammar": {
+    "id": "usfmgrammar",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.687,
+    "peak_tree_rss_bytes": 47017984,
+    "finished_utc": "2026-12-15T07:19:59.165888+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "8c46f46dd12209160a74598966eaf0828862c6ee63d08bb27246140d17db077b",
+    "evidence": {
+      "text": "In the beginning.\n\nLight appears.\n",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "In the beginning.\n"
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears.\n"
+        ]
+      ],
+      "roles": {
+        "h": 1,
+        "s1": 1,
+        "q1": 2
+      },
+      "titles": {
+        "GEN": "Genesis"
+      },
+      "footnotes": [
+        " A sample footnote."
+      ],
+      "cross_references": [
+        "Gen 1:1"
+      ]
+    }
+  },
+  "usfm3": {
+    "id": "usfm3",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 0.157,
+    "peak_tree_rss_bytes": 22478848,
+    "finished_utc": "2026-12-15T07:39:57.892697+00:00",
+    "source_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+    "fixture": "sample.usfm",
+    "result_sha256": "b5a6b678c3cec012aca5c3e1128237e7026c7417397fca68585f80103420872f",
+    "evidence": {
+      "text": "In the beginning.\nLight appears.",
+      "verses": [
+        [
+          "Gen",
+          "1",
+          "1",
+          "In the beginning."
+        ],
+        [
+          "Gen",
+          "1",
+          "2",
+          "Light appears."
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "sqlserver": {
+    "id": "sqlserver",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 1.0,
+    "peak_tree_rss_bytes": 41517056,
+    "finished_utc": "2026-12-15T07:30:11.157997+00:00",
+    "source_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc",
+    "fixture": "engwebp.bak",
+    "result_sha256": "253a8f7d70f8b5eb0fab347a1cc36f7c8048f0c4d4a17dace0077d4e38c12cf7",
+    "evidence": {
+      "kind": "backup",
+      "message": "The backup set on file 1 is valid."
+    }
+  },
+  "qwen": {
+    "id": "qwen",
+    "status": "verified",
+    "error": null,
+    "elapsed_seconds": 10.969,
+    "peak_tree_rss_bytes": 4680949760,
+    "finished_utc": "2026-12-15T07:38:01.565060+00:00",
+    "source_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+    "fixture": "sample.txt",
+    "result_sha256": "c5d9f50aa59e64aa0dc2e21e89e5cf19f37e0cce7379362bcdbda9abe74b484b",
+    "evidence": {
+      "kind": "proposal",
+      "status": "pending",
+      "origin": "local Qwen",
+      "model": "Qwen3-4B-Q4_K_M.gguf",
+      "proposed_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln."
+    }
+  }
+}

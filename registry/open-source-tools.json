@@ -1,0 +1,1124 @@
+[
+  {
+    "name": "Docling",
+    "id": "docling",
+    "url": "https://github.com/docling-project/docling",
+    "website": "https://www.docling.ai",
+    "existence": "verified upstream",
+    "source_commit": "64898c1d6c4bb0ce3ad0afb79469b9d8cf1ef715",
+    "installed_version": "2.159.0",
+    "upstream_version": "2.159.0",
+    "maintainer_or_repository_owner": "docling-project",
+    "license": "MIT",
+    "license_file": "https://github.com/docling-project/docling/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "output_or_role": "Layout-aware document conversion",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.html",
+      "seconds": 6.75,
+      "peak_process_tree_rss_bytes": 347832320,
+      "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+      "result_sha256": "a511ebdca4cbfc78ab3c5a9167e8473d58500ebc03548bd0ac3f5e3283544e03"
+    },
+    "advantage": "Layout-aware document conversion",
+    "limitations": "Tested on local HTML. Complex PDF layout and table models need separate model-specific evaluation.",
+    "decision": "optional external"
+  },
+  {
+    "name": "OCRmyPDF",
+    "id": "ocrmypdf",
+    "url": "https://github.com/ocrmypdf/OCRmyPDF",
+    "website": "https://ocrmypdf.readthedocs.io",
+    "existence": "verified upstream",
+    "source_commit": "208b91959a73bb11ffd5d3203df507bb8487787a",
+    "installed_version": "17.15.1",
+    "upstream_version": "17.15.1",
+    "maintainer_or_repository_owner": "ocrmypdf",
+    "license": "MPL-2.0",
+    "license_file": "https://github.com/ocrmypdf/OCRmyPDF/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "pdf"
+    ],
+    "output_or_role": "Searchable PDF and OCR sidecar using Tesseract",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "scan.pdf",
+      "seconds": 3.5,
+      "peak_process_tree_rss_bytes": 141963264,
+      "input_sha256": "8084de5e8a1227db3b6db49c6a9c21a9b911ae0fd36b6f542e0d4a99199d8806",
+      "result_sha256": "f8d505443d1d9d281997c92f1acd8165db59f2395da5cc9fecb9aff82b0cfc85"
+    },
+    "advantage": "Searchable PDF and OCR sidecar using Tesseract",
+    "limitations": "Searchable PDF and sidecar tested on an image-only PDF. This pipeline uses Tesseract; these two results share a recognition engine.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Tesseract OCR",
+    "id": "tesseract",
+    "url": "https://github.com/tesseract-ocr/tesseract",
+    "website": "https://tesseract-ocr.github.io",
+    "existence": "verified upstream",
+    "source_commit": "edf18e3da00c9c089282d959ef72f8e767424ada",
+    "installed_version": "5.5.5",
+    "upstream_version": "5.5.5",
+    "maintainer_or_repository_owner": "tesseract-ocr",
+    "license": "Apache-2.0",
+    "license_file": "https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "png",
+      "jpg",
+      "jpeg",
+      "pdf"
+    ],
+    "output_or_role": "Page OCR and word confidence",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.png",
+      "seconds": 1.406,
+      "peak_process_tree_rss_bytes": 128008192,
+      "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+      "result_sha256": "51e0827a07eef1e045a6d08f417563e0fcbf4236ed5834193b48de1339d4bb09"
+    },
+    "advantage": "Page OCR and word confidence",
+    "limitations": "Confidence below 70 flags a word for review. Confidence does not measure true error without a reference.",
+    "decision": "optional external"
+  },
+  {
+    "name": "PaddleOCR",
+    "id": "paddleocr",
+    "url": "https://github.com/PaddlePaddle/PaddleOCR",
+    "website": "https://www.paddleocr.ai",
+    "existence": "verified upstream",
+    "source_commit": "5cf92330404ea5860077b488557bdce2268e980e",
+    "installed_version": "3.8.0",
+    "upstream_version": "3.8.0",
+    "maintainer_or_repository_owner": "PaddlePaddle",
+    "license": "Apache-2.0",
+    "license_file": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "png",
+      "jpg",
+      "jpeg"
+    ],
+    "output_or_role": "Text detection and recognition",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.png",
+      "seconds": 7.156,
+      "peak_process_tree_rss_bytes": 387055616,
+      "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+      "result_sha256": "15638a2849ed46912898b41871ac23038f2f595140e12b8cf29b007a972c7943"
+    },
+    "advantage": "Text detection and recognition",
+    "limitations": "CPU mobile detector and Latin recognizer tested with oneDNN disabled. GPU execution was not measured.",
+    "decision": "optional external"
+  },
+  {
+    "name": "PyMuPDF",
+    "id": "pymupdf",
+    "url": "https://github.com/pymupdf/PyMuPDF",
+    "website": "https://pymupdf.readthedocs.io",
+    "existence": "verified upstream",
+    "source_commit": "356f96046a79c1feb3c46e9eba8fdedc6c23d45a",
+    "installed_version": "1.28.2",
+    "upstream_version": null,
+    "maintainer_or_repository_owner": "pymupdf",
+    "license": "AGPL-3.0",
+    "license_file": "https://github.com/pymupdf/PyMuPDF/blob/356f96046a79c1feb3c46e9eba8fdedc6c23d45a/COPYING",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "pdf",
+      "epub"
+    ],
+    "output_or_role": "Digital text extraction and rasterization",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.pdf",
+      "seconds": 0.484,
+      "peak_process_tree_rss_bytes": 51773440,
+      "input_sha256": "4a83689e439559d9308e4fd7026e6b8e694e4792f8a3c09968b2edb25eb0f68c",
+      "result_sha256": "71a70837f3d7027cbcac3688e4201de0c3e2dbd24182f5aa0ec8dd9aea58368f"
+    },
+    "advantage": "Digital text extraction and rasterization",
+    "limitations": "The PDF adapter uses embedded text in page order. Mixed text/image pages can require force OCR.",
+    "decision": "built-in"
+  },
+  {
+    "name": "Calibre",
+    "id": "calibre",
+    "url": "https://github.com/kovidgoyal/calibre",
+    "website": "https://calibre-ebook.com",
+    "existence": "verified upstream",
+    "source_commit": "9c5dd33ed2e1c15de86e53ea20e24346f81a454f",
+    "installed_version": "9.20.0",
+    "upstream_version": "v9.20.0",
+    "maintainer_or_repository_owner": "kovidgoyal",
+    "license": "GPL-3.0",
+    "license_file": "https://github.com/kovidgoyal/calibre/blob/master/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "epub",
+      "html",
+      "docx"
+    ],
+    "output_or_role": "E-book to plain text",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.epub",
+      "seconds": 4.891,
+      "peak_process_tree_rss_bytes": 137158656,
+      "input_sha256": "b6ef4c67b7dd63e9f7c96dd2519a19f10977fb9357d56e18cfde248753d3466a",
+      "result_sha256": "75bd7f9db0ceeceaa2daf6a228e5f4b6fe6e22bd4a71ae1e3842a133023359c3"
+    },
+    "advantage": "E-book to plain text",
+    "limitations": "Text extraction tested on EPUB. Formatting and table geometry are outside the plain-text output.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Pandoc",
+    "id": "pandoc",
+    "url": "https://github.com/jgm/pandoc",
+    "website": "https://pandoc.org",
+    "existence": "verified upstream",
+    "source_commit": "531bc7a0e299f36f313951c94a7c8f8f8be1ffd9",
+    "installed_version": "pandoc 3.8",
+    "upstream_version": "3.14",
+    "maintainer_or_repository_owner": "jgm",
+    "license": "GPL-2.0",
+    "license_file": "https://github.com/jgm/pandoc/blob/531bc7a0e299f36f313951c94a7c8f8f8be1ffd9/COPYING.md",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "html",
+      "docx",
+      "epub"
+    ],
+    "output_or_role": "Independent plain text rendering",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.html",
+      "seconds": 0.734,
+      "peak_process_tree_rss_bytes": 42110976,
+      "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+      "result_sha256": "3c7eb34402a6dba1caef18de1d07720f2f11b63fb47eb7df436d7a387b1b48ef"
+    },
+    "advantage": "Independent plain text rendering",
+    "limitations": "Plain text rendering tested on HTML. Markdown syntax and block breaks can differ from other renderers.",
+    "decision": "optional external"
+  },
+  {
+    "name": "MarkItDown",
+    "id": "markitdown",
+    "url": "https://github.com/microsoft/markitdown",
+    "website": "https://github.com/microsoft/markitdown",
+    "existence": "verified upstream",
+    "source_commit": "3ad018d01cdd2227f8e0942c18b199df547503b5",
+    "installed_version": "0.1.10",
+    "upstream_version": "0.1.10",
+    "maintainer_or_repository_owner": "microsoft",
+    "license": "MIT",
+    "license_file": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "output_or_role": "Document-to-Markdown conversion",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.html",
+      "seconds": 13.828,
+      "peak_process_tree_rss_bytes": 105472000,
+      "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+      "result_sha256": "9efcb4c66d17772e204a921895d43dd329467a8b6c1eb7ef66f9ed4c76717075"
+    },
+    "advantage": "Document-to-Markdown conversion",
+    "limitations": "Local HTML tested without external AI plugins. Markdown may contain generated formatting.",
+    "decision": "optional external"
+  },
+  {
+    "name": "BibleCompiler",
+    "id": "biblecompiler",
+    "url": "https://github.com/Freely-Given-org/BibleCompiler",
+    "website": "https://freely-given.org",
+    "existence": "verified upstream",
+    "source_commit": "c73c892139304553458a550a13f009a5c6e09064",
+    "installed_version": null,
+    "upstream_version": "source c73c89213930",
+    "maintainer_or_repository_owner": "Freely-Given-org",
+    "license": "CC0-1.0",
+    "license_file": "https://github.com/Freely-Given-org/BibleCompiler/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "usfm"
+    ],
+    "output_or_role": "Planned compiled Bible database",
+    "offline": "unverified here",
+    "installation": "PROJECT UNAVAILABLE",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Planned compiled Bible database",
+    "limitations": "The identified Freely-Given repository contains a README, license and gitignore. The organization describes its implementation as forthcoming.",
+    "decision": "No executable implementation in inspected upstream tree"
+  },
+  {
+    "name": "u2o",
+    "id": "u2o",
+    "url": "https://github.com/adyeths/u2o",
+    "website": "https://github.com/adyeths/u2o",
+    "existence": "verified upstream",
+    "source_commit": "dde28bc545e8d8697fa5496c243187847ec55d31",
+    "installed_version": "0.7",
+    "upstream_version": "0.7",
+    "maintainer_or_repository_owner": "adyeths",
+    "license": "Unlicense",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "sfm"
+    ],
+    "output_or_role": "USFM to OSIS",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 1.484,
+      "peak_process_tree_rss_bytes": 80912384,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "c80e04676f9b7ca2f575faf0d44b73ac7b8fa19e68e01c31dc4247bf34b5978a"
+    },
+    "advantage": "USFM to OSIS",
+    "limitations": "The converter may alter whitespace and output milestone OSIS. Unicode normalization is disabled by the adapter.",
+    "decision": "optional external"
+  },
+  {
+    "name": "BibleMultiConverter",
+    "id": "bmc",
+    "url": "https://github.com/schierlm/BibleMultiConverter",
+    "website": "https://github.com/schierlm/BibleMultiConverter",
+    "existence": "verified upstream",
+    "source_commit": "f6a0647bc330dd7db556f25ec59167f93ea84842",
+    "installed_version": "0.0.9",
+    "upstream_version": "v0.0.9",
+    "maintainer_or_repository_owner": "schierlm",
+    "license": "MIT for main project. Bundled libraries have separate terms.",
+    "license_file": "https://github.com/schierlm/BibleMultiConverter/blob/master/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "sfm",
+      "osis"
+    ],
+    "output_or_role": "Bible interchange and OSIS export",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.562,
+      "peak_process_tree_rss_bytes": 104787968,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "e3357dc4c95c6b84bc1086ff4d99bbeae80a287549e0596097800bce7a26b2df"
+    },
+    "advantage": "Bible interchange and OSIS export",
+    "limitations": "USFM to OSIS tested with Java. OSIS export can change heading, whitespace and annotation boundaries.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Haiola",
+    "id": "haiola",
+    "url": "https://github.com/kahunapule/haiola",
+    "website": "https://haiola.org",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "library from official haiola.zip",
+    "upstream_version": "source 5df979cb8a31",
+    "maintainer_or_repository_owner": "kahunapule",
+    "license": "LGPL-3.0-or-later for the published library; package includes GPL components",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "sfm"
+    ],
+    "output_or_role": "USFM to USFX publishing tools",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.969,
+      "peak_process_tree_rss_bytes": 48824320,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "396037f53c32268b95cdbe2bcbbbaaaf0a0bbf3395005ed7a6fe4359f583577f"
+    },
+    "advantage": "USFM to USFX publishing tools",
+    "limitations": "The distributed usfm2usfx CLI emitted an empty USFX on the fixture. The tested bridge initializes the public library with the source book ID.",
+    "decision": "optional external"
+  },
+  {
+    "name": "USFM-Tools",
+    "id": "usfmtools",
+    "url": "https://github.com/openenglishbible/USFM-Tools",
+    "website": "https://github.com/openenglishbible/USFM-Tools",
+    "existence": "verified upstream",
+    "source_commit": "91df2d6f75c2468babcff3b55f3d459eeb6c2052",
+    "installed_version": "91df2d6f75c2",
+    "upstream_version": "source 91df2d6f75c2",
+    "maintainer_or_repository_owner": "openenglishbible",
+    "license": "MIT",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "sfm"
+    ],
+    "output_or_role": "USFM markup and typography lint",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.313,
+      "peak_process_tree_rss_bytes": 39526400,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "cd9e4cfce092f1e3abfc88800a324006d07e626460179bddc0dddfc777cf071e"
+    },
+    "advantage": "USFM markup and typography lint",
+    "limitations": "Uses the MIT OpenEnglishBible checker. Its diagnostics are advisory. The separate Bible-Translation-Tools checkout has no root license file or GitHub license declaration established here.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Bibleome",
+    "id": "bibleome",
+    "url": "https://github.com/bibleome/bibleome",
+    "website": "https://bibleome.org",
+    "existence": "verified upstream",
+    "source_commit": "4ddc67fd3a841b0b88f88533b414aa305da60952",
+    "installed_version": "0.4.3",
+    "upstream_version": "0.4.3",
+    "maintainer_or_repository_owner": "bibleome",
+    "license": "Apache-2.0",
+    "license_file": "https://github.com/bibleome/bibleome/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "osis"
+    ],
+    "output_or_role": "Translation-pack verse extraction",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.219,
+      "peak_process_tree_rss_bytes": 25276416,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24"
+    },
+    "advantage": "Translation-pack verse extraction",
+    "limitations": "The translation-pack parser flattens annotations and merges text segments. No semantic database or hosted service is required.",
+    "decision": "optional external"
+  },
+  {
+    "name": "CrossWire SWORD",
+    "id": "sword",
+    "url": "https://crosswire.org/svn/sword/trunk",
+    "website": "https://www.crosswire.org/sword/",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "1.7.0-1 / r2893",
+    "upstream_version": "1.9.0",
+    "maintainer_or_repository_owner": "CrossWire SWORD",
+    "license": "GPL-2.0",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "osis"
+    ],
+    "output_or_role": "Compile OSIS into an indexed SWORD module",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.osis",
+      "seconds": 0.546,
+      "peak_process_tree_rss_bytes": 33497088,
+      "input_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+      "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a"
+    },
+    "advantage": "Compile OSIS into an indexed SWORD module",
+    "limitations": "CrossWire's Windows CLI compiled container OSIS on the fixture. Module ZIP reading uses the separate PySword adapter. Encrypted modules are unsupported.",
+    "decision": "optional external"
+  },
+  {
+    "name": "SQLite + FTS5",
+    "id": "sqlite",
+    "url": "https://sqlite.org/src",
+    "website": "https://sqlite.org",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "3.53.1",
+    "upstream_version": "3.55.0",
+    "maintainer_or_repository_owner": "SQLite + FTS5",
+    "license": "Public domain",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "sqlite",
+      "db"
+    ],
+    "output_or_role": "Integrity, full text search, offline reads",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "bible.sqlite",
+      "seconds": 0.469,
+      "peak_process_tree_rss_bytes": 25460736,
+      "input_sha256": "9f91cd6e362f14432f6d129d23414c58680c00a59866df8b1c6724549fe5cd59",
+      "result_sha256": "e2a69250d8d1dba0b64ffdf0f08305dc6f6597bf3fad06f784cddccf74648a9a"
+    },
+    "advantage": "Integrity, full text search, offline reads",
+    "limitations": "Requires an FTS5-enabled SQLite build. Exact spelling and diacritics remain in the stored text.",
+    "decision": "built-in"
+  },
+  {
+    "name": "Paperless-ngx",
+    "id": "paperless",
+    "url": "https://github.com/paperless-ngx/paperless-ngx",
+    "website": "https://docs.paperless-ngx.com",
+    "existence": "verified upstream",
+    "source_commit": "8e58b089d9f1b1e63afb0fca1d8413e0ae6626d1",
+    "installed_version": null,
+    "upstream_version": "v3.6.1",
+    "maintainer_or_repository_owner": "paperless-ngx",
+    "license": "GPL-3.0",
+    "license_file": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "json"
+    ],
+    "output_or_role": "Fetch an existing local document transcription via REST",
+    "offline": "unverified here",
+    "installation": "AVAILABLE THROUGH EXTERNAL ADAPTER",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Fetch an existing local document transcription via REST",
+    "limitations": "Read-only loopback REST adapter implemented. This Windows host has no active Linux Docker engine or configured Paperless document/token. A live response remains unverified.",
+    "decision": "Existing user-configured loopback document service only"
+  },
+  {
+    "name": "PostgreSQL",
+    "id": "postgres",
+    "url": "https://git.postgresql.org/gitweb/?p=postgresql.git",
+    "website": "https://www.postgresql.org",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "18.6",
+    "upstream_version": "19.0",
+    "maintainer_or_repository_owner": "PostgreSQL",
+    "license": "PostgreSQL",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "sql",
+      "dump"
+    ],
+    "output_or_role": "Install universal schema and verify native archives",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "engwebp.dump",
+      "seconds": 0.406,
+      "peak_process_tree_rss_bytes": 29143040,
+      "input_sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412",
+      "result_sha256": "a5d3012a89fb87e65d6c485bf8fa2649426d1d9a289a000e50697d420f793b21"
+    },
+    "advantage": "Install universal schema and verify native archives",
+    "limitations": "PostgreSQL 18.6 restored the sample custom archive. The benchmark measures archive inspection; full restore is a separate acceptance check.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Piper Neural TTS",
+    "id": "piper",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "website": "https://github.com/OHF-Voice/piper1-gpl",
+    "existence": "verified upstream",
+    "source_commit": "a85b5ac49f269232d76b64c112ac993797dd0509",
+    "installed_version": "1.8.0",
+    "upstream_version": "1.9.1",
+    "maintainer_or_repository_owner": "OHF-Voice",
+    "license": "GPL-3.0",
+    "license_file": "https://github.com/OHF-Voice/piper1-gpl/blob/a85b5ac49f269232d76b64c112ac993797dd0509/COPYING",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "txt"
+    ],
+    "output_or_role": "Generate offline narration with a separately licensed local voice",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.txt",
+      "seconds": 7.094,
+      "peak_process_tree_rss_bytes": 208941056,
+      "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+      "result_sha256": "81812bb6497092d7073c5388ddbd9c171740e488cefeea1c41bad41297f4e42d"
+    },
+    "advantage": "Generate offline narration with a separately licensed local voice",
+    "limitations": "Tested with an existing local German voice. Model licensing is separate; no voice files are bundled. The benchmark checks a nonempty WAV, not pronunciation.",
+    "decision": "optional external"
+  },
+  {
+    "name": "EasyOCR",
+    "id": "easyocr",
+    "url": "https://github.com/JaidedAI/EasyOCR",
+    "website": "https://github.com/JaidedAI/EasyOCR",
+    "existence": "verified upstream",
+    "source_commit": "2f77e2e8125d666af859a57d49014731ecbf40c6",
+    "installed_version": "1.7.2",
+    "upstream_version": "1.7.2",
+    "maintainer_or_repository_owner": "JaidedAI",
+    "license": "Apache-2.0",
+    "license_file": "https://github.com/JaidedAI/EasyOCR/blob/master/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "png",
+      "jpeg",
+      "jpg"
+    ],
+    "output_or_role": "Neural text detection and reading order",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.png",
+      "seconds": 46.531,
+      "peak_process_tree_rss_bytes": 897306624,
+      "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+      "result_sha256": "fe63fd4e2bfdfc7cf0961b5a23702e0e801262ce9542cd256e2d0a13f7844780"
+    },
+    "advantage": "Neural text detection and reading order",
+    "limitations": "CPU Latin recognizer evaluated against a single bilingual image. Reading-order accuracy on complex pages remains unmeasured.",
+    "decision": "optional external"
+  },
+  {
+    "name": "BibleNLP/eBible",
+    "id": "ebible",
+    "url": "https://github.com/BibleNLP/ebible",
+    "website": "https://github.com/BibleNLP/ebible",
+    "existence": "verified upstream",
+    "source_commit": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+    "installed_version": null,
+    "upstream_version": "v1.0.2",
+    "maintainer_or_repository_owner": "BibleNLP",
+    "license": "per-edition",
+    "license_file": "https://github.com/BibleNLP/ebible/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "txt"
+    ],
+    "output_or_role": "Parallel verse corpus and inventories",
+    "offline": "unverified here",
+    "installation": "UNVERIFIED",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Parallel verse corpus and inventories",
+    "limitations": "BibleNLP/eBible is a dataset of separately licensed editions. The example uses publisher material from eBible.org. These are distinct sources.",
+    "decision": "research only"
+  },
+  {
+    "name": "BibleOrgSys",
+    "id": "bibleorgsys",
+    "url": "https://github.com/Freely-Given-org/BibleOrgSys",
+    "website": "https://freely-given.org",
+    "existence": "verified upstream",
+    "source_commit": "1b33abd2f604c9b6c8d88e6aadad4e1bf7092869",
+    "installed_version": "0.0.20",
+    "upstream_version": "0.0.20",
+    "maintainer_or_repository_owner": "Freely-Given-org",
+    "license": "MPL-2.0",
+    "license_file": "https://github.com/Freely-Given-org/BibleOrgSys/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm"
+    ],
+    "output_or_role": "Bible format processing and validation",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.297,
+      "peak_process_tree_rss_bytes": 29171712,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "7626b928218886d4b4a0aa3d33f531cd38a383ccb6805ea1ddb3143e74fd5446"
+    },
+    "advantage": "Bible format processing and validation",
+    "limitations": "The adapter queries numeric chapter and verse positions. Preserve nonnumeric labels with the primary USFM adapter.",
+    "decision": "optional external"
+  },
+  {
+    "name": "usfm-grammar",
+    "id": "usfmgrammar",
+    "url": "https://github.com/Bridgeconn/usfm-grammar",
+    "website": "https://usfmgrammar.vachanengine.org",
+    "existence": "verified upstream",
+    "source_commit": "9dbe7532e64f81ea8ad5c31f35365b9ed6524cd8",
+    "installed_version": "3.2.3",
+    "upstream_version": "3.2.3",
+    "maintainer_or_repository_owner": "Bridgeconn",
+    "license": "MIT",
+    "license_file": "https://github.com/Bridgeconn/usfm-grammar/blob/master/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm",
+      "sfm"
+    ],
+    "output_or_role": "USFM grammar and USJ tree",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.687,
+      "peak_process_tree_rss_bytes": 47017984,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "8c46f46dd12209160a74598966eaf0828862c6ee63d08bb27246140d17db077b"
+    },
+    "advantage": "USFM grammar and USJ tree",
+    "limitations": "USJ-based structural extraction. Unsupported grammar yields an error. Markup and whitespace can differ between reading views.",
+    "decision": "built-in"
+  },
+  {
+    "name": "usfm3",
+    "id": "usfm3",
+    "url": "https://github.com/jcuenod/usfm3",
+    "website": "https://pypi.org/project/usfm3/",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "0.3.2",
+    "upstream_version": null,
+    "maintainer_or_repository_owner": "jcuenod",
+    "license": "MIT",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "usfm"
+    ],
+    "output_or_role": "Rust-backed USFM parser and native verse map",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.usfm",
+      "seconds": 0.157,
+      "peak_process_tree_rss_bytes": 22478848,
+      "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+      "result_sha256": "b5a6b678c3cec012aca5c3e1128237e7026c7417397fca68585f80103420872f"
+    },
+    "advantage": "Rust-backed USFM parser and native verse map",
+    "limitations": "Rust-backed Python package by jcuenod. Its vref map merges repeated references and drops empty ones; diagnostics are saved separately.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Umi-OCR",
+    "id": "umi",
+    "url": "https://github.com/hiroi-sora/Umi-OCR",
+    "website": "https://github.com/hiroi-sora/Umi-OCR",
+    "existence": "verified upstream",
+    "source_commit": "83173efc4f4453b41223ea96d63d44534bf0505c",
+    "installed_version": null,
+    "upstream_version": "v2.1.5",
+    "maintainer_or_repository_owner": "hiroi-sora",
+    "license": "MIT",
+    "license_file": "https://github.com/hiroi-sora/Umi-OCR/blob/main/LICENSE",
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "png"
+    ],
+    "output_or_role": "Desktop OCR client with local HTTP API",
+    "offline": "unverified here",
+    "installation": "UNVERIFIED",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Desktop OCR client with local HTTP API",
+    "limitations": "Separate optional desktop OCR service. No Umi endpoint was configured or live-tested on this machine.",
+    "decision": "research only"
+  },
+  {
+    "name": "Microsoft SQL Server 2022",
+    "id": "sqlserver",
+    "url": "https://learn.microsoft.com/sql",
+    "website": "https://www.microsoft.com/sql-server",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "16.0.1230.4",
+    "upstream_version": null,
+    "maintainer_or_repository_owner": "Microsoft SQL Server 2022",
+    "license": "Proprietary; optional existing export target",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "sql",
+      "bak"
+    ],
+    "output_or_role": "Install scripts and verify native backups",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "engwebp.bak",
+      "seconds": 1.0,
+      "peak_process_tree_rss_bytes": 41517056,
+      "input_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc",
+      "result_sha256": "253a8f7d70f8b5eb0fab347a1cc36f7c8048f0c4d4a17dace0077d4e38c12cf7"
+    },
+    "advantage": "Install scripts and verify native backups",
+    "limitations": "An existing SQL Server 2022 Developer instance verified a native backup. The portable engine requires no Microsoft server installation.",
+    "decision": "optional external"
+  },
+  {
+    "name": "Local Qwen models",
+    "id": "qwen",
+    "url": "https://github.com/QwenLM/Qwen3",
+    "website": "https://qwenlm.github.io",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "Qwen3-4B Q4_K_M",
+    "upstream_version": "source 7a2f61ffc7a2",
+    "maintainer_or_repository_owner": "QwenLM",
+    "license": "per-model",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": "Windows x64",
+    "input_formats": [
+      "txt"
+    ],
+    "output_or_role": "Generate separate correction proposals",
+    "offline": "fixture ran locally",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "fixture": "sample.txt",
+      "seconds": 10.969,
+      "peak_process_tree_rss_bytes": 4680949760,
+      "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+      "result_sha256": "c5d9f50aa59e64aa0dc2e21e89e5cf19f37e0cce7379362bcdbda9abe74b484b"
+    },
+    "advantage": "Generate separate correction proposals",
+    "limitations": "Existing 4B GGUF was used locally on CPU for a pending suggestion. The larger model was not loaded. No weights are distributed.",
+    "decision": "optional external"
+  },
+  {
+    "name": "ONNX Runtime",
+    "id": "onnx",
+    "url": "https://github.com/microsoft/onnxruntime",
+    "website": "https://onnxruntime.ai",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "1.32.0",
+    "upstream_version": "1.32.0",
+    "maintainer_or_repository_owner": "microsoft",
+    "license": "MIT",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "onnx"
+    ],
+    "output_or_role": "Local inference providers for voice and recognition",
+    "offline": "unverified here",
+    "installation": "INSTALLED BUT NOT INTEGRATED",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Local inference providers for voice and recognition",
+    "limitations": "Local CPU execution is used by Piper. CUDA provider execution was not independently established for the lab environment.",
+    "decision": "research only"
+  },
+  {
+    "name": "CUDA infrastructure",
+    "id": "cuda",
+    "url": "https://developer.nvidia.com/cuda-toolkit",
+    "website": "https://developer.nvidia.com/cuda-toolkit",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "Build cuda_13.5.r13.5/compiler.39125733_0",
+    "upstream_version": null,
+    "maintainer_or_repository_owner": "CUDA infrastructure",
+    "license": "Proprietary; optional existing runtime",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "onnx"
+    ],
+    "output_or_role": "Accelerator availability",
+    "offline": "unverified here",
+    "installation": "INSTALLED BUT NOT INTEGRATED",
+    "functional_test": {
+      "status": "unverified",
+      "fixture": null,
+      "seconds": null,
+      "peak_process_tree_rss_bytes": null,
+      "input_sha256": null,
+      "result_sha256": null
+    },
+    "advantage": "Accelerator availability",
+    "limitations": "Existing driver/toolkit was discovered. GPU availability does not establish that an OCR or Qwen worker used GPU.",
+    "decision": "research only"
+  },
+  {
+    "name": "Free Bible Reader",
+    "id": "reader",
+    "url": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "website": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "existence": "verified upstream",
+    "source_commit": null,
+    "installed_version": "0.4.1 desktop source / Android APK",
+    "upstream_version": "v0.3.3",
+    "maintainer_or_repository_owner": "chatgptopenaiagi",
+    "license": "MIT (code); edition-specific data rights",
+    "license_file": null,
+    "dependency_licenses": "See dependencies.json for main environment. Optional installation and model notices need independent review.",
+    "tested_platform": null,
+    "input_formats": [
+      "sqlite"
+    ],
+    "output_or_role": "Inspect, import and search reader packages",
+    "offline": "unverified here",
+    "installation": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_test": {
+      "status": "verified",
+      "evidence": "reports/android-runtime.json"
+    },
+    "advantage": "Inspect, import and search reader packages",
+    "limitations": "The reader's own importer performed a full host-profile import. See separate Android acceptance evidence for device scope.",
+    "decision": "research only"
+  },
+  {
+    "name": "Bible-Translation-Tools/usfm-tools",
+    "url": "https://github.com/Bible-Translation-Tools/usfm-tools",
+    "existence": "verified repository and commit",
+    "source_commit": "d6218ef0ce6d3026d95b237cdf079c5eff1222f0",
+    "license_file": null,
+    "readme": "https://github.com/Bible-Translation-Tools/usfm-tools/blob/d6218ef0ce6d3026d95b237cdf079c5eff1222f0/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "getbible/librarian",
+    "url": "https://github.com/getbible/librarian",
+    "existence": "verified repository and commit",
+    "source_commit": "5697ff01062fb3754c6ad75a6bdb98b02b90f638",
+    "license_file": "https://github.com/getbible/librarian/blob/master/LICENSE",
+    "readme": "https://github.com/getbible/librarian/blob/5697ff01062fb3754c6ad75a6bdb98b02b90f638/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "scrollmapper/bible_databases",
+    "url": "https://github.com/scrollmapper/bible_databases",
+    "existence": "verified repository and commit",
+    "source_commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+    "license_file": "https://github.com/scrollmapper/bible_databases/blob/master/LICENSE",
+    "readme": "https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "HelloAOLab/bible-api",
+    "url": "https://github.com/HelloAOLab/bible-api",
+    "existence": "verified repository and commit",
+    "source_commit": "c1da4d31470287e58728968625f712dc4e9af5e9",
+    "license_file": "https://github.com/HelloAOLab/bible-api/blob/main/LICENSE",
+    "readme": "https://github.com/HelloAOLab/bible-api/blob/c1da4d31470287e58728968625f712dc4e9af5e9/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "python-openxml/python-docx",
+    "url": "https://github.com/python-openxml/python-docx",
+    "existence": "verified repository and commit",
+    "source_commit": "e45454602b53e8e572b179ccf1c91093ec9f4ed7",
+    "license_file": "https://github.com/python-openxml/python-docx/blob/master/LICENSE",
+    "readme": "https://github.com/python-openxml/python-docx/blob/e45454602b53e8e572b179ccf1c91093ec9f4ed7/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "tiran/defusedxml",
+    "url": "https://github.com/tiran/defusedxml",
+    "existence": "verified repository and commit",
+    "source_commit": "c7445887f5e1bcea470a16f61369d29870cfcfe1",
+    "license_file": "https://github.com/tiran/defusedxml/blob/main/LICENSE",
+    "readme": "https://github.com/tiran/defusedxml/blob/c7445887f5e1bcea470a16f61369d29870cfcfe1/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "pypdfium2-team/pypdfium2",
+    "url": "https://github.com/pypdfium2-team/pypdfium2",
+    "existence": "verified repository and commit",
+    "source_commit": "131befeb2768dae459dfc900ceace5f14dd92a86",
+    "license_file": null,
+    "readme": "https://github.com/pypdfium2-team/pypdfium2/blob/131befeb2768dae459dfc900ceace5f14dd92a86/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "postgres/postgres",
+    "url": "https://github.com/postgres/postgres",
+    "existence": "verified repository and commit",
+    "source_commit": "63ff11a408febbc7c8a835bddbb2af2d07cac8f0",
+    "license_file": "https://github.com/postgres/postgres/blob/63ff11a408febbc7c8a835bddbb2af2d07cac8f0/COPYRIGHT",
+    "readme": "https://github.com/postgres/postgres/blob/63ff11a408febbc7c8a835bddbb2af2d07cac8f0/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "sqlite/sqlite",
+    "url": "https://github.com/sqlite/sqlite",
+    "existence": "verified repository and commit",
+    "source_commit": "955b13ca6dedb8196fcd568ae742155caf67f8f0",
+    "license_file": "https://github.com/sqlite/sqlite/blob/955b13ca6dedb8196fcd568ae742155caf67f8f0/LICENSE.md",
+    "readme": "https://github.com/sqlite/sqlite/blob/955b13ca6dedb8196fcd568ae742155caf67f8f0/README.md",
+    "decision": "research alternative",
+    "functional_test": {
+      "status": "unverified"
+    }
+  },
+  {
+    "name": "ReportLab",
+    "url": "https://docs.reportlab.com/",
+    "decision": "PDF reports",
+    "functional_test": {
+      "status": "see importer and experiment records"
+    }
+  },
+  {
+    "name": "langid.py",
+    "url": "https://pypi.org/project/langid/",
+    "decision": "local language suggestions",
+    "functional_test": {
+      "status": "see importer and experiment records"
+    }
+  },
+  {
+    "name": "zipfile / ElementTree",
+    "url": "https://docs.python.org/3/library/zipfile.html",
+    "decision": "container and EPUB spine handling using defusedxml",
+    "functional_test": {
+      "status": "see importer and experiment records"
+    }
+  },
+  {
+    "name": "python-docx",
+    "url": "https://python-docx.readthedocs.io/",
+    "decision": "DOCX authoring and fixture option",
+    "functional_test": {
+      "status": "see importer and experiment records"
+    }
+  }
+]

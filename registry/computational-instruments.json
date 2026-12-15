@@ -1,0 +1,1255 @@
+[
+  {
+    "id": "docling",
+    "name": "Docling",
+    "repository": "https://github.com/docling-project/docling",
+    "website": "https://www.docling.ai",
+    "pypi": "docling",
+    "license": "MIT",
+    "formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "description": "Layout-aware document conversion",
+    "capabilities": [
+      "Layout-aware document conversion"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.717697+00:00",
+    "latest_verified": "2.159.0",
+    "upstream_evidence": [
+      "https://www.docling.ai",
+      "https://github.com/docling-project/docling",
+      "https://api.github.com/repos/docling-project/docling",
+      "https://github.com/docling-project/docling/releases/tag/v2.159.0",
+      "https://pypi.org/pypi/docling/json"
+    ],
+    "last_push": "2026-12-15T05:38:17Z",
+    "archived": false,
+    "installed_version": "2.159.0",
+    "installation_location": "BOOKLAB_HOME/tools/docling/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:21:50.469677+00:00",
+    "resources": {
+      "elapsed_seconds": 6.75,
+      "peak_tree_rss_bytes": 347832320
+    },
+    "color": "GREEN",
+    "limitations": "Tested on local HTML. Complex PDF layout and table models need separate model-specific evaluation."
+  },
+  {
+    "id": "ocrmypdf",
+    "name": "OCRmyPDF",
+    "repository": "https://github.com/ocrmypdf/OCRmyPDF",
+    "website": "https://ocrmypdf.readthedocs.io",
+    "pypi": "ocrmypdf",
+    "license": "MPL-2.0",
+    "formats": [
+      "pdf"
+    ],
+    "description": "Searchable PDF and OCR sidecar using Tesseract",
+    "capabilities": [
+      "Searchable PDF and OCR sidecar using Tesseract"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.721215+00:00",
+    "latest_verified": "17.15.1",
+    "upstream_evidence": [
+      "https://ocrmypdf.readthedocs.io",
+      "https://github.com/ocrmypdf/OCRmyPDF",
+      "https://api.github.com/repos/ocrmypdf/OCRmyPDF",
+      "https://github.com/ocrmypdf/OCRmyPDF/releases/tag/v17.15.1",
+      "https://pypi.org/pypi/ocrmypdf/json"
+    ],
+    "last_push": "2026-12-06T05:41:44Z",
+    "archived": false,
+    "installed_version": "17.15.1",
+    "installation_location": "BOOKLAB_HOME/tools/ocrmypdf/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:22:52.233575+00:00",
+    "resources": {
+      "elapsed_seconds": 3.5,
+      "peak_tree_rss_bytes": 141963264
+    },
+    "color": "GREEN",
+    "limitations": "Searchable PDF and sidecar tested on an image-only PDF. This pipeline uses Tesseract; these two results share a recognition engine."
+  },
+  {
+    "id": "tesseract",
+    "name": "Tesseract OCR",
+    "repository": "https://github.com/tesseract-ocr/tesseract",
+    "website": "https://tesseract-ocr.github.io",
+    "pypi": null,
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpg",
+      "jpeg",
+      "pdf"
+    ],
+    "description": "Page OCR and word confidence",
+    "capabilities": [
+      "Page OCR and word confidence"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.721721+00:00",
+    "latest_verified": "5.5.5",
+    "upstream_evidence": [
+      "https://tesseract-ocr.github.io",
+      "https://github.com/tesseract-ocr/tesseract",
+      "https://api.github.com/repos/tesseract-ocr/tesseract",
+      "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5"
+    ],
+    "last_push": "2026-12-14T13:37:54Z",
+    "archived": false,
+    "installed_version": "5.5.5",
+    "installation_location": "tesseract.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:21:22.490870+00:00",
+    "resources": {
+      "elapsed_seconds": 1.406,
+      "peak_tree_rss_bytes": 128008192
+    },
+    "color": "GREEN",
+    "limitations": "Confidence below 70 flags a word for review. Confidence does not measure true error without a reference."
+  },
+  {
+    "id": "paddleocr",
+    "name": "PaddleOCR",
+    "repository": "https://github.com/PaddlePaddle/PaddleOCR",
+    "website": "https://www.paddleocr.ai",
+    "pypi": "paddleocr",
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpg",
+      "jpeg"
+    ],
+    "description": "Text detection and recognition",
+    "capabilities": [
+      "Text detection and recognition"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.725728+00:00",
+    "latest_verified": "3.8.0",
+    "upstream_evidence": [
+      "https://www.paddleocr.ai",
+      "https://github.com/PaddlePaddle/PaddleOCR",
+      "https://api.github.com/repos/PaddlePaddle/PaddleOCR",
+      "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0",
+      "https://pypi.org/pypi/paddleocr/json"
+    ],
+    "last_push": "2026-12-03T07:14:18Z",
+    "archived": false,
+    "installed_version": "3.8.0",
+    "installation_location": "BOOKLAB_HOME/tools/paddleocr/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:25:47.852484+00:00",
+    "resources": {
+      "elapsed_seconds": 7.156,
+      "peak_tree_rss_bytes": 387055616
+    },
+    "color": "GREEN",
+    "limitations": "CPU mobile detector and Latin recognizer tested with oneDNN disabled. GPU execution was not measured."
+  },
+  {
+    "id": "pymupdf",
+    "name": "PyMuPDF",
+    "repository": "https://github.com/pymupdf/PyMuPDF",
+    "website": "https://pymupdf.readthedocs.io",
+    "pypi": "PyMuPDF",
+    "license": "AGPL-3.0",
+    "formats": [
+      "pdf",
+      "epub"
+    ],
+    "description": "Digital text extraction and rasterization",
+    "capabilities": [
+      "Digital text extraction and rasterization"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:49.726729+00:00",
+    "latest_verified": "2.2",
+    "upstream_evidence": [
+      "https://pymupdf.readthedocs.io",
+      "https://github.com/pymupdf/PyMuPDF",
+      "https://api.github.com/repos/pymupdf/PyMuPDF",
+      "https://github.com/pymupdf/PyMuPDF/releases/tag/2.2",
+      "https://pypi.org/pypi/PyMuPDF/json"
+    ],
+    "last_push": "2026-12-14T15:25:13Z",
+    "archived": false,
+    "installed_version": "1.28.2",
+    "installation_location": "python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:21:23.036574+00:00",
+    "resources": {
+      "elapsed_seconds": 0.484,
+      "peak_tree_rss_bytes": 51773440
+    },
+    "color": "GREEN",
+    "limitations": "The PDF adapter uses embedded text in page order. Mixed text/image pages can require force OCR."
+  },
+  {
+    "id": "calibre",
+    "name": "Calibre",
+    "repository": "https://github.com/kovidgoyal/calibre",
+    "website": "https://calibre-ebook.com",
+    "pypi": null,
+    "license": "GPL-3.0",
+    "formats": [
+      "epub",
+      "html",
+      "docx"
+    ],
+    "description": "E-book to plain text",
+    "capabilities": [
+      "E-book to plain text"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:50.708729+00:00",
+    "latest_verified": "v9.20.0",
+    "upstream_evidence": [
+      "https://calibre-ebook.com",
+      "https://github.com/kovidgoyal/calibre",
+      "https://api.github.com/repos/kovidgoyal/calibre",
+      "https://github.com/kovidgoyal/calibre/releases/tag/v9.20.0"
+    ],
+    "last_push": "2026-12-15T03:29:31Z",
+    "archived": false,
+    "installed_version": "9.20.0",
+    "installation_location": "BOOKLAB_HOME/tools/calibre/PFiles64/Calibre2/ebook-convert.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:54.555825+00:00",
+    "resources": {
+      "elapsed_seconds": 4.891,
+      "peak_tree_rss_bytes": 137158656
+    },
+    "color": "GREEN",
+    "limitations": "Text extraction tested on EPUB. Formatting and table geometry are outside the plain-text output."
+  },
+  {
+    "id": "pandoc",
+    "name": "Pandoc",
+    "repository": "https://github.com/jgm/pandoc",
+    "website": "https://pandoc.org",
+    "pypi": null,
+    "license": "GPL-2.0",
+    "formats": [
+      "html",
+      "docx",
+      "epub"
+    ],
+    "description": "Independent plain text rendering",
+    "capabilities": [
+      "Independent plain text rendering"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.278340+00:00",
+    "latest_verified": "3.14",
+    "upstream_evidence": [
+      "https://pandoc.org",
+      "https://github.com/jgm/pandoc",
+      "https://api.github.com/repos/jgm/pandoc",
+      "https://github.com/jgm/pandoc/releases/tag/3.14"
+    ],
+    "last_push": "2026-12-15T07:21:32Z",
+    "archived": false,
+    "installed_version": "pandoc 3.8",
+    "installation_location": "pandoc.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:50.431541+00:00",
+    "resources": {
+      "elapsed_seconds": 0.734,
+      "peak_tree_rss_bytes": 42110976
+    },
+    "color": "GREEN",
+    "limitations": "Plain text rendering tested on HTML. Markdown syntax and block breaks can differ from other renderers."
+  },
+  {
+    "id": "markitdown",
+    "name": "MarkItDown",
+    "repository": "https://github.com/microsoft/markitdown",
+    "website": "https://github.com/microsoft/markitdown",
+    "pypi": "markitdown",
+    "license": "MIT",
+    "formats": [
+      "html",
+      "docx",
+      "pdf"
+    ],
+    "description": "Document-to-Markdown conversion",
+    "capabilities": [
+      "Document-to-Markdown conversion"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.648472+00:00",
+    "latest_verified": "0.1.10",
+    "upstream_evidence": [
+      "https://github.com/microsoft/markitdown",
+      "https://github.com/microsoft/markitdown",
+      "https://api.github.com/repos/microsoft/markitdown",
+      "https://github.com/microsoft/markitdown/releases/tag/v0.1.10",
+      "https://pypi.org/pypi/markitdown/json"
+    ],
+    "last_push": "2026-12-14T08:12:46Z",
+    "archived": false,
+    "installed_version": "0.1.10",
+    "installation_location": "BOOKLAB_HOME/tools/markitdown/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:49.631287+00:00",
+    "resources": {
+      "elapsed_seconds": 13.828,
+      "peak_tree_rss_bytes": 105472000
+    },
+    "color": "GREEN",
+    "limitations": "Local HTML tested without external AI plugins. Markdown may contain generated formatting."
+  },
+  {
+    "id": "biblecompiler",
+    "name": "BibleCompiler",
+    "repository": "https://github.com/Freely-Given-org/BibleCompiler",
+    "website": "https://freely-given.org",
+    "pypi": null,
+    "license": "CC0-1.0",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Planned compiled Bible database",
+    "capabilities": [
+      "Planned compiled Bible database"
+    ],
+    "hardware": "CPU (design)",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.757162+00:00",
+    "latest_verified": "source c73c89213930",
+    "upstream_evidence": [
+      "https://freely-given.org",
+      "https://github.com/Freely-Given-org/BibleCompiler",
+      "https://api.github.com/repos/Freely-Given-org/BibleCompiler",
+      "https://github.com/Freely-Given-org/BibleCompiler/commit/c73c892139304553458a550a13f009a5c6e09064"
+    ],
+    "last_push": "2023-02-22T18:45:24Z",
+    "archived": false,
+    "installed_version": null,
+    "installation_location": null,
+    "installation_status": "unavailable locally",
+    "integrated": false,
+    "benchmarked": false,
+    "integration_status": "PROJECT UNAVAILABLE",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GRAY",
+    "limitations": "The identified Freely-Given repository contains a README, license and gitignore. The organization describes its implementation as forthcoming."
+  },
+  {
+    "id": "u2o",
+    "name": "u2o",
+    "repository": "https://github.com/adyeths/u2o",
+    "website": "https://github.com/adyeths/u2o",
+    "pypi": null,
+    "license": "Unlicense",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM to OSIS",
+    "capabilities": [
+      "USFM to OSIS"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:51.757162+00:00",
+    "latest_verified": "0.7",
+    "upstream_evidence": [
+      "https://github.com/adyeths/u2o",
+      "https://github.com/adyeths/u2o",
+      "https://api.github.com/repos/adyeths/u2o",
+      "https://github.com/adyeths/u2o/releases/tag/0.7"
+    ],
+    "last_push": "2026-05-17T01:48:29Z",
+    "archived": false,
+    "installed_version": "0.7",
+    "installation_location": "BOOKLAB_HOME/tools/u2o/u2o.py",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:30:59.171066+00:00",
+    "resources": {
+      "elapsed_seconds": 1.484,
+      "peak_tree_rss_bytes": 80912384
+    },
+    "color": "GREEN",
+    "limitations": "The converter may alter whitespace and output milestone OSIS. Unicode normalization is disabled by the adapter."
+  },
+  {
+    "id": "bmc",
+    "name": "BibleMultiConverter",
+    "repository": "https://github.com/schierlm/BibleMultiConverter",
+    "website": "https://github.com/schierlm/BibleMultiConverter",
+    "pypi": null,
+    "license": "MIT for BibleMultiConverter; see notices for bundled JARs",
+    "formats": [
+      "usfm",
+      "sfm",
+      "osis"
+    ],
+    "description": "Bible interchange and OSIS export",
+    "capabilities": [
+      "Bible interchange and OSIS export"
+    ],
+    "hardware": "CPU / JVM",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.255790+00:00",
+    "latest_verified": "v0.0.9",
+    "upstream_evidence": [
+      "https://github.com/schierlm/BibleMultiConverter",
+      "https://github.com/schierlm/BibleMultiConverter",
+      "https://api.github.com/repos/schierlm/BibleMultiConverter",
+      "https://github.com/schierlm/BibleMultiConverter/releases/tag/v0.0.9"
+    ],
+    "last_push": "2026-09-30T21:05:55Z",
+    "archived": false,
+    "installed_version": "0.0.9",
+    "installation_location": "BOOKLAB_HOME/tools/bmc/BibleMultiConverter-AllInOneEdition.jar",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:39:58.495807+00:00",
+    "resources": {
+      "elapsed_seconds": 0.562,
+      "peak_tree_rss_bytes": 104787968
+    },
+    "color": "GREEN",
+    "limitations": "USFM to OSIS tested with Java. OSIS export can change heading, whitespace and annotation boundaries."
+  },
+  {
+    "id": "haiola",
+    "name": "Haiola",
+    "repository": "https://github.com/kahunapule/haiola",
+    "website": "https://haiola.org",
+    "pypi": null,
+    "license": "LGPL-3.0-or-later for the published library; package includes GPL components",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM to USFX publishing tools",
+    "capabilities": [
+      "USFM to USFX publishing tools"
+    ],
+    "hardware": "CPU / .NET",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.679588+00:00",
+    "latest_verified": "source 5df979cb8a31",
+    "upstream_evidence": [
+      "https://haiola.org",
+      "https://github.com/kahunapule/haiola",
+      "https://api.github.com/repos/kahunapule/haiola",
+      "https://github.com/kahunapule/haiola/commit/5df979cb8a315b5cfd7ee7828befc0219ca14e0d"
+    ],
+    "last_push": "2024-11-07T03:12:27Z",
+    "archived": false,
+    "installed_version": "library from official haiola.zip",
+    "installation_location": "BOOKLAB_HOME/tools/haiola/Haiola/HaiolaConvert.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:30:56.303871+00:00",
+    "resources": {
+      "elapsed_seconds": 0.969,
+      "peak_tree_rss_bytes": 48824320
+    },
+    "color": "GREEN",
+    "limitations": "The distributed usfm2usfx CLI emitted an empty USFX on the fixture. The tested bridge initializes the public library with the source book ID."
+  },
+  {
+    "id": "usfmtools",
+    "name": "USFM-Tools",
+    "repository": "https://github.com/openenglishbible/USFM-Tools",
+    "website": "https://github.com/openenglishbible/USFM-Tools",
+    "pypi": null,
+    "license": "MIT",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM markup and typography lint",
+    "capabilities": [
+      "USFM markup and typography lint"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:52.846475+00:00",
+    "latest_verified": "source 91df2d6f75c2",
+    "upstream_evidence": [
+      "https://github.com/openenglishbible/USFM-Tools",
+      "https://github.com/openenglishbible/USFM-Tools",
+      "https://api.github.com/repos/openenglishbible/USFM-Tools",
+      "https://github.com/openenglishbible/USFM-Tools/commit/91df2d6f75c2468babcff3b55f3d459eeb6c2052",
+      "https://github.com/Bible-Translation-Tools/usfm-tools"
+    ],
+    "last_push": "2026-07-24T07:06:31Z",
+    "archived": false,
+    "installed_version": "91df2d6f75c2",
+    "installation_location": "BOOKLAB_HOME/tools/oeb-usfm/check/check.py",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:28.026031+00:00",
+    "resources": {
+      "elapsed_seconds": 0.313,
+      "peak_tree_rss_bytes": 39526400
+    },
+    "color": "GREEN",
+    "limitations": "Uses the MIT OpenEnglishBible checker. Its diagnostics are advisory. The separate Bible-Translation-Tools checkout has no root license file or GitHub license declaration established here."
+  },
+  {
+    "id": "bibleome",
+    "name": "Bibleome",
+    "repository": "https://github.com/bibleome/bibleome",
+    "website": "https://bibleome.org",
+    "pypi": "bibleome",
+    "license": "Apache-2.0",
+    "formats": [
+      "usfm",
+      "osis"
+    ],
+    "description": "Translation-pack verse extraction",
+    "capabilities": [
+      "Translation-pack verse extraction"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.104714+00:00",
+    "latest_verified": "0.4.3",
+    "upstream_evidence": [
+      "https://bibleome.org",
+      "https://github.com/bibleome/bibleome",
+      "https://api.github.com/repos/bibleome/bibleome",
+      "https://github.com/bibleome/bibleome/releases/tag/v0.3.1",
+      "https://pypi.org/pypi/bibleome/json"
+    ],
+    "last_push": "2026-12-11T23:37:49Z",
+    "archived": false,
+    "installed_version": "0.4.3",
+    "installation_location": "BOOKLAB_HOME/tools/bibleome/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:27.341178+00:00",
+    "resources": {
+      "elapsed_seconds": 0.219,
+      "peak_tree_rss_bytes": 25276416
+    },
+    "color": "GREEN",
+    "limitations": "The translation-pack parser flattens annotations and merges text segments. No semantic database or hosted service is required."
+  },
+  {
+    "id": "sword",
+    "name": "CrossWire SWORD",
+    "repository": "https://crosswire.org/svn/sword/trunk/",
+    "website": "https://www.crosswire.org/sword/",
+    "pypi": null,
+    "license": "GPL-2.0",
+    "formats": [
+      "osis"
+    ],
+    "description": "Compile OSIS into an indexed SWORD module",
+    "capabilities": [
+      "Compile OSIS into an indexed SWORD module"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": "1.9.0",
+    "upstream_evidence": [
+      "https://www.crosswire.org/sword/",
+      "https://crosswire.org/svn/sword/trunk/",
+      "https://www.crosswire.org/sword/software/swordapi.jsp"
+    ],
+    "installed_version": "1.7.0-1 / r2893",
+    "installation_location": "BOOKLAB_HOME/tools/sword/osis2mod.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:28.609079+00:00",
+    "resources": {
+      "elapsed_seconds": 0.546,
+      "peak_tree_rss_bytes": 33497088
+    },
+    "color": "GREEN",
+    "limitations": "CrossWire's Windows CLI compiled container OSIS on the fixture. Module ZIP reading uses the separate PySword adapter. Encrypted modules are unsupported."
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite + FTS5",
+    "repository": "https://sqlite.org/src/",
+    "website": "https://sqlite.org",
+    "pypi": null,
+    "license": "Public domain",
+    "formats": [
+      "sqlite",
+      "db"
+    ],
+    "description": "Integrity, full text search, offline reads",
+    "capabilities": [
+      "Integrity, full text search, offline reads"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": "3.55.0",
+    "upstream_evidence": [
+      "https://sqlite.org",
+      "https://sqlite.org/src/",
+      "https://sqlite.org/changes.html"
+    ],
+    "installed_version": "3.53.1",
+    "installation_location": "python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:58.430476+00:00",
+    "resources": {
+      "elapsed_seconds": 0.469,
+      "peak_tree_rss_bytes": 25460736
+    },
+    "color": "GREEN",
+    "limitations": "Requires an FTS5-enabled SQLite build. Exact spelling and diacritics remain in the stored text."
+  },
+  {
+    "id": "paperless",
+    "name": "Paperless-ngx",
+    "repository": "https://github.com/paperless-ngx/paperless-ngx",
+    "website": "https://docs.paperless-ngx.com",
+    "pypi": null,
+    "license": "GPL-3.0",
+    "formats": [
+      "json"
+    ],
+    "description": "Fetch an existing local document transcription via REST",
+    "capabilities": [
+      "Fetch an existing local document transcription via REST"
+    ],
+    "hardware": "CPU / optional external OCR",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.179981+00:00",
+    "latest_verified": "v3.6.1",
+    "upstream_evidence": [
+      "https://docs.paperless-ngx.com",
+      "https://github.com/paperless-ngx/paperless-ngx",
+      "https://api.github.com/repos/paperless-ngx/paperless-ngx",
+      "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1"
+    ],
+    "last_push": "2026-12-15T07:36:54Z",
+    "archived": false,
+    "installed_version": null,
+    "installation_location": null,
+    "installation_status": "unavailable locally",
+    "integrated": true,
+    "benchmarked": false,
+    "integration_status": "AVAILABLE THROUGH EXTERNAL ADAPTER",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "YELLOW",
+    "limitations": "Read-only loopback REST adapter implemented. This Windows host has no active Linux Docker engine or configured Paperless document/token. A live response remains unverified."
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL",
+    "repository": "https://git.postgresql.org/gitweb/?p=postgresql.git",
+    "website": "https://www.postgresql.org",
+    "pypi": null,
+    "license": "PostgreSQL",
+    "formats": [
+      "sql",
+      "dump"
+    ],
+    "description": "Install universal schema and verify native archives",
+    "capabilities": [
+      "Install universal schema and verify native archives"
+    ],
+    "hardware": "CPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.191372+00:00",
+    "latest_verified": "19.0",
+    "upstream_evidence": [
+      "https://www.postgresql.org",
+      "https://git.postgresql.org/gitweb/?p=postgresql.git",
+      "https://www.postgresql.org/"
+    ],
+    "installed_version": "18.6",
+    "installation_location": "pg_restore.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:57.888271+00:00",
+    "resources": {
+      "elapsed_seconds": 0.406,
+      "peak_tree_rss_bytes": 29143040
+    },
+    "color": "GREEN",
+    "limitations": "PostgreSQL 18.6 restored the sample custom archive. The benchmark measures archive inspection; full restore is a separate acceptance check."
+  },
+  {
+    "id": "piper",
+    "name": "Piper Neural TTS",
+    "repository": "https://github.com/OHF-Voice/piper1-gpl",
+    "website": "https://github.com/OHF-Voice/piper1-gpl",
+    "pypi": "piper-tts",
+    "license": "GPL-3.0",
+    "formats": [
+      "txt"
+    ],
+    "description": "Generate offline narration with a separately licensed local voice",
+    "capabilities": [
+      "Generate offline narration with a separately licensed local voice"
+    ],
+    "hardware": "CPU / ONNX",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:53.191372+00:00",
+    "latest_verified": "1.9.1",
+    "upstream_evidence": [
+      "https://github.com/OHF-Voice/piper1-gpl",
+      "https://github.com/OHF-Voice/piper1-gpl",
+      "https://api.github.com/repos/OHF-Voice/piper1-gpl",
+      "https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.9.1",
+      "https://pypi.org/pypi/piper-tts/json"
+    ],
+    "last_push": "2026-12-14T16:22:40Z",
+    "archived": false,
+    "installed_version": "1.8.0",
+    "installation_location": "piper.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:35.755496+00:00",
+    "resources": {
+      "elapsed_seconds": 7.094,
+      "peak_tree_rss_bytes": 208941056
+    },
+    "color": "GREEN",
+    "limitations": "Tested with an existing local German voice. Model licensing is separate; no voice files are bundled. The benchmark checks a nonempty WAV, not pronunciation."
+  },
+  {
+    "id": "easyocr",
+    "name": "EasyOCR",
+    "repository": "https://github.com/JaidedAI/EasyOCR",
+    "website": "https://github.com/JaidedAI/EasyOCR",
+    "pypi": "easyocr",
+    "license": "Apache-2.0",
+    "formats": [
+      "png",
+      "jpeg",
+      "jpg"
+    ],
+    "description": "Neural text detection and reading order",
+    "capabilities": [
+      "Neural text detection and reading order"
+    ],
+    "hardware": "CPU / GPU",
+    "official": true,
+    "checked_utc": "2026-12-15T07:37:54.134354+00:00",
+    "latest_verified": "1.7.2",
+    "upstream_evidence": [
+      "https://github.com/JaidedAI/EasyOCR",
+      "https://github.com/JaidedAI/EasyOCR",
+      "https://api.github.com/repos/JaidedAI/EasyOCR",
+      "https://github.com/JaidedAI/EasyOCR/releases/tag/v1.7.2",
+      "https://pypi.org/pypi/easyocr/json"
+    ],
+    "last_push": "2026-11-13T00:06:56Z",
+    "archived": false,
+    "installed_version": "1.7.2",
+    "installation_location": "BOOKLAB_HOME/tools/easyocr/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:22:51.623273+00:00",
+    "resources": {
+      "elapsed_seconds": 46.531,
+      "peak_tree_rss_bytes": 897306624
+    },
+    "color": "GREEN",
+    "limitations": "CPU Latin recognizer evaluated against a single bilingual image. Reading-order accuracy on complex pages remains unmeasured."
+  },
+  {
+    "id": "ebible",
+    "name": "BibleNLP/eBible",
+    "repository": "https://github.com/BibleNLP/ebible",
+    "website": "https://github.com/BibleNLP/ebible",
+    "pypi": null,
+    "license": "per-edition",
+    "formats": [
+      "txt"
+    ],
+    "description": "Parallel verse corpus and inventories",
+    "capabilities": [
+      "Parallel verse corpus and inventories"
+    ],
+    "hardware": "data",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.313707+00:00",
+    "latest_verified": "v1.0.2",
+    "upstream_evidence": [
+      "https://github.com/BibleNLP/ebible",
+      "https://github.com/BibleNLP/ebible",
+      "https://api.github.com/repos/BibleNLP/ebible",
+      "https://github.com/BibleNLP/ebible/releases/tag/v1.0.2"
+    ],
+    "last_push": "2026-11-14T05:02:13Z",
+    "archived": false,
+    "installed_version": null,
+    "installation_location": null,
+    "installation_status": "unavailable locally",
+    "integrated": false,
+    "benchmarked": false,
+    "integration_status": "UNVERIFIED",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GRAY",
+    "limitations": "BibleNLP/eBible is a dataset of separately licensed editions. The example uses publisher material from eBible.org. These are distinct sources."
+  },
+  {
+    "id": "bibleorgsys",
+    "name": "BibleOrgSys",
+    "repository": "https://github.com/Freely-Given-org/BibleOrgSys",
+    "website": "https://freely-given.org",
+    "pypi": "BibleOrgSys",
+    "license": "MPL-2.0",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Bible format processing and validation",
+    "capabilities": [
+      "Bible format processing and validation"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.314707+00:00",
+    "latest_verified": "0.0.20",
+    "upstream_evidence": [
+      "https://freely-given.org",
+      "https://github.com/Freely-Given-org/BibleOrgSys",
+      "https://api.github.com/repos/Freely-Given-org/BibleOrgSys",
+      "https://github.com/Freely-Given-org/BibleOrgSys/releases/tag/v0.44",
+      "https://pypi.org/pypi/BibleOrgSys/json"
+    ],
+    "last_push": "2026-12-15T07:12:08Z",
+    "archived": false,
+    "installed_version": "0.0.20",
+    "installation_location": "BOOKLAB_HOME/tools/bibleorgsys/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:39:57.710032+00:00",
+    "resources": {
+      "elapsed_seconds": 0.297,
+      "peak_tree_rss_bytes": 29171712
+    },
+    "color": "GREEN",
+    "limitations": "The adapter queries numeric chapter and verse positions. Preserve nonnumeric labels with the primary USFM adapter."
+  },
+  {
+    "id": "usfmgrammar",
+    "name": "usfm-grammar",
+    "repository": "https://github.com/Bridgeconn/usfm-grammar",
+    "website": "https://usfmgrammar.vachanengine.org",
+    "pypi": "usfm-grammar",
+    "license": "MIT",
+    "formats": [
+      "usfm",
+      "sfm"
+    ],
+    "description": "USFM grammar and USJ tree",
+    "capabilities": [
+      "USFM grammar and USJ tree"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.539238+00:00",
+    "latest_verified": "3.2.3",
+    "upstream_evidence": [
+      "https://usfmgrammar.vachanengine.org",
+      "https://github.com/Bridgeconn/usfm-grammar",
+      "https://api.github.com/repos/Bridgeconn/usfm-grammar",
+      "https://github.com/Bridgeconn/usfm-grammar/releases/tag/v3.2.3",
+      "https://pypi.org/pypi/usfm-grammar/json"
+    ],
+    "last_push": "2026-12-05T00:55:42Z",
+    "archived": false,
+    "installed_version": "3.2.3",
+    "installation_location": "python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:19:59.165888+00:00",
+    "resources": {
+      "elapsed_seconds": 0.687,
+      "peak_tree_rss_bytes": 47017984
+    },
+    "color": "GREEN",
+    "limitations": "USJ-based structural extraction. Unsupported grammar yields an error. Markup and whitespace can differ between reading views."
+  },
+  {
+    "id": "usfm3",
+    "name": "usfm3",
+    "repository": "https://github.com/jcuenod/usfm3",
+    "website": "https://pypi.org/project/usfm3/",
+    "pypi": "usfm3",
+    "license": "MIT",
+    "formats": [
+      "usfm"
+    ],
+    "description": "Rust-backed USFM parser and native verse map",
+    "capabilities": [
+      "USFM diagnostics and verse extraction"
+    ],
+    "hardware": "CPU / Rust",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:54.546751+00:00",
+    "latest_verified": "0.3.2",
+    "upstream_evidence": [
+      "https://pypi.org/project/usfm3/",
+      "https://github.com/jcuenod/usfm3",
+      "https://api.github.com/repos/jcuenod/usfm3",
+      "https://github.com/jcuenod/usfm3/releases/tag/v0.3.2",
+      "https://pypi.org/pypi/usfm3/json"
+    ],
+    "last_push": "2026-11-02T16:03:05Z",
+    "archived": false,
+    "installed_version": "0.3.2",
+    "installation_location": "BOOKLAB_HOME/tools/usfm3/Scripts/python.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:39:57.892697+00:00",
+    "resources": {
+      "elapsed_seconds": 0.157,
+      "peak_tree_rss_bytes": 22478848
+    },
+    "color": "GREEN",
+    "limitations": "Rust-backed Python package by jcuenod. Its vref map merges repeated references and drops empty ones; diagnostics are saved separately."
+  },
+  {
+    "id": "umi",
+    "name": "Umi-OCR",
+    "repository": "https://github.com/hiroi-sora/Umi-OCR",
+    "website": "https://github.com/hiroi-sora/Umi-OCR",
+    "pypi": null,
+    "license": "MIT",
+    "formats": [
+      "png"
+    ],
+    "description": "Desktop OCR client with local HTTP API",
+    "capabilities": [
+      "Desktop OCR client with local HTTP API"
+    ],
+    "hardware": "CPU / backend dependent",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.209021+00:00",
+    "latest_verified": "v2.1.5",
+    "upstream_evidence": [
+      "https://github.com/hiroi-sora/Umi-OCR",
+      "https://github.com/hiroi-sora/Umi-OCR",
+      "https://api.github.com/repos/hiroi-sora/Umi-OCR",
+      "https://github.com/hiroi-sora/Umi-OCR/releases/tag/v2.1.5"
+    ],
+    "last_push": "2025-11-20T14:58:13Z",
+    "archived": false,
+    "installed_version": null,
+    "installation_location": null,
+    "installation_status": "unavailable locally",
+    "integrated": false,
+    "benchmarked": false,
+    "integration_status": "UNVERIFIED",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GRAY",
+    "limitations": "Separate optional desktop OCR service. No Umi endpoint was configured or live-tested on this machine."
+  },
+  {
+    "id": "sqlserver",
+    "name": "Microsoft SQL Server 2022",
+    "repository": "https://learn.microsoft.com/sql/",
+    "website": "https://www.microsoft.com/sql-server",
+    "pypi": null,
+    "license": "Proprietary; optional existing export target",
+    "formats": [
+      "sql",
+      "bak"
+    ],
+    "description": "Install scripts and verify native backups",
+    "capabilities": [
+      "Install scripts and verify native backups"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.405439+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://www.microsoft.com/sql-server",
+      "https://learn.microsoft.com/sql/"
+    ],
+    "installed_version": "16.0.1230.4",
+    "installation_location": "SQLCMD.EXE",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:30:11.157997+00:00",
+    "resources": {
+      "elapsed_seconds": 1.0,
+      "peak_tree_rss_bytes": 41517056
+    },
+    "color": "GREEN",
+    "limitations": "An existing SQL Server 2022 Developer instance verified a native backup. The portable engine requires no Microsoft server installation."
+  },
+  {
+    "id": "qwen",
+    "name": "Local Qwen models",
+    "repository": "https://github.com/QwenLM/Qwen3",
+    "website": "https://qwenlm.github.io",
+    "pypi": null,
+    "license": "per-model",
+    "formats": [
+      "txt"
+    ],
+    "description": "Generate separate correction proposals",
+    "capabilities": [
+      "Generate separate correction proposals"
+    ],
+    "hardware": "CPU / GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.405439+00:00",
+    "latest_verified": "source 7a2f61ffc7a2",
+    "upstream_evidence": [
+      "https://qwenlm.github.io",
+      "https://github.com/QwenLM/Qwen3",
+      "https://api.github.com/repos/QwenLM/Qwen3",
+      "https://github.com/QwenLM/Qwen3/commit/7a2f61ffc7a20d47efcd2bf97f6f2bf52729042e",
+      "https://huggingface.co/Qwen/Qwen3-4B"
+    ],
+    "last_push": "2026-01-09T03:05:47Z",
+    "archived": false,
+    "installed_version": "Qwen3-4B Q4_K_M",
+    "installation_location": "llama-cli.exe",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": true,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:38:01.565060+00:00",
+    "resources": {
+      "elapsed_seconds": 10.969,
+      "peak_tree_rss_bytes": 4680949760
+    },
+    "color": "GREEN",
+    "limitations": "Existing 4B GGUF was used locally on CPU for a pending suggestion. The larger model was not loaded. No weights are distributed."
+  },
+  {
+    "id": "onnx",
+    "name": "ONNX Runtime",
+    "repository": "https://github.com/microsoft/onnxruntime",
+    "website": "https://onnxruntime.ai",
+    "pypi": "onnxruntime",
+    "license": "MIT",
+    "formats": [
+      "onnx"
+    ],
+    "description": "Local inference providers for voice and recognition",
+    "capabilities": [
+      "Local inference providers for voice and recognition"
+    ],
+    "hardware": "CPU / GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.519117+00:00",
+    "latest_verified": "1.32.0",
+    "upstream_evidence": [
+      "https://onnxruntime.ai",
+      "https://github.com/microsoft/onnxruntime",
+      "https://api.github.com/repos/microsoft/onnxruntime",
+      "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0",
+      "https://pypi.org/pypi/onnxruntime/json"
+    ],
+    "last_push": "2026-12-15T06:06:41Z",
+    "archived": false,
+    "installed_version": "1.32.0",
+    "installation_location": "python.exe",
+    "installation_status": "installed",
+    "integrated": false,
+    "benchmarked": false,
+    "integration_status": "INSTALLED BUT NOT INTEGRATED",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GRAY",
+    "limitations": "Local CPU execution is used by Piper. CUDA provider execution was not independently established for the lab environment."
+  },
+  {
+    "id": "cuda",
+    "name": "CUDA infrastructure",
+    "repository": "https://developer.nvidia.com/cuda-toolkit",
+    "website": "https://developer.nvidia.com/cuda-toolkit",
+    "pypi": null,
+    "license": "Proprietary; optional existing runtime",
+    "formats": [
+      "onnx"
+    ],
+    "description": "Accelerator availability",
+    "capabilities": [
+      "Accelerator availability"
+    ],
+    "hardware": "GPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.692963+00:00",
+    "latest_verified": null,
+    "upstream_evidence": [
+      "https://developer.nvidia.com/cuda-toolkit",
+      "https://developer.nvidia.com/cuda-toolkit"
+    ],
+    "installed_version": "Build cuda_13.5.r13.5/compiler.39125733_0",
+    "installation_location": "nvcc.EXE",
+    "installation_status": "installed",
+    "integrated": false,
+    "benchmarked": false,
+    "integration_status": "INSTALLED BUT NOT INTEGRATED",
+    "functional_status": "unverified",
+    "last_verification": null,
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GRAY",
+    "limitations": "Existing driver/toolkit was discovered. GPU availability does not establish that an OCR or Qwen worker used GPU."
+  },
+  {
+    "id": "reader",
+    "name": "Free Bible Reader",
+    "repository": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "website": "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+    "pypi": null,
+    "license": "MIT (code); edition-specific data rights",
+    "formats": [
+      "sqlite"
+    ],
+    "description": "Inspect, import and search reader packages",
+    "capabilities": [
+      "Inspect, import and search reader packages"
+    ],
+    "hardware": "CPU",
+    "official": false,
+    "checked_utc": "2026-12-15T07:37:55.692963+00:00",
+    "latest_verified": "v0.3.3",
+    "upstream_evidence": [
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader",
+      "https://api.github.com/repos/chatgptopenaiagi/Free-Bible-Reader",
+      "https://github.com/chatgptopenaiagi/Free-Bible-Reader/releases/tag/v0.3.3"
+    ],
+    "last_push": "2026-12-14T10:45:54Z",
+    "archived": false,
+    "installed_version": "0.4.1 desktop source / Android APK",
+    "installation_location": "Free Bible Reader source checkout",
+    "installation_status": "installed",
+    "integrated": true,
+    "benchmarked": false,
+    "integration_status": "INTEGRATED AND FUNCTIONALLY VERIFIED",
+    "functional_status": "verified",
+    "last_verification": "2026-12-15T07:35:29.660823+00:00",
+    "resources": {
+      "elapsed_seconds": null,
+      "peak_tree_rss_bytes": null
+    },
+    "color": "GREEN",
+    "limitations": "The reader's own importer performed a full host-profile import. See separate Android acceptance evidence for device scope."
+  }
+]

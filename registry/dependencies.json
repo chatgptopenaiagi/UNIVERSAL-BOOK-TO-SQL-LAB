@@ -1,0 +1,576 @@
+[
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "attrs-26.1.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "beautifulsoup4",
+    "version": "4.15.0",
+    "license_metadata": "MIT License",
+    "requires": [
+      "soupsieve>=1.6.1",
+      "typing-extensions>=4.0.0",
+      "cchardet; extra == 'cchardet'",
+      "chardet; extra == 'chardet'",
+      "charset-normalizer; extra == 'charset-normalizer'",
+      "html5lib; extra == 'html5lib'",
+      "lxml; extra == 'lxml'"
+    ],
+    "license_files": [
+      "beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+      "beautifulsoup4-4.15.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "license_metadata": "BSD License",
+    "requires": [],
+    "license_files": [
+      "colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "license_metadata": "PSFL",
+    "requires": [],
+    "license_files": [
+      "defusedxml-0.7.1.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "flatbuffers",
+    "version": "26.12.11",
+    "license_metadata": "Apache 2.0",
+    "requires": [],
+    "license_files": [
+      "flatbuffers-26.12.11.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license_metadata": "MIT",
+    "requires": [
+      "attrs>=22.2.0",
+      "jsonschema-specifications>=2023.03.6",
+      "referencing>=0.28.4",
+      "rpds-py>=0.25.0",
+      "fqdn; extra == 'format'",
+      "idna; extra == 'format'",
+      "isoduration; extra == 'format'",
+      "jsonpointer>1.13; extra == 'format'",
+      "rfc3339-validator; extra == 'format'",
+      "rfc3987; extra == 'format'",
+      "uri-template; extra == 'format'",
+      "webcolors>=1.11; extra == 'format'",
+      "fqdn; extra == 'format-nongpl'",
+      "idna; extra == 'format-nongpl'",
+      "isoduration; extra == 'format-nongpl'",
+      "jsonpointer>1.13; extra == 'format-nongpl'",
+      "rfc3339-validator; extra == 'format-nongpl'",
+      "rfc3986-validator>0.1.0; extra == 'format-nongpl'",
+      "rfc3987-syntax>=1.1.0; extra == 'format-nongpl'",
+      "uri-template; extra == 'format-nongpl'",
+      "webcolors>=24.6.0; extra == 'format-nongpl'"
+    ],
+    "license_files": [
+      "jsonschema-4.26.0.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license_metadata": "MIT",
+    "requires": [
+      "referencing>=0.31.0"
+    ],
+    "license_files": [
+      "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "name": "langid",
+    "version": "1.1.6",
+    "license_metadata": "BSD",
+    "requires": [
+      "numpy"
+    ],
+    "license_files": []
+  },
+  {
+    "name": "lxml",
+    "version": "6.1.3",
+    "license_metadata": "BSD-3-Clause",
+    "requires": [
+      "cssselect>=0.7; extra == \"cssselect\"",
+      "html5lib; extra == \"html5\"",
+      "BeautifulSoup4; extra == \"htmlsoup\"",
+      "lxml_html_clean; extra == \"html-clean\""
+    ],
+    "license_files": [
+      "lxml-6.1.3.dist-info/licenses/LICENSE.txt",
+      "lxml-6.1.3.dist-info/licenses/LICENSES.txt"
+    ]
+  },
+  {
+    "name": "networkx",
+    "version": "3.7",
+    "license_metadata": "BSD-3-Clause",
+    "requires": [
+      "asv>=0.6.5; extra == \"benchmarking\"",
+      "py-rattler<0.22,>=0.21; extra == \"benchmarking\"",
+      "virtualenv; extra == \"benchmarking\"",
+      "numpy>=2.2; extra == \"default\"",
+      "scipy>=1.15; extra == \"default\"",
+      "matplotlib>=3.10; extra == \"default\"",
+      "pandas>=2.3; extra == \"default\"",
+      "pre-commit>=4.1; extra == \"developer\"",
+      "mypy>=1.15; extra == \"developer\"",
+      "sphinx>=8.0; extra == \"doc\"",
+      "pydata-sphinx-theme>=0.16; extra == \"doc\"",
+      "sphinx-gallery>=0.18; extra == \"doc\"",
+      "numpydoc>=1.8.0; extra == \"doc\"",
+      "pillow>=10; extra == \"doc\"",
+      "texext>=0.6.7; extra == \"doc\"",
+      "myst-nb>=1.1; extra == \"doc\"",
+      "intersphinx-registry; extra == \"doc\"",
+      "osmnx>=2.0.0; extra == \"example\"",
+      "momepy>=0.7.2; extra == \"example\"",
+      "contextily>=1.6; extra == \"example\"",
+      "seaborn>=0.13; extra == \"example\"",
+      "cairocffi>=1.7; extra == \"example\"",
+      "igraph>=0.11; extra == \"example\"",
+      "scikit-learn>=1.6; extra == \"example\"",
+      "iplotx>=0.9.0; extra == \"example\"",
+      "hiveplotlib>=0.28; extra == \"example\"",
+      "lxml>=4.6; extra == \"extra\"",
+      "pygraphviz>=2.0; extra == \"extra\"",
+      "pydot>=3.0.1; extra == \"extra\"",
+      "sympy>=1.10; extra == \"extra\"",
+      "build>=0.10; extra == \"release\"",
+      "twine>=4.0; extra == \"release\"",
+      "wheel>=0.40; extra == \"release\"",
+      "changelist==0.5; extra == \"release\"",
+      "pytest>=7.2; extra == \"test\"",
+      "pytest-cov>=4.0; extra == \"test\"",
+      "pytest-xdist>=3.0; extra == \"test\"",
+      "pytest-mpl; extra == \"test-extras\"",
+      "pytest-randomly; extra == \"test-extras\""
+    ],
+    "license_files": [
+      "networkx-3.7.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.5",
+    "license_metadata": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "requires": [],
+    "license_files": [
+      "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md"
+    ]
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.32.0",
+    "license_metadata": "MIT License",
+    "requires": [
+      "flatbuffers",
+      "numpy>=1.21.6",
+      "packaging",
+      "protobuf>=4.25.8",
+      "sympy; extra == \"symbolic\"",
+      "ml_dtypes; extra == \"quantization\""
+    ],
+    "license_files": [
+      "onnxruntime/LICENSE"
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "license_metadata": "Apache-2.0 OR BSD-2-Clause",
+    "requires": [],
+    "license_files": [
+      "packaging-26.4.dist-info/licenses/LICENSE",
+      "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+      "packaging/licenses/__init__.py",
+      "packaging/licenses/_spdx.py"
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "license_metadata": "MIT-CMU",
+    "requires": [
+      "furo; extra == \"docs\"",
+      "olefile; extra == \"docs\"",
+      "sphinx>=8.2; extra == \"docs\"",
+      "sphinx-autobuild; extra == \"docs\"",
+      "sphinx-copybutton; extra == \"docs\"",
+      "sphinx-inline-tabs; extra == \"docs\"",
+      "sphinxext-opengraph; extra == \"docs\"",
+      "olefile; extra == \"fpx\"",
+      "olefile; extra == \"mic\"",
+      "arro3-compute; extra == \"test-arrow\"",
+      "arro3-core; extra == \"test-arrow\"",
+      "nanoarrow; extra == \"test-arrow\"",
+      "pyarrow; extra == \"test-arrow\"",
+      "coverage>=7.4.2; extra == \"tests\"",
+      "defusedxml; extra == \"tests\"",
+      "markdown2; extra == \"tests\"",
+      "olefile; extra == \"tests\"",
+      "packaging; extra == \"tests\"",
+      "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+      "pytest; extra == \"tests\"",
+      "pytest-cov; extra == \"tests\"",
+      "pytest-timeout; extra == \"tests\"",
+      "pytest-xdist; extra == \"tests\"",
+      "setuptools; extra == \"tests\"",
+      "trove-classifiers>=2024.10.12; extra == \"tests\"",
+      "defusedxml; extra == \"xmp\""
+    ],
+    "license_files": [
+      "pillow-13.0.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "pluggy-1.7.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "protobuf",
+    "version": "7.37.0",
+    "license_metadata": "BSD-3-Clause",
+    "requires": [],
+    "license_files": [
+      "protobuf-7.37.0.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "psutil",
+    "version": "7.2.2",
+    "license_metadata": "BSD-3-Clause",
+    "requires": [
+      "psleak ; extra == 'dev'",
+      "pytest ; extra == 'dev'",
+      "pytest-instafail ; extra == 'dev'",
+      "pytest-xdist ; extra == 'dev'",
+      "setuptools ; extra == 'dev'",
+      "abi3audit ; extra == 'dev'",
+      "black ; extra == 'dev'",
+      "check-manifest ; extra == 'dev'",
+      "coverage ; extra == 'dev'",
+      "packaging ; extra == 'dev'",
+      "pylint ; extra == 'dev'",
+      "pyperf ; extra == 'dev'",
+      "pypinfo ; extra == 'dev'",
+      "pytest-cov ; extra == 'dev'",
+      "requests ; extra == 'dev'",
+      "rstcheck ; extra == 'dev'",
+      "ruff ; extra == 'dev'",
+      "sphinx ; extra == 'dev'",
+      "sphinx-rtd-theme ; extra == 'dev'",
+      "toml-sort ; extra == 'dev'",
+      "twine ; extra == 'dev'",
+      "validate-pyproject[all] ; extra == 'dev'",
+      "virtualenv ; extra == 'dev'",
+      "vulture ; extra == 'dev'",
+      "wheel ; extra == 'dev'",
+      "colorama ; (os_name == \"nt\") and extra == 'dev'",
+      "pyreadline3 ; (os_name == \"nt\") and extra == 'dev'",
+      "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "psleak ; extra == 'test'",
+      "pytest ; extra == 'test'",
+      "pytest-instafail ; extra == 'test'",
+      "pytest-xdist ; extra == 'test'",
+      "setuptools ; extra == 'test'",
+      "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+      "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'",
+      "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'test'"
+    ],
+    "license_files": [
+      "psutil-7.2.2.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "license_metadata": "BSD-2-Clause",
+    "requires": [
+      "colorama>=0.4.6; extra == 'windows-terminal'"
+    ],
+    "license_files": [
+      "pygments-2.21.0.dist-info/licenses/AUTHORS",
+      "pygments-2.21.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pymupdf",
+    "version": "1.28.2",
+    "license_metadata": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+    "requires": [],
+    "license_files": [
+      "pymupdf-1.28.2.dist-info/COPYING"
+    ]
+  },
+  {
+    "name": "pymupdf4llm",
+    "version": "2.2",
+    "license_metadata": "Unspecified; inspect bundled notices",
+    "requires": [
+      "pymupdf==2.2",
+      "pymupdf_layout==2.2"
+    ],
+    "license_files": []
+  },
+  {
+    "name": "pymupdf_layout",
+    "version": "2.2",
+    "license_metadata": "Unspecified; inspect bundled notices",
+    "requires": [
+      "pymupdf==2.2",
+      "pymupdf4llm==2.2"
+    ],
+    "license_files": []
+  },
+  {
+    "name": "pysword",
+    "version": "0.2.8",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "pysword-0.2.8.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "license_metadata": "MIT",
+    "requires": [
+      "colorama>=0.4; sys_platform == \"win32\"",
+      "exceptiongroup>=1; python_version < \"3.11\"",
+      "iniconfig>=2",
+      "packaging>=24",
+      "pluggy<2,>=1.6",
+      "pygments>=2.15",
+      "tomli>=2; python_version < \"3.11\"",
+      "argcomplete; extra == \"dev\"",
+      "asynctest; python_version < \"3.11\" and extra == \"dev\"",
+      "attrs>=23.1; extra == \"dev\"",
+      "coverage>=7.5; extra == \"dev\"",
+      "hypothesis>=6.75; extra == \"dev\"",
+      "mock; extra == \"dev\"",
+      "numpy>=1.26; extra == \"dev\"",
+      "pexpect>=4.9; extra == \"dev\"",
+      "pytest-xdist>=3.5; extra == \"dev\"",
+      "pyyaml; extra == \"dev\"",
+      "requests; extra == \"dev\"",
+      "setuptools; extra == \"dev\"",
+      "xmlschema; extra == \"dev\""
+    ],
+    "license_files": [
+      "pytest-9.2.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.5",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "pyyaml-6.0.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "RapidFuzz",
+    "version": "3.14.7",
+    "license_metadata": "MIT",
+    "requires": [
+      "numpy; extra == \"all\""
+    ],
+    "license_files": [
+      "rapidfuzz-3.14.7.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license_metadata": "MIT",
+    "requires": [
+      "attrs>=22.2.0",
+      "rpds-py>=0.7.0",
+      "typing-extensions>=4.4.0; python_version < '3.13'"
+    ],
+    "license_files": [
+      "referencing-0.37.0.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "name": "reportlab",
+    "version": "4.5.1",
+    "license_metadata": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+    "requires": [
+      "pillow>=9.0.0",
+      "charset-normalizer",
+      "rl_accel<1.1,>=0.9.0; extra == \"accel\"",
+      "rl_renderPM<4.1,>=4.0.3; extra == \"renderpm\"",
+      "rlPyCairo<1,>=0.2.0; extra == \"pycairo\"",
+      "freetype-py<2.4,>=2.3.0; extra == \"pycairo\"",
+      "rlbidi; extra == \"bidi\"",
+      "uharfbuzz; extra == \"shaping\""
+    ],
+    "license_files": [
+      "reportlab-4.5.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "soupsieve",
+    "version": "4.1.5",
+    "license_metadata": "MIT",
+    "requires": [],
+    "license_files": [
+      "soupsieve-4.1.5.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "name": "tabulate",
+    "version": "0.10.0",
+    "license_metadata": "MIT",
+    "requires": [
+      "wcwidth; extra == \"widechars\""
+    ],
+    "license_files": [
+      "tabulate-0.10.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "tree-sitter",
+    "version": "0.27.0",
+    "license_metadata": "MIT License",
+    "requires": [
+      "sphinx~=8.2; extra == \"docs\"",
+      "sphinx-book-theme; extra == \"docs\"",
+      "tree-sitter-html==0.23.2; extra == \"tests\"",
+      "tree-sitter-javascript==0.25.0; extra == \"tests\"",
+      "tree-sitter-json==0.24.8; extra == \"tests\"",
+      "tree-sitter-python==0.25.0; extra == \"tests\"",
+      "tree-sitter-rust==0.24.2; extra == \"tests\""
+    ],
+    "license_files": [
+      "tree_sitter-0.27.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "tree-sitter-usfm3",
+    "version": "3.2.3",
+    "license_metadata": "MIT",
+    "requires": [
+      "tree-sitter~=0.21; extra == \"core\""
+    ],
+    "license_files": [
+      "tree_sitter_usfm3-3.2.3.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license_metadata": "PSF-2.0",
+    "requires": [],
+    "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "universal-book-to-sql-lab",
+    "version": "0.1.0",
+    "license_metadata": "MIT",
+    "requires": [
+      "defusedxml<1,>=0.7",
+      "beautifulsoup4<5,>=4.12",
+      "reportlab<5,>=4",
+      "PyMuPDF<2,>=1.24",
+      "langid<2,>=1.1.6",
+      "usfm-grammar<4,>=3.1; extra == \"usfm\"",
+      "pytest>=8; extra == \"test\"",
+      "pillow>=10; extra == \"test\""
+    ],
+    "license_files": [
+      "universal_book_to_sql_lab-0.1.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "usfm-grammar",
+    "version": "3.2.3",
+    "license_metadata": "MIT License",
+    "requires": [
+      "tree-sitter>=0.25.2; python_version >= \"3.9\"",
+      "tree-sitter-usfm3==3.2.3; python_version >= \"3.8\"",
+      "lxml==6.1.3; python_version >= \"3.5\"",
+      "jsonschema==4.26.0; python_version >= \"3.8\"",
+      "rnc2rng; extra == \"dev\"",
+      "jupyterlab; extra == \"dev\"",
+      "pytest; extra == \"dev\""
+    ],
+    "license_files": [
+      "usfm_grammar-3.2.3.dist-info/licenses/LICENSE"
+    ]
+  }
+]

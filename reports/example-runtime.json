@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-15T07:42:15.193586+00:00",
+  "sqlite_sha256": "9f91cd6e362f14432f6d129d23414c58680c00a59866df8b1c6724549fe5cd59",
+  "postgres": {
+    "version": "18.6",
+    "restored_rows": 31103,
+    "ordered_text_hash_mismatches": 0,
+    "dump_sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412"
+  },
+  "sqlserver": {
+    "version": "16.0.1230.4",
+    "restored_rows": 31103,
+    "ordered_text_hash_mismatches": 0,
+    "backup_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc"
+  },
+  "android_platform": {
+    "api": 37,
+    "device": "x86_64 emulator",
+    "rows": 31103,
+    "mismatches": 0,
+    "john_3_16": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life. ",
+    "fts5_error": "no such module: fts5 (code 1 SQLITE_ERROR): , while compiling: SELECT count(*) FROM VerseSearch WHERE VerseSearch MATCH 'beginning'"
+  }
+}

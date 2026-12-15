@@ -1,0 +1,50 @@
+﻿{
+    "package":  "com.freebiblereader.complete.regenesis",
+    "version":  "0.4.2-rc.1",
+    "code":  404,
+    "source_commit":  "f17d072330cca22db8b60be534911650f3049a13",
+    "actual_device":  "isolated x86_64 emulator",
+    "api":  "37",
+    "airplane_mode":  "1",
+    "minimum_api":  26,
+    "target_api":  36,
+    "abis":  [
+                 "arm64-v8a",
+                 "x86_64"
+             ],
+    "signature":  "development key, APK v2 verified",
+    "physical_device":  "UNVERIFIED",
+    "import2":  {
+                    "mode":  "import",
+                    "sqlite":  "3.53.4",
+                    "fts5":  true,
+                    "rows":  31103,
+                    "fingerprint":  "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8",
+                    "john_3_16":  "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life. ",
+                    "search_hits":  98
+                },
+    "restart":  {
+                    "mode":  "restart",
+                    "sqlite":  "3.53.4",
+                    "fts5":  true,
+                    "rows":  31103,
+                    "fingerprint":  "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8",
+                    "john_3_16":  "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life. ",
+                    "search_hits":  98
+                },
+    "picker":  {
+                   "method":  "ACTION_OPEN_DOCUMENT, observed and selected Downloads document",
+                   "edition":  "engwebp",
+                   "license":  "Public domain",
+                   "source_sha256":  "727529599b04450576fa990bac99808d92ed8d060c480b62192bdbbaf32c5c4f"
+               },
+    "voice":  {
+                  "status":  "COMPLETE",
+                  "provider":  "android-native",
+                  "voice":  "com.google.android.tts::en-us-x-tpf-local",
+                  "narration_completed":  true,
+                  "human_listening_verified":  false,
+                  "text_sha256":  "91363c25d0a95a0de3004c4f8d08037ec180981c42652942913201f3742996ee",
+                  "duration_ms":  null
+              }
+}
