@@ -193,4 +193,3 @@ def preflight(root, required_bytes=0, initialize=False):
         raise DirectoryError(root, "FILESYSTEM_ACCESS", exc) from exc
     except (ValueError, AttributeError) as exc:
         raise DirectoryError(root, "UNSAFE_LAYOUT", exc) from exc
-
