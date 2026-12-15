@@ -71,7 +71,7 @@ def desktop(phase,cwd):
                 press("Verify Selected",id);finish();assert state(id)["last_status"]=="READY"
             assert not list((store/"receipts").glob("*-pending.json"))
             assert not list((store/"receipts").glob("*-scratch.json"))
-            assert not list((store/"temporary").iterdir())
+            assert not list((store/"temporary").iterdir()) and not list((store/"t").iterdir())
             evidence["hard_interruption"]="Recovered uncommitted repair after forced process exit; previous generation verified"
             from booklab.fixtures import USFM
             source=cwd/"sample.usfm";source.write_bytes(USFM.encode())

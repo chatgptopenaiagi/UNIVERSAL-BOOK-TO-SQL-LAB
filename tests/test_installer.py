@@ -60,7 +60,7 @@ def test_failed_update_preserves_verified_generation(manager,monkeypatch):
     monkeypatch.setattr(installer,"verify",cancel)
     with pytest.raises(Cancelled):manager.operate("pandoc","repair")
     assert manager.state("pandoc")["active"]==first
-    assert list((manager.root/"instruments/pandoc").iterdir())==[Path(first["location"])]
+    assert list((manager.root/"i/pandoc").iterdir())==[Path(first["location"])]
     assert installer.managed("pandoc")["enabled"]
     manager.operate("pandoc","uninstall")
     assert not Path(first["location"]).exists()

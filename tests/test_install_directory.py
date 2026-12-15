@@ -108,3 +108,36 @@ def test_acl_denial_returns_after_one_create(locations,monkeypatch):
         dirs.preflight(target)
     assert failure.value.code=="FILESYSTEM_ACCESS" and failure.value.path==target
     assert len(calls)==1 and not list(target.iterdir())
+
+
+def test_old_generations_keep_original_path_and_short_generations_use_new_folder(locations):
+    _,store=locations
+    assert installer.generation(store,"tesseract","a"*32)==store/"environments"/"tesseract"/("a"*32)
+    assert installer.generation(store,"tesseract","a"*12)==store/"e"/"tesseract"/("a"*12)
+    assert installer.generation(store,"sword","f"*32)==store/"instruments"/"sword"/("f"*32)
+    assert installer.generation(store,"sword","f"*12)==store/"i"/"sword"/("f"*12)
+    with pytest.raises(ValueError):installer.generation(store,"sword","bad/key")
+
+
+def test_nested_wheel_and_archive_budgets_handle_utf16_and_data_relocation(locations):
+    from booklab import installer_lengths as length
+    _,dest=locations
+    assert length.units("📖")==2
+    member="package.data/platlib/tesserocr.libs/leptonica.dll"
+    target,=length.wheel_paths(dest,[member])
+    assert target==dest/"Lib/site-packages/tesserocr.libs/leptonica.dll"
+    long_path=dest/("s"*130)/("z"*130+".dll")
+    with pytest.raises(dirs.DirectoryError,match="WINDOWS_PATH_LENGTH") as exc:
+        length.enforce(dest,{"tesseract":length.longest([long_path])})
+    assert str(long_path) in str(exc.value) and str(length.units(long_path)) in str(exc.value)
+
+
+def test_scratch_id_cannot_delete_a_different_instruments_job(locations):
+    _,store=locations
+    m=installer.Manager(store);m.prepare()
+    key="a"*12;temporary=store/"t"/key;temporary.mkdir()
+    (temporary/"owner.json").write_text(json.dumps({"key":key,"id":"sword"}))
+    (store/"receipts/tesseract-scratch.json").write_text(json.dumps({"key":key}))
+    with pytest.raises(ValueError,match="ownership"):
+        installer.clear_scratch(store,"tesseract")
+    assert temporary.is_dir()

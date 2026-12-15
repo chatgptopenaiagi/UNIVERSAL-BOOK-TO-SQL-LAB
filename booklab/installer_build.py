@@ -17,6 +17,7 @@ from urllib.request import urlopen
 import zipfile
 
 from . import instruments as lab
+from . import installer_lengths as lengths
 from .installer_io import checked, digest, extract, fetch, member, run
 from .installer_recipes import ASSETS, MODEL_FILES, NATIVE, WHEELS, asset_keys, compiler, java, tesseract_cli
 
@@ -29,7 +30,7 @@ def python_build(id, dest, root, scratch, env, event, log, stage):
         stage("DOWNLOADING","Acquiring the official CPython 3.13 x64 NuGet distribution")
         archive,dependency_bytes=fetch(ASSETS["python313"],root,event,log)
         host=dest/"interpreter";host.mkdir()
-        extract(archive,host,event)
+        extract(archive,host,event,root)
         interpreter=host/"tools/python.exe"
     if not interpreter:raise ValueError("No compatible interpreter or portable runtime recipe for this wheel set")
     stage("INSTALLING",f"Creating isolated environment with {interpreter}")
@@ -38,7 +39,7 @@ def python_build(id, dest, root, scratch, env, event, log, stage):
     # --copies may still make lib64 a symlink on Linux. It aliases this venv's own lib.
     alias=dest/"lib64"
     if alias.is_symlink() and alias.resolve()==(dest/"lib").resolve():alias.unlink()
-    wheels=scratch/"wheelhouse"; wheels.mkdir()
+    wheels=scratch/"w"; wheels.mkdir()
     stage("DOWNLOADING","Resolving compatible binary wheels on PyPI")
     run([python,"-I","-B",Path(__file__).with_name("installer_pip.py"),"download",
          "--only-binary=:all:","--index-url","https://pypi.org/simple","--dest",wheels,*WHEELS[id]],
@@ -48,6 +49,9 @@ def python_build(id, dest, root, scratch, env, event, log, stage):
     for path in sorted(wheels.glob("*.whl")):
         checked(event)
         with zipfile.ZipFile(path) as z:
+            if os.name=="nt":
+                members=lengths.wheel_paths(dest,z.namelist())
+                lengths.enforce(root,{id:lengths.longest(members)})
             meta=next(n for n in z.namelist() if n.endswith(".dist-info/METADATA"))
             info=BytesParser().parsebytes(z.read(meta))
         name,version=info["Name"],info["Version"]
@@ -85,7 +89,7 @@ def build(id, dest, root, scratch, env, event, log, stage):
             target=dest/member(rel.rstrip("/"))
             if rel.endswith("/"):
                 target.mkdir(exist_ok=True)
-                extract(assets[key],target,event)
+                extract(assets[key],target,event,root)
             else:
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(assets[key],target)
@@ -115,7 +119,7 @@ def build(id, dest, root, scratch, env, event, log, stage):
                 with t.extractfile(file) as src,(dest/"pandoc").open("xb") as out:shutil.copyfileobj(src,out)
                 (dest/"pandoc").chmod(0o755)
         else:
-            extract(archive,dest,event)
+            extract(archive,dest,event,root)
         matches=[p for p in dest.rglob(Path(entry).name) if p.as_posix().endswith("/"+entry)]
         if len(matches)!=1:raise ValueError("Missing or ambiguous portable entry point: "+entry)
         cfg={"path":str(matches[0])}
@@ -123,7 +127,7 @@ def build(id, dest, root, scratch, env, event, log, stage):
             cfg["java"]=java()
             if "jre17" in assets:
                 jre=dest/"jre";jre.mkdir()
-                extract(assets["jre17"],jre,event)
+                extract(assets["jre17"],jre,event,root)
                 java_exe,=jre.rglob("bin/java.exe")
                 cfg["java"]=str(java_exe)
         if id=="haiola":

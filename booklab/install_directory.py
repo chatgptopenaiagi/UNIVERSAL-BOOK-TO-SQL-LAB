@@ -12,7 +12,7 @@ from .installer_io import atomic, inside, linked
 APP = "universal-book-to-sql-lab"
 MARKER = ".booklab-runtime.json"
 FOLDERS = ("instruments", "environments", "models", "downloads", "cache",
-           "configuration", "logs", "receipts", "temporary")
+           "configuration", "logs", "receipts", "temporary", "e", "i", "t")
 
 
 class DirectoryError(ValueError):
@@ -30,7 +30,7 @@ def local_data():
 
 
 def fallback():
-    return local_data()/"Universal Book to SQL Lab"/"instruments-runtime"
+    return local_data()/"UBSL"/"i"
 
 
 def preference(home):

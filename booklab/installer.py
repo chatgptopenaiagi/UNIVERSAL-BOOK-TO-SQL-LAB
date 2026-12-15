@@ -14,6 +14,7 @@ from contextlib import contextmanager
 import threading
 import uuid
 
+from . import installer_lengths as lengths
 from . import install_directory as storage
 from . import instruments as lab
 from .installer_build import build, verify
@@ -38,9 +39,14 @@ def read(path):
 
 
 def generation(root,id,key):
-    if not re.fullmatch(r"[a-z0-9]+",id) or not re.fullmatch(r"[0-9a-f]{32}",key):
+    if not re.fullmatch(r"[a-z0-9]+",id) or not re.fullmatch(r"(?:[0-9a-f]{12}|[0-9a-f]{32})",key):
         raise ValueError("Invalid ownership record")
-    return inside(root,("environments" if id in WHEELS else "instruments")+"/"+id+"/"+key)
+    if len(key)==32:
+        folder="environments" if id in WHEELS else "instruments"
+    else:
+        folder="e" if id in WHEELS else "i"
+    return inside(root,folder+"/"+id+"/"+key)
+
 
 
 def valid(cfg):
@@ -59,10 +65,11 @@ def clear_scratch(root,id):
     lease=inside(root,"receipts/"+id+"-scratch.json")
     if not lease.is_file():return
     key=read(lease)["key"]
-    if not re.fullmatch(r"[0-9a-f]{32}",key):raise ValueError("Invalid scratch receipt")
-    path=inside(root,"temporary/"+id+"-"+key)
+    if not re.fullmatch(r"(?:[0-9a-f]{12}|[0-9a-f]{32})",key):raise ValueError("Invalid scratch receipt")
+    path=inside(root,"temporary/"+id+"-"+key if len(key)==32 else "t/"+key)
     if path.exists():
-        if read(inside(path,"owner.json")).get("key")!=key:
+        owner=read(inside(path,"owner.json"))
+        if owner.get("key")!=key or (len(key)==12 and owner.get("id")!=id):
             raise ValueError("Scratch directory has no matching ownership record")
         for child in path.iterdir():
             if child.name=="owner.json":continue
@@ -79,10 +86,15 @@ def clear_scratch(root,id):
 
 @contextmanager
 def scratch_job(root,id):
-    key=uuid.uuid4().hex
-    path=inside(root,"temporary/"+id+"-"+key)
-    path.mkdir()
-    atomic(path/"owner.json",dict(key=key))
+    while True:
+        key=uuid.uuid4().hex[:12]
+        path=inside(root,"t/"+key)
+        try:
+            path.mkdir()
+            break
+        except FileExistsError:
+            continue
+    atomic(path/"owner.json",dict(key=key,id=id))
     atomic(inside(root,"receipts/"+id+"-scratch.json"),dict(key=key))
     try:yield path
     finally:clear_scratch(root,id)
@@ -191,12 +203,14 @@ class Manager:
             replace=action in {"repair","update"} and active.get("generation")
             if row["installable"] and (not row["reuse"] or replace):
                 acquisitions.append(row)
+        acquiring={r["id"] for r in acquisitions}
+        paths={r["id"]:lengths.projected(self.root,r["id"],"e" if r["id"] in WHEELS else "i",r["id"] in acquiring) for r in rows}
         downloads=sum(r["pinned_download_bytes"] for r in acquisitions)
         estimates=[ESTIMATES.get(r["id"],{}) for r in acquisitions]
         wheel_estimate=sum(e.get("wheel_bytes",0) for e in estimates)
         disk_estimate=downloads+sum(e.get("installed_bytes") or e.get("wheel_bytes",0)*3 for e in estimates)+wheel_estimate
         return dict(estimated_download_bytes=downloads+wheel_estimate,estimated_disk_bytes=disk_estimate,
-            instruments=rows,destination=str(self.root),pinned_download_bytes=downloads,
+            instruments=rows,destination=str(self.root),path_checks=paths,pinned_download_bytes=downloads,
             wheel_sizes_pending=any(r["python_resolution"] and r["installable"] for r in rows),
             estimated_disk_bytes_at_least=downloads,free_bytes=shutil.disk_usage(next(
                 p for p in (self.root,*self.root.parents) if p.is_dir())).free)
@@ -208,8 +222,14 @@ class Manager:
             storage.check_preferences(lab.HOME)
         return storage.preflight(self.root, required_bytes, initialize)
 
-    def select_directory(self, directory, required_bytes=0):
+    def select_directory(self, directory, required_bytes=0, checks=None):
         candidate = Path(directory)
+        if checks:
+            adjusted={}
+            for id, projection in checks.items():
+                paths=(candidate/Path(item["path"]).relative_to(self.root) for item in projection.values())
+                adjusted[id]=lengths.longest(paths)
+            lengths.enforce(candidate,adjusted)
         storage.preflight(candidate, required_bytes)
         storage.check_preferences(lab.HOME)
         storage.preflight(candidate, required_bytes, initialize=True)
@@ -235,7 +255,9 @@ class Manager:
         if action=="discover":return self.describe(id)
         if action in {"install","repair","update"}:
             self.preflight()
-            required=self.plan([id],action)["estimated_disk_bytes"]
+            plan=self.plan([id],action)
+            lengths.enforce(self.root,plan["path_checks"])
+            required=plan["estimated_disk_bytes"]
         else:
             required=0
         self.prepare(required)
@@ -327,9 +349,17 @@ class Manager:
                     reason=prerequisite(id)
                     if reason:
                         stage("BLOCKED",reason);raise ValueError(reason)
-                    key=uuid.uuid4().hex;dest=generation(self.root,id,key)
+                    while True:
+                        candidate=uuid.uuid4().hex[:12]
+                        dest=generation(self.root,id,candidate)
+                        if inside(self.root,"receipts/"+id+"-"+candidate+".json").exists():continue
+                        try:
+                            dest.mkdir(parents=True)
+                        except FileExistsError:
+                            continue
+                        key=candidate
+                        break
                     atomic(pending,dict(generation=key,action=action))
-                    dest.mkdir(parents=True)
                     cfg,version,packages,received=build(id,dest,self.root,scratch,env,self.event,log,stage)
                 else:
                     log("Reusing existing installation")

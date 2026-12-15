@@ -8,9 +8,11 @@ Extract the entire Windows portable ZIP into a writable folder and open **Univer
 
 Open **Library → Settings → Instrument Installation Directory** to see the absolute destination. Choose **Browse…** to select an empty directory or an existing laboratory instrument store. Selecting a different store preserves the previous store and its installations. Choose its path again to use them.
 
-A writable portable extraction defaults to `laboratory-data/runtime` beside the launcher. If the application lives under Program Files, or its data directory fails validation, the first launch offers **Yes** to use **%LOCALAPPDATA%/Universal Book to SQL Lab/instruments-runtime**, **No** to browse, or **Cancel** to leave the choice pending. Accepting the suggestion saves the path for this checkout or extraction under the current Windows profile. Installation still requires an Install action.
+A writable portable extraction defaults to `laboratory-data/runtime` beside the launcher. If the application lives under Program Files, or its data directory fails validation, the first launch offers **Yes** to use **%LOCALAPPDATA%/UBSL/i**, **No** to browse, or **Cancel** to leave the choice pending. Accepting the suggestion saves the path for this checkout or extraction under the current Windows profile. Installation still requires an Install action.
 
 Each queue checks directory access, available bytes, isolation, ownership and configuration read/write access. Each instrument rechecks the selected destination. A shared path failure stops the queue. Open **Directory diagnostics** in Settings for the exact failed path and reason. The diagnostic log stays in the user profile. The laboratory uses a short-lived file to test write, atomic replace, reopen and delete access under the running account.
+
+New managed generations use `e/<instrument>/<12 hex digits>` or `i/<instrument>/<12 hex digits>`. Scratch jobs use `t/<12 hex digits>`. Existing 32-digit generations retain their paths, receipts and uninstall behavior. On Windows the plan projects nested UTF-16 path lengths using measured installation manifests. Verified wheel and native archive member names are checked again before installation or extraction. A path error names the candidate, measured length and budget. A shorter folder can be selected in Settings. The application leaves Windows long-path policy untouched.
 
 ## Local storage and receipts
 

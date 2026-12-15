@@ -9,6 +9,7 @@ import webbrowser
 
 from .installer import Manager, Cancelled, lab
 from . import install_directory as storage
+from . import installer_lengths as lengths
 
 
 class InstrumentPanel:
@@ -71,15 +72,15 @@ class InstrumentPanel:
         for id in self.manager.records:
             self.tree.set(id,"status","BLOCKED")
 
-    def browse_directory(self, required=0):
+    def browse_directory(self, required=0, checks=None):
         if self.worker and self.worker.is_alive():
             return False
         path=filedialog.askdirectory(parent=self.parent,title="Instrument Installation Directory",mustexist=False)
-        return self.choose_directory(path, required) if path else False
+        return self.choose_directory(path, required, checks) if path else False
 
-    def choose_directory(self, path, required=0):
+    def choose_directory(self, path, required=0, checks=None):
         try:
-            self.manager.select_directory(path,required)
+            self.manager.select_directory(path,required,checks)
         except storage.DirectoryError as exc:
             storage.diagnostic(lab.HOME,exc)
             self.text(self.log,str(exc)+"\n",True)
@@ -95,7 +96,7 @@ class InstrumentPanel:
         self.details()
         return True
 
-    def recover(self, exc, required=0):
+    def recover(self, exc, required=0, checks=None):
         if exc is None:
             return self.available
         self.record_problem(exc)
@@ -106,8 +107,8 @@ class InstrumentPanel:
         if choice is None:
             return False
         if choice:
-            return self.choose_directory(proposal,required)
-        return self.browse_directory(required)
+            return self.choose_directory(proposal,required,checks)
+        return self.browse_directory(required,checks)
 
     def directory_settings(self, parent):
         frame=ttk.LabelFrame(parent,text="Instrument Installation Directory",padding=8)
@@ -183,9 +184,10 @@ class InstrumentPanel:
             items={r["id"]:r for r in plan["instruments"]}
             selected=self.manager.plan(ids,action)
             try:
+                lengths.enforce(self.manager.root,selected["path_checks"])
                 self.manager.preflight(selected["estimated_disk_bytes"])
             except storage.DirectoryError as exc:
-                if not self.recover(exc,selected["estimated_disk_bytes"]):return
+                if not self.recover(exc,selected["estimated_disk_bytes"],selected["path_checks"]):return
                 selected=self.manager.plan(ids,action)
             names=", ".join(items[i]["name"] for i in ids)
             extra=" + platform-dependent wheels (resolved during installation)" if selected["wheel_sizes_pending"] else ""

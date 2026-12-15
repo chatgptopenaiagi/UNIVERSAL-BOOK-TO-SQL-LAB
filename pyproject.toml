@@ -23,7 +23,7 @@ ubsl = "booklab.cli:main"
 include = ["booklab*"]
 
 [tool.setuptools.package-data]
-booklab = ["*.sql", "installer_assets.json", "installer_estimates.json", "HaiolaConvert.cs"]
+booklab = ["*.sql", "installer_assets.json", "installer_estimates.json", "installer_path_samples.json", "HaiolaConvert.cs"]
 
 [tool.setuptools.data-files]
 "share/universal-book-to-sql-lab" = ["registry/catalog.json", "registry/upstream.json", "registry/computational-instruments.json", "registry/capabilities.json"]

@@ -1,0 +1,92 @@
+{
+  "bibleome": {
+    "binary": "Lib/site-packages/pydantic_core/_pydantic_core.cp312-win_amd64.pyd",
+    "file": "Lib/site-packages/pip/_vendor/urllib3/packages/backports/__pycache__/weakref_finalize.cpython-312.pyc",
+    "wheel": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl"
+  },
+  "bibleorgsys": {
+    "binary": "Lib/site-packages/pip/_vendor/distlib/t64-arm.exe",
+    "file": "Lib/site-packages/pip/_vendor/urllib3/packages/backports/__pycache__/weakref_finalize.cpython-312.pyc",
+    "wheel": "BibleOrgSys-0.0.20-py3-none-any.whl"
+  },
+  "bmc": {
+    "binary": "jre/jdk-17.0.21.1+2-jre/bin/api-ms-win-core-processenvironment-l1-1-0.dll",
+    "file": "jre/jdk-17.0.21.1+2-jre/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO",
+    "wheel": ""
+  },
+  "calibre": {
+    "binary": "Calibre Portable/Calibre/app/bin/onnxruntime_runtime_path_test_shared_library.dll",
+    "file": "Calibre Portable/Calibre/app/resources/langtool/data/resource/crh/dev/src/main/resources/org/languagetool/resource/crh/crimean_tatar_synth.info",
+    "wheel": ""
+  },
+  "docling": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "file": "Lib/site-packages/torch-2.15.0.dist-info/licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+    "wheel": "opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl"
+  },
+  "easyocr": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "file": "Lib/site-packages/torch-2.15.0.dist-info/licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+    "wheel": "opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl"
+  },
+  "haiola": {
+    "binary": "Haiola/ICSharpCode.SharpZipLib.dll",
+    "file": "Haiola/ICSharpCode.SharpZipLib.dll",
+    "wheel": ""
+  },
+  "markitdown": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "file": "Lib/site-packages/onnxruntime/tools/ort_format_model/ort_flatbuffers_py/fbs/RuntimeOptimizationRecordContainerEntry.py",
+    "wheel": "charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl"
+  },
+  "ocrmypdf": {
+    "binary": "Lib/site-packages/pikepdf.libs/msvcp140-7c26614e1d733892c2deac7e245ce115.dll",
+    "file": "Lib/site-packages/lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_schematron_skeleton_for_xslt1.xsl",
+    "wheel": "jsonschema_specifications-2025.9.1-py3-none-any.whl"
+  },
+  "onnx": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "file": "Lib/site-packages/onnxruntime/tools/ort_format_model/ort_flatbuffers_py/fbs/RuntimeOptimizationRecordContainerEntry.py",
+    "wheel": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl"
+  },
+  "paddleocr": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+    "file": "Lib/site-packages/modelscope/msdatasets/dataset_cls/custom_datasets/image_quality_assessment_degradation/image_quality_assessment_degradation_dataset.py",
+    "wheel": "opencv_contrib_python-4.10.0.84-cp37-abi3-win_amd64.whl"
+  },
+  "pandoc": {
+    "binary": "pandoc-3.8/pandoc.exe",
+    "file": "pandoc-3.8/COPYRIGHT.txt",
+    "wheel": ""
+  },
+  "piper": {
+    "binary": "Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "file": "Lib/site-packages/onnxruntime/tools/ort_format_model/ort_flatbuffers_py/fbs/RuntimeOptimizationRecordContainerEntry.py",
+    "wheel": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl"
+  },
+  "sword": {
+    "binary": "vs2osisreftxt.exe",
+    "file": "vs2osisreftxt.exe",
+    "wheel": ""
+  },
+  "tesseract": {
+    "binary": "Lib/site-packages/tesserocr.libs/leptonica-1.87.0-b3175453698a8126c7d1916fbde69ada.dll",
+    "file": "Lib/site-packages/pip/_vendor/urllib3/packages/backports/__pycache__/weakref_finalize.cpython-312.pyc",
+    "wheel": "tesserocr-2.13.0-cp312-cp312-win_amd64.whl"
+  },
+  "u2o": {
+    "binary": "",
+    "file": "u2o-dde28bc545e8d8697fa5496c243187847ec55d31/unmaintained/README-orefs.md",
+    "wheel": ""
+  },
+  "usfm3": {
+    "binary": "interpreter/tools/Lib/site-packages/pip/_vendor/distlib/t64-arm.exe",
+    "file": "interpreter/tools/Lib/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+    "wheel": "usfm3-0.3.2-cp313-cp313-win_amd64.whl"
+  },
+  "usfmtools": {
+    "binary": "",
+    "file": "USFM-Tools-91df2d6f75c2468babcff3b55f3d459eeb6c2052/transform/support/htmlsupport/fonts/SourceSans3-Italic-Variable.woff2",
+    "wheel": ""
+  }
+}

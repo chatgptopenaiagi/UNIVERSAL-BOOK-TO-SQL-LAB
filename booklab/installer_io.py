@@ -65,12 +65,16 @@ def inside(root, rel):
     raise ValueError("Path outside installation root")
 
 
-def extract(archive, folder, cancel):
+def extract(archive, folder, cancel, storage_root=None):
     with zipfile.ZipFile(archive) as z:
         infos = z.infolist()
         size = sum(i.file_size for i in infos)
         if len(infos) > 80000 or size > min(4 * 1024**3, shutil.disk_usage(folder).free):
             raise ValueError("Insufficient space or archive exceeds extraction limits")
+        if os.name=="nt":
+            from .installer_lengths import enforce, longest
+            paths=(folder/member(i.filename.rstrip("/")) for i in infos)
+            enforce(storage_root or folder,{"archive":longest(paths)})
         for i in infos:
             checked(cancel)
             target = inside(folder, i.filename.rstrip("/"))
