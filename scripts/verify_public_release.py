@@ -18,21 +18,25 @@ def api(path):
 def digest(path):
     with path.open("rb") as stream:
         return __import__("hashlib").file_digest(stream,"sha256").hexdigest()
-def verify(local,destination):
+def verify(local,destination,tag=TAG):
     destination.mkdir(parents=True,exist_ok=True)
-    metadata=api("");release=api("/releases/tags/"+TAG)
+    metadata=api("");release=api("/releases/tags/"+tag)
     assert metadata["full_name"]==PROJECT and not metadata["private"]
-    assert not release["draft"] and release["tag_name"]==TAG
+    assert not release["draft"] and release["tag_name"]==tag
     for url in (metadata["html_url"],release["html_url"]):
         with open_url(url) as response:assert response.status==200
     files={p.name:p for p in local.iterdir() if p.is_file()}
     assert set(files)=={a["name"] for a in release["assets"]}
     manifest=json.loads((local/"RELEASE-MANIFEST.json").read_bytes())
-    commit=api("/commits/"+TAG)["sha"]
-    assert commit==manifest["commit"]
+    commit=api("/commits/"+tag)["sha"]
+    build=manifest.get("source_commit") or manifest["commit"]
+    if build!=commit:
+        comparison=api("/compare/"+build+"..."+commit)
+        assert comparison["status"]=="ahead" and comparison["merge_base_commit"]["sha"]==build
+    assert not release["prerelease"]
     with open_url(f"https://raw.githubusercontent.com/{PROJECT}/{commit}/README.md") as response:
         readme=response.read().decode()
-    urls=set(re.findall(r'https://github\.com/[^ )\n]+/releases/download/v0\.1\.0/[^ )\n]+',readme))
+    urls=set(re.findall(r'https://github\.com/[^ )\n]+/releases/download/'+re.escape(tag)+'/[^ )\n]+',readme))
     assert urls and urls.issubset({a["browser_download_url"] for a in release["assets"]})
     def one(a):
         name=a["name"];path=files[name];url=a["browser_download_url"];expected=digest(path)
@@ -56,8 +60,14 @@ def verify(local,destination):
     sums=(destination/"SHA256SUMS.txt").read_text().splitlines()
     listed={line.split("  ",1)[1]:line.split("  ",1)[0] for line in sums}
     assert listed=={r["name"]:r["sha256"] for r in results if r["name"]!="SHA256SUMS.txt"}
-    return dict(checked_utc=datetime.now(timezone.utc).isoformat(),repo=metadata["html_url"],release=release["html_url"],commit=commit,tag=TAG,anonymous=True,readme_download_links=len(urls),assets=sorted(results,key=lambda r:r["name"]))
+    return dict(checked_utc=datetime.now(timezone.utc).isoformat(),repo=metadata["html_url"],release=release["html_url"],commit=commit,build=build,tag=tag,anonymous=True,readme_download_links=len(urls),assets=sorted(results,key=lambda r:r["name"]))
 if __name__=="__main__":
-    local,dest=map(Path,sys.argv[1:])
-    report=verify(local,dest)
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("local",type=Path)
+    parser.add_argument("dest",type=Path)
+    parser.add_argument("--tag",default=TAG)
+    args=parser.parse_args()
+    dest=args.dest
+    report=verify(args.local,dest,args.tag)
     (dest/"public-verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

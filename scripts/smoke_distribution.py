@@ -5,9 +5,14 @@ import subprocess
 import sys
 import tempfile
 import venv
+from zipfile import ZipFile
+from email.parser import BytesParser
 
 def main(folder):
     wheel,=Path(folder).resolve().glob("*.whl")
+    with ZipFile(wheel) as package:
+        metadata, = [path for path in package.namelist() if path.endswith('.dist-info/METADATA')]
+        expected_version = BytesParser().parsebytes(package.read(metadata))['Version']
     with tempfile.TemporaryDirectory() as name:
         work=Path(name)
         env=work/"env"
@@ -20,7 +25,7 @@ def main(folder):
             return subprocess.check_output([cli,*args],cwd=work,encoding="utf-8",env={**__import__("os").environ,"PYTHONIOENCODING":"utf-8","BOOKLAB_HOME":str(work/"home")})
         (work/"source.txt").write_text("Știință und Bücher.",encoding="utf-8")
         (work/"edition.json").write_text(json.dumps(dict(id="release",title="Release fixture",language="mul",genre="literature",source="Authored fixture")),encoding="utf-8")
-        assert run("--version").strip()=="0.1.0"
+        assert run("--version").strip()==expected_version
         assert "tesseract" in run("instruments","list")
         run("convert","source.txt","edition.json","edition")
         run("verify","edition")

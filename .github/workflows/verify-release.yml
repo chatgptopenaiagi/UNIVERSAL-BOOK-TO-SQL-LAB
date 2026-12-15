@@ -11,12 +11,16 @@ jobs:
     steps:
       - name: Fetch public release and verify every file
         env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           mkdir published
           cd published
-          gh release download v0.1.0 --repo "$GITHUB_REPOSITORY"
+          tag="${RELEASE_TAG:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "RELEASE_VERSION=${tag#v}" >> "$GITHUB_ENV"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY"
           sha256sum --check SHA256SUMS.txt
           sha256sum * > ../downloaded.sha256
       - uses: actions/setup-python@v5
@@ -26,7 +30,7 @@ jobs:
         run: |
           set -eu
           tar xzf published/*Linux.tar.gz -C "$RUNNER_TEMP"
-          "$RUNNER_TEMP/booklab-0.1.0/install.sh" "$RUNNER_TEMP/release-venv"
+          "$RUNNER_TEMP/booklab-$RELEASE_VERSION/install.sh" "$RUNNER_TEMP/release-venv"
           cd "$RUNNER_TEMP"
           unzip -q "$GITHUB_WORKSPACE/published/World-English-Bible-engwebp.zip" -d edition
           edition=$(dirname "$(find edition -name 'universal.sqlite' -print -quit)")
