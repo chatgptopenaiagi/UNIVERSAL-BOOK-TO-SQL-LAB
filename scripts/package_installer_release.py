@@ -49,7 +49,11 @@ def assemble(out,previous,build_report,roots,parser_source=None):
                         url=urlsplit(link)
                         if url.scheme or not url.path:continue
                         target=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(url.path)))
-                        if target in entries and target not in included:pending.append(target)
+                        if target in entries and target not in included:
+                            pending.append(target)
+                        elif url.path.endswith('/'):
+                            prefix=target.rstrip('/')+'/'
+                            pending.extend(path for path in entries if path.startswith(prefix) and path not in included)
         z.write(build_report,"BUILD-REPORT.md")
     with zipfile.ZipFile(out/(PREFIX+"-Instrument-Manifests.zip"),"x",zipfile.ZIP_DEFLATED) as z:
         for root in roots:
