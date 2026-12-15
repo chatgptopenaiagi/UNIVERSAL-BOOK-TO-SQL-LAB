@@ -4,6 +4,8 @@
 
 Windows instrument installations now check their destination before the queue starts. Settings displays the absolute directory and a Browse control. A protected or unwritable location produces one recovery prompt with a per-user alternative. The installation log records the rejected path and reason. Each subsequent job rechecks storage, ownership, permissions and configuration access.
 
+Managed installations use shorter directory names and check projected file and DLL paths before installation. The Windows build passed a Tesseract image OCR test at the path depth that previously failed. [Verification results](reports/UBSL-004-FINAL.md)
+
 ## 0.2.0
 
 Integrated instrument installation, local ownership manifests, functional verification, live desktop progress and cancellable jobs for the existing registry. See the [installation manager](docs/INSTALLATION_MANAGER.md).
