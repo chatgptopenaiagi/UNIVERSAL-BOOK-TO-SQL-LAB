@@ -120,20 +120,41 @@ class LibraryDesk:
     def launch(self,args,success=None):
         if self.process is not None:raise ValueError("A task is running")
         self.home.mkdir(parents=True,exist_ok=True)
-        log=tempfile.TemporaryFile(dir=self.home)
+        live = "--docling" in args or "booklab.docling_setup" in args
+        # The child and the UI need independent file offsets for live progress.
+        log = tempfile.NamedTemporaryFile(dir=self.home, delete=False) if live else tempfile.TemporaryFile(dir=self.home)
+        reader = open(log.name, "rb") if live else None
         try:
-            self.process=subprocess.Popen([sys.executable,*map(str,args)],stdout=log,stderr=log,
+            interpreter = Path(sys.executable)
+            if live and interpreter.name.lower() == "pythonw.exe":
+                interpreter = interpreter.with_name("python.exe")
+            self.process=subprocess.Popen([interpreter,*map(str,args)],stdout=log,stderr=log,
                 creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),env={**os.environ,"PYTHONIOENCODING":"utf-8"})
         except Exception:
-            log.close();raise
+            if reader:
+                reader.close()
+            log.close()
+            if live:
+                Path(log.name).unlink(missing_ok=True)
+            raise
         self.status.set(("Working…","În lucru…","In Arbeit…")[self.lang])
         self.progress.start(12)
         def poll():
             code=self.process.poll()
-            if code is None:self.frame.after(150,poll);return
+            if code is None:
+                if live:
+                    if reader:
+                        reader.seek(max(0, os.fstat(reader.fileno()).st_size - 10000))
+                        self.display(reader.read().decode("utf-8","replace"))
+                self.frame.after(500,poll)
+                return
+            if reader:
+                reader.close()
             self.process=None
             self.progress.stop();log.seek(0,2);log.seek(max(0,log.tell()-96000))
             text=log.read().decode("utf-8","replace");log.close()
+            if live:
+                Path(log.name).unlink(missing_ok=True)
             self.status.set(("Finished","Finalizat","Abgeschlossen")[self.lang] if code==0 else f"Exit {code}")
             if code==0 and success:success()
             self.display(text)
@@ -152,7 +173,7 @@ class LibraryDesk:
         if not self.folder:raise ValueError(CHOOSE[self.lang])
         return self.folder
 
-    def convert(self,ocr=False):
+    def convert(self,ocr=False,docling=None):
         file=filedialog.askopenfilename(parent=self.frame)
         if not file:return
         source=Path(file)
@@ -171,9 +192,22 @@ class LibraryDesk:
             license=dict(name="Personal local import",redistribution="unknown",notice="",evidence=""))),encoding="utf-8")
         args=["-m","booklab","convert",source,meta,dest,"--ocr-language",{"en":"eng","ro":"ron","de":"deu"}.get(lang,lang)]
         if ocr:args.append("--force-ocr")
+        if docling:args.extend(["--docling", docling])
         def done():
             self.remember(dest);self.draw()
         self.launch(args,done)
+
+    def prepare_docling(self):
+        from tkinter import messagebox
+        from .docling_intelligence import settings
+        root = settings()["runtime"]
+        prompt = (
+            "Download the CUDA Python environment and local Docling models?",
+            "Descărcați mediul Python CUDA și modelele Docling locale?",
+            "CUDA-Python-Umgebung und lokale Docling-Modelle herunterladen?",
+        )[self.lang]
+        if messagebox.askyesno("Docling GPU", f"{prompt}\n\n{root}", parent=self.frame):
+            self.launch(["-m", "booklab.docling_setup"])
 
     def search(self):
         query=simpledialog.askstring("Book Lab",RESULT[self.lang])
@@ -335,4 +369,9 @@ class LibraryDesk:
                 self.button(actions,label,choose)
             def theme():self.apply_theme(not self.dark);self.draw()
             self.button(actions,("Light / dark","Luminos / întunecat","Hell / dunkel"),theme)
-        if page==1:self.button(actions,("Advanced import","Import avansat","Erweiterter Import"),lambda:self.tabs.select(self.original))
+        if page==1:
+            if os.name == "nt" and sys.version_info[:2] == (3, 12):
+                self.button(actions,("Set up Docling GPU","Instalează Docling GPU","Docling-GPU einrichten"),self.prepare_docling)
+            self.button(actions,("Docling OCR and layout","Docling OCR și structură","Docling OCR und Layout"),lambda:self.convert(docling="standard"))
+            self.button(actions,("Granite visual reading","Lectură vizuală Granite","Visuell lesen mit Granite"),lambda:self.convert(docling="granite"))
+            self.button(actions,("Advanced import","Import avansat","Erweiterter Import"),lambda:self.tabs.select(self.original))

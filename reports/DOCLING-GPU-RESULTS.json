@@ -1,0 +1,866 @@
+{
+  "version": "0.3.0",
+  "host": {
+    "os": "Windows 11 Pro Insider Preview 29716",
+    "cpu": "AMD Ryzen 5 5600G",
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu_mib": 6144,
+    "driver": "621.40",
+    "compute_capability": "8.6",
+    "nvcc": "13.5.37",
+    "python": "3.12.14",
+    "cuda_runtime": {
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "cudnn": 92400,
+      "device": "NVIDIA GeForce RTX 3050",
+      "capability": [
+        8,
+        6
+      ],
+      "value": 128.0
+    }
+  },
+  "model_files": 25,
+  "model_bytes": 933337160,
+  "model_bytes_by_group": {
+    "docling-project--docling-layout-heron": 171665927,
+    "docling-project--docling-models": 212768917,
+    "ibm-granite--granite-docling-258M": 524818963,
+    "RapidOcr": 24083353
+  },
+  "benchmarks": [
+    {
+      "source": "sample.png",
+      "source_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+      "cpu": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "sample.png",
+        "timings_seconds": [
+          15.750199699978111,
+          3.4117700000060722,
+          3.35839589999523
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {
+          "layout": "cpu",
+          "ocr": "cpu"
+        },
+        "pages": 1,
+        "tables": 0,
+        "passages": 1,
+        "blocked_network_attempts": [],
+        "requested_device": "cpu",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 3.385082950000651,
+        "markdown_sha256": "ab33ebd44962f47cac832b8e7a6060e664de1268754e8e9a537fa8984afe656d"
+      },
+      "gpu": {
+        "device": "cuda",
+        "mode": "standard",
+        "source": "sample.png",
+        "timings_seconds": [
+          14.918250799993984,
+          0.500359399971785,
+          0.45790449998457916
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "layout": "cuda:0",
+          "ocr": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 2257,
+        "pages": 1,
+        "tables": 0,
+        "passages": 1,
+        "allocated_peak_mib": 823.0,
+        "reserved_peak_mib": 1244.0,
+        "board_peak_mib": 3283,
+        "board_baseline_mib": 1996,
+        "board_samples": 107,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 0.4791319499781821,
+        "markdown_sha256": "ab33ebd44962f47cac832b8e7a6060e664de1268754e8e9a537fa8984afe656d"
+      },
+      "warm_speedup": 7.065032816439804,
+      "identical_markdown": true
+    },
+    {
+      "source": "inventory.pdf",
+      "source_sha256": "1b9c17981fdcbc9ff510157f3de84cbc09b474150ce9833329a7b8bc6fc898d5",
+      "cpu": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "inventory.pdf",
+        "timings_seconds": [
+          16.86865730001591,
+          4.471576299984008,
+          4.4006623000022955
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {
+          "layout": "cpu",
+          "table": "cpu",
+          "ocr": "cpu"
+        },
+        "pages": 2,
+        "tables": 2,
+        "passages": 6,
+        "blocked_network_attempts": [],
+        "requested_device": "cpu",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 4.436119299993152,
+        "markdown_sha256": "ccf150e8d3a815c31006d2059bbe2e83abcd1025cbe8ea960c517b38ca6ccef1"
+      },
+      "gpu": {
+        "device": "cuda",
+        "mode": "standard",
+        "source": "inventory.pdf",
+        "timings_seconds": [
+          14.575248400011333,
+          0.8715452999749687,
+          0.8538881000131369
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "layout": "cuda:0",
+          "table": "cuda:0",
+          "ocr": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 1877,
+        "pages": 2,
+        "tables": 2,
+        "passages": 6,
+        "allocated_peak_mib": 722.7,
+        "reserved_peak_mib": 856.0,
+        "board_peak_mib": 2887,
+        "board_baseline_mib": 2010,
+        "board_samples": 106,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 0.8627166999940528,
+        "markdown_sha256": "ccf150e8d3a815c31006d2059bbe2e83abcd1025cbe8ea960c517b38ca6ccef1"
+      },
+      "warm_speedup": 5.142034807050487,
+      "identical_markdown": true
+    },
+    {
+      "source": "reading-page.png",
+      "source_sha256": "42606f2e7943bce75bd2ffcec19a5015ec14f71ac6fa70e3acb93b4ccaea3d10",
+      "cpu": {
+        "device": "cpu",
+        "mode": "granite",
+        "source": "reading-page.png",
+        "timings_seconds": [
+          33.88015550002456,
+          23.007056600006763,
+          21.833951399981743
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {
+          "granite": "cpu"
+        },
+        "generation": [
+          {
+            "page": 1,
+            "tokens": 76,
+            "stop": "unspecified"
+          }
+        ],
+        "pages": 1,
+        "tables": 0,
+        "passages": 3,
+        "blocked_network_attempts": [],
+        "requested_device": "cpu",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 22.420503999994253,
+        "markdown_sha256": "827a98233cbba64a77ebff685c04a575e4fb07aa7525f0402ec3e273cdb54a43"
+      },
+      "gpu": {
+        "device": "cuda",
+        "mode": "granite",
+        "source": "reading-page.png",
+        "timings_seconds": [
+          17.190268800011836,
+          4.792822899995372,
+          5.452001500001643
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "granite": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 2101,
+        "generation": [
+          {
+            "page": 1,
+            "tokens": 76,
+            "stop": "unspecified"
+          }
+        ],
+        "pages": 1,
+        "tables": 0,
+        "passages": 3,
+        "allocated_peak_mib": 953.1,
+        "reserved_peak_mib": 1094.0,
+        "board_peak_mib": 3269,
+        "board_baseline_mib": 1948,
+        "board_samples": 160,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6,
+        "warm_median_seconds": 5.122412199998507,
+        "markdown_sha256": "827a98233cbba64a77ebff685c04a575e4fb07aa7525f0402ec3e273cdb54a43"
+      },
+      "warm_speedup": 4.37694256623877,
+      "identical_markdown": true
+    }
+  ],
+  "batch_one_control": {
+    "device": "cuda",
+    "mode": "standard",
+    "source": "inventory.pdf",
+    "timings_seconds": [
+      16.293349400017178,
+      0.9461811000073794,
+      0.9946027000260074
+    ],
+    "torch": "2.14.1+cu130",
+    "docling": "2.159.0",
+    "rapidocr": "3.10.1",
+    "torch_cuda": "13.0",
+    "cudnn": 92400,
+    "stage_devices": {
+      "layout": "cuda:0",
+      "ocr": "cuda:0",
+      "table": "cuda:0"
+    },
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "free_before_mib": 5166,
+    "device_used_peak_mib": 1875,
+    "pages": 2,
+    "tables": 2,
+    "passages": 6,
+    "allocated_peak_mib": 722.1,
+    "reserved_peak_mib": 854.0,
+    "board_peak_mib": 2885,
+    "board_baseline_mib": 1930,
+    "board_samples": 124,
+    "blocked_network_attempts": [],
+    "requested_device": "cuda",
+    "fallback": null,
+    "native_structure": false,
+    "ocr_batch_size": 1,
+    "layout_batch_size": 1,
+    "vlm_concurrency": 1,
+    "threads": 6
+  },
+  "editions": [
+    {
+      "source": "inventory.pdf",
+      "mode": "standard",
+      "files": 12,
+      "metrics": {
+        "device": "cuda",
+        "mode": "standard",
+        "source": "source.pdf",
+        "timings_seconds": [
+          16.11797160000424
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "layout": "cuda:0",
+          "ocr": "cuda:0",
+          "table": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 1875,
+        "pages": 2,
+        "tables": 2,
+        "passages": 6,
+        "allocated_peak_mib": 615.9,
+        "reserved_peak_mib": 854.0,
+        "board_peak_mib": 2943,
+        "board_baseline_mib": 2058,
+        "board_samples": 105,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "projection": [
+        "Reading inventory",
+        "The library recorded the following counts during the morning review.",
+        "| Language   |   Books |   Pages |\n|------------|---------|---------|\n| German     |      12 |     240 |\n| English    |       9 |     180 |",
+        "Archive inventory",
+        "The library recorded the following counts during the morning review.",
+        "| Shelf   |   Volumes |   Pages |\n|---------|-----------|---------|\n| North   |         8 |     320 |\n| South   |         5 |     150 |"
+      ]
+    },
+    {
+      "source": "reading.docx",
+      "mode": "standard",
+      "files": 12,
+      "metrics": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "source.docx",
+        "timings_seconds": [
+          0.035923899995395914
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {},
+        "pages": 0,
+        "tables": 0,
+        "passages": 1,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": true,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "projection": [
+        "Știință și înțeles. Grüße aus Köln."
+      ]
+    },
+    {
+      "source": "reading.epub",
+      "mode": "standard",
+      "files": 12,
+      "metrics": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "source.epub",
+        "timings_seconds": [
+          0.03155630000401288
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {},
+        "pages": 0,
+        "tables": 0,
+        "passages": 2,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": true,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "projection": [
+        "Reading",
+        "Știință și înțeles. Grüße aus Köln."
+      ]
+    },
+    {
+      "source": "reading-page.png",
+      "mode": "granite",
+      "files": 12,
+      "metrics": {
+        "device": "cuda",
+        "mode": "granite",
+        "source": "source.png",
+        "timings_seconds": [
+          15.645156800019322
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "granite": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 2101,
+        "generation": [
+          {
+            "page": 1,
+            "tokens": 76,
+            "stop": "unspecified"
+          }
+        ],
+        "pages": 1,
+        "tables": 0,
+        "passages": 3,
+        "allocated_peak_mib": 952.6,
+        "reserved_peak_mib": 1094.0,
+        "board_peak_mib": 3003,
+        "board_baseline_mib": 1951,
+        "board_samples": 104,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "projection": [
+        "Reading report",
+        "The library holds twelve books.",
+        "The archive holds nine maps."
+      ]
+    },
+    {
+      "source": "sample.png",
+      "mode": "standard",
+      "files": 12,
+      "metrics": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "source.png",
+        "timings_seconds": [
+          16.34603149999748
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {
+          "layout": "cpu",
+          "ocr": "cpu"
+        },
+        "pages": 1,
+        "tables": 0,
+        "passages": 1,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": "Only 5166 MiB free, minimum is 100000 MiB",
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "projection": [
+        "Laboratory sample Stiinta Inteles. GruBe Köln. si aus 2"
+      ]
+    }
+  ],
+  "additional_scans": [
+    {
+      "device": "cuda",
+      "mode": "standard",
+      "source": "image-only.pdf",
+      "timings_seconds": [
+        15.992104200005997
+      ],
+      "torch": "2.14.1+cu130",
+      "docling": "2.159.0",
+      "rapidocr": "3.10.1",
+      "torch_cuda": "13.0",
+      "cudnn": 92400,
+      "stage_devices": {
+        "layout": "cuda:0",
+        "ocr": "cuda:0"
+      },
+      "gpu": "NVIDIA GeForce RTX 3050",
+      "free_before_mib": 5166,
+      "device_used_peak_mib": 2187,
+      "pages": 1,
+      "tables": 0,
+      "passages": 1,
+      "allocated_peak_mib": 746.3,
+      "reserved_peak_mib": 1176.0,
+      "board_peak_mib": 3638,
+      "board_baseline_mib": 1955,
+      "board_samples": 100,
+      "blocked_network_attempts": [],
+      "requested_device": "cuda",
+      "fallback": null,
+      "native_structure": false,
+      "ocr_batch_size": 2,
+      "layout_batch_size": 2,
+      "vlm_concurrency": 1,
+      "threads": 6
+    },
+    {
+      "device": "cuda",
+      "mode": "standard",
+      "source": "sample.jpg",
+      "timings_seconds": [
+        18.68013609998161
+      ],
+      "torch": "2.14.1+cu130",
+      "docling": "2.159.0",
+      "rapidocr": "3.10.1",
+      "torch_cuda": "13.0",
+      "cudnn": 92400,
+      "stage_devices": {
+        "layout": "cuda:0",
+        "ocr": "cuda:0"
+      },
+      "gpu": "NVIDIA GeForce RTX 3050",
+      "free_before_mib": 5166,
+      "device_used_peak_mib": 2257,
+      "pages": 1,
+      "tables": 0,
+      "passages": 1,
+      "allocated_peak_mib": 805.5,
+      "reserved_peak_mib": 1244.0,
+      "board_peak_mib": 3770,
+      "board_baseline_mib": 2414,
+      "board_samples": 122,
+      "blocked_network_attempts": [],
+      "requested_device": "cuda",
+      "fallback": null,
+      "native_structure": false,
+      "ocr_batch_size": 2,
+      "layout_batch_size": 2,
+      "vlm_concurrency": 1,
+      "threads": 6
+    }
+  ],
+  "gpu_setup_probe": {
+    "device": "cuda",
+    "mode": "standard",
+    "source": "probe.png",
+    "timings_seconds": [
+      14.533812100009527
+    ],
+    "torch": "2.14.1+cu130",
+    "docling": "2.159.0",
+    "rapidocr": "3.10.1",
+    "torch_cuda": "13.0",
+    "cudnn": 92400,
+    "stage_devices": {
+      "layout": "cuda:0",
+      "ocr": "cuda:0"
+    },
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "free_before_mib": 5166,
+    "device_used_peak_mib": 2261,
+    "pages": 1,
+    "tables": 0,
+    "passages": 1,
+    "allocated_peak_mib": 808.6,
+    "reserved_peak_mib": 1250.0,
+    "board_peak_mib": 3204,
+    "board_baseline_mib": 1902,
+    "board_samples": 96,
+    "blocked_network_attempts": [],
+    "requested_device": "cuda",
+    "fallback": null,
+    "native_structure": false,
+    "ocr_batch_size": 2,
+    "layout_batch_size": 2,
+    "vlm_concurrency": 1,
+    "threads": 6
+  },
+  "existing_torch_version_file_sha256": {
+    "system Python": "eb8bd2ef07f2da4f32e1d37284b6dfc9356c259905b465056437c60908efad99",
+    "LocalAI CUDA 13.3": "6756cadc752ff5e62ce1cf5d6117b554f4540b2ecafef69353b917355529b8e1",
+    "ComfyUI": "84e179afbd773ecf41d671a2fa0dd643758f8830f247d563affe419b52ae7e06",
+    "previous Docling": "eb8bd2ef07f2da4f32e1d37284b6dfc9356c259905b465056437c60908efad99",
+    "previous EasyOCR": "eb8bd2ef07f2da4f32e1d37284b6dfc9356c259905b465056437c60908efad99"
+  },
+  "pg_restore": {
+    "server_version": "18.6",
+    "restored_tables": {
+      "languages": {
+        "rows": 1,
+        "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+      },
+      "licenses": {
+        "rows": 1,
+        "sha256": "c21a26acbd5435dff2290882f3736a6dd2e6f541368fd791de2369abf880425a"
+      },
+      "works": {
+        "rows": 1,
+        "sha256": "9decd8e43333c8833922381f14f91d9bb420a507a624428458f3f78986e6c8bd"
+      },
+      "authors": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "work_authors": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "editions": {
+        "rows": 1,
+        "sha256": "878dcf26415f8ba3910c0cec5bfa46f73290769686980a8f9b38d0fb9bf7aa93"
+      },
+      "sources": {
+        "rows": 1,
+        "sha256": "360dbf9626c5554f652ccfe1a1b04f4477d331e60a5f0f5facc043c3d0504383"
+      },
+      "checksums": {
+        "rows": 1,
+        "sha256": "08e65f48c4ab346cdfbc3562fe0bfd6aab0e1684d7e0424c2d78c3e5907ff66b"
+      },
+      "books": {
+        "rows": 1,
+        "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+      },
+      "chapters": {
+        "rows": 2,
+        "sha256": "cd8d909697c3e132236d8a1cf31d0a9ceb714f42289f1f886d816c86cfcd1bc1"
+      },
+      "paragraphs": {
+        "rows": 6,
+        "sha256": "bbe629b9146e0671eab6ba352a488c472182b7bd080818ee31f81c310d448b5c"
+      },
+      "verses": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "footnotes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cross_references": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "audio_mapping": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "corrections": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_members": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verse_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_notes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "equivalent": true
+  },
+  "sqlserver_import": {
+    "version": "16.0.1230.4",
+    "compared": {
+      "languages": {
+        "rows": 1,
+        "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+      },
+      "licenses": {
+        "rows": 1,
+        "sha256": "c21a26acbd5435dff2290882f3736a6dd2e6f541368fd791de2369abf880425a"
+      },
+      "works": {
+        "rows": 1,
+        "sha256": "9decd8e43333c8833922381f14f91d9bb420a507a624428458f3f78986e6c8bd"
+      },
+      "authors": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "work_authors": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "editions": {
+        "rows": 1,
+        "sha256": "878dcf26415f8ba3910c0cec5bfa46f73290769686980a8f9b38d0fb9bf7aa93"
+      },
+      "sources": {
+        "rows": 1,
+        "sha256": "360dbf9626c5554f652ccfe1a1b04f4477d331e60a5f0f5facc043c3d0504383"
+      },
+      "checksums": {
+        "rows": 1,
+        "sha256": "08e65f48c4ab346cdfbc3562fe0bfd6aab0e1684d7e0424c2d78c3e5907ff66b"
+      },
+      "books": {
+        "rows": 1,
+        "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+      },
+      "chapters": {
+        "rows": 2,
+        "sha256": "cd8d909697c3e132236d8a1cf31d0a9ceb714f42289f1f886d816c86cfcd1bc1"
+      },
+      "paragraphs": {
+        "rows": 6,
+        "sha256": "bbe629b9146e0671eab6ba352a488c472182b7bd080818ee31f81c310d448b5c"
+      },
+      "verses": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "footnotes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cross_references": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "audio_mapping": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "corrections": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_members": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verse_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_notes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "quality": {
+    "scanned_ground_truth": "Laboratory sample Știință și înțeles. Grüße aus Köln.",
+    "scanned_ocr": "Laboratory sample Stiinta Inteles. GruBe Köln. si aus 2",
+    "reference_characters": 53,
+    "character_edits": 22,
+    "character_error_rate": 0.41509433962264153,
+    "normalization": "collapse whitespace, strip leading/trailing whitespace; preserve case, punctuation and Unicode",
+    "table_cells": [
+      [
+        [
+          "Language",
+          "Books",
+          "Pages"
+        ],
+        [
+          "German",
+          "12",
+          "240"
+        ],
+        [
+          "English",
+          "9",
+          "180"
+        ]
+      ],
+      [
+        [
+          "Shelf",
+          "Volumes",
+          "Pages"
+        ],
+        [
+          "North",
+          "8",
+          "320"
+        ],
+        [
+          "South",
+          "5",
+          "150"
+        ]
+      ]
+    ],
+    "granite_expected_lines": [
+      "Reading report",
+      "The library holds twelve books.",
+      "The archive holds nine maps."
+    ],
+    "native_text": "Știință și înțeles. Grüße aus Köln."
+  }
+}

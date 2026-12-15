@@ -1,0 +1,11 @@
+{
+  "device": "cuda",
+  "mode": "standard",
+  "ocr_batch_size": 2,
+  "layout_batch_size": 2,
+  "vlm_concurrency": 1,
+  "threads": 6,
+  "min_free_mib": 1800,
+  "force_ocr": false,
+  "vlm_max_tokens": 1024
+}

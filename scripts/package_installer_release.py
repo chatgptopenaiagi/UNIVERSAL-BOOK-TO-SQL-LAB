@@ -12,7 +12,7 @@ import tarfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1"
+PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.3.0"
 
 
 def hash_file(path):
@@ -56,6 +56,19 @@ def assemble(out,previous,build_report,roots,parser_source=None):
                             pending.extend(path for path in entries if path.startswith(prefix) and path not in included)
         z.write(build_report,"BUILD-REPORT.md")
     with zipfile.ZipFile(out/(PREFIX+"-Instrument-Manifests.zip"),"x",zipfile.ZIP_DEFLATED) as z:
+        # Reference the previously verified installation receipts by their release.
+        if not roots:
+            prior, = previous.glob("*-Instrument-Manifests.zip")
+            expected = {name: h for h,name in (line.split("  ",1) for line in (previous/"SHA256SUMS.txt").read_text().splitlines())}
+            if hash_file(prior) != expected[prior.name]:
+                raise ValueError("Unexpected previous instrument receipts")
+            with zipfile.ZipFile(prior) as original:
+                for name in original.namelist():
+                    z.writestr("v0.2.1/"+name, original.read(name))
+        for filename in ("docling_models.json","docling_profile.json"):
+            z.write(ROOT/"booklab"/filename,"docling/"+filename)
+        for filename in ("DOCLING-GPU-RESULTS.json","DOCLING-GPU-PACKAGES.json"):
+            z.write(ROOT/"reports"/filename,"docling/"+filename)
         for root in roots:
             for state in sorted((root/"configuration").glob("*.json")):
                 rec=json.loads(state.read_bytes()).get("active")
@@ -84,14 +97,17 @@ def assemble(out,previous,build_report,roots,parser_source=None):
     write(out/"SOFTWARE-BILL-OF-MATERIALS.json",bom)
     shutil.copyfile(build_report,out/"BUILD-REPORT.md")
     assets=sorted(p for p in out.iterdir() if p.is_file())
-    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl",".deb","0.2.1.tar.gz"]
+    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl",".deb","0.3.0.tar.gz"]
     if any(not any(p.name.endswith(ext) for p in assets) for ext in required):
         raise ValueError("Missing software distribution")
     complete=out/(PREFIX+"-Complete.zip")
     with zipfile.ZipFile(complete,"x",zipfile.ZIP_STORED) as z:
         for p in assets:z.write(p,p.name)
-        z.writestr("START-HERE.txt","Extract the portable ZIP and open Universal Book to SQL Lab.exe. See docs/INSTALLATION_MANAGER.md.")
+        z.writestr("START-HERE.txt","Extract the portable ZIP and open Universal Book to SQL Lab.exe. Open Import laboratory to set up Docling GPU. See docs/DOCLING_GPU.md and docs/INSTALLATION_MANAGER.md.")
         z.write(ROOT/"docs/INSTALLATION_MANAGER.md","docs/INSTALLATION_MANAGER.md")
+        for lang in ("", "de", "ro"):
+            guide=Path("docs")/lang/"DOCLING_GPU.md"
+            z.write(ROOT/guide,guide.as_posix())
         for lang in ("de","ro"):z.write(ROOT/"docs"/lang/"INSTALLATION_MANAGER.md","docs/"+lang+"/INSTALLATION_MANAGER.md")
     assets.append(complete)
     for p in assets:
@@ -99,7 +115,7 @@ def assemble(out,previous,build_report,roots,parser_source=None):
             with zipfile.ZipFile(p) as z:
                 if z.testzip():raise ValueError("ZIP CRC mismatch: "+p.name)
     manifest=out/"RELEASE-MANIFEST.json"
-    write(manifest,dict(version="0.2.1",source_commit=head,publication="local",unchanged_v010_assets=reuse,
+    write(manifest,dict(version="0.3.0",source_commit=head,publication="local",unchanged_v010_assets=reuse,
         artifacts=[dict(file=p.name,bytes=p.stat().st_size,sha256=hash_file(p)) for p in assets]))
     hashes=(out/"SHA256SUMS.txt")
     hashes.write_text("".join(hash_file(p)+"  "+p.name+"\n" for p in sorted([*assets,manifest])),encoding="utf-8")

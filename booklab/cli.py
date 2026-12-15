@@ -29,6 +29,9 @@ def main():
     cv.add_argument("--inventory",type=Path)
     cv.add_argument("--ocr-language",default="eng")
     cv.add_argument("--force-ocr",action="store_true")
+    cv.add_argument("--docling", choices=["standard", "granite"], help="Use the local Docling intelligence environment")
+    cv.add_argument("--docling-profile", type=Path)
+    cv.add_argument("--device", choices=["cpu", "cuda"], help="Docling accelerator")
     cv.add_argument("--importer-plugin")
     cv.add_argument("--module-plugin")
     cv.add_argument("--mapping",type=Path)
@@ -113,11 +116,16 @@ def main():
             launch()
             return 0
         if action=="convert":
+            from .docling_intelligence import settings
+            if (args.docling_profile or args.device) and not args.docling:
+                raise ValueError("Select --docling standard or granite")
+            docling = settings(args.docling_profile, device=args.device, mode=args.docling,
+                               force_ocr=True if args.force_ocr else None) if args.docling else None
             value=convert(args.source,load_json(args.metadata),args.output,
                           inventory=load_json(args.inventory) if args.inventory else None,
                           language=args.ocr_language,force_ocr=args.force_ocr,analysis_mode=args.mode or ("manual" if args.engine else None),
                           engines=args.engine,ground_truth=args.truth,seconds=args.seconds,ram_mb=args.ram_mb,max_engines=args.max_engines,
-                          importer=args.importer_plugin,module=args.module_plugin,validators=args.validator_plugin,
+                          importer=args.importer_plugin,module=args.module_plugin,validators=args.validator_plugin,docling=docling,
                           mapping=load_json(args.mapping) if args.mapping else None)
             print(json.dumps({"status":value["status"],"counts":value["counts"]}))
             return int(value["status"]=="failed")

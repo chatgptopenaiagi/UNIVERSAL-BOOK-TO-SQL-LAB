@@ -54,6 +54,12 @@ def assemble(dest,launcher):
         shutil.copyfile(ROOT/"registry"/name,registry/name)
     for item in ("LICENSE","README.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md","SOFTWARE-BILL-OF-MATERIALS.json"):
         if (ROOT/item).is_file():shutil.copyfile(ROOT/item,dest/item)
+    for relative in ("docs/DOCLING_GPU.md", "docs/ro/DOCLING_GPU.md", "docs/de/DOCLING_GPU.md",
+                     "reports/DOCLING-GPU.md", "reports/DOCLING-GPU-RESULTS.json", "reports/DOCLING-GPU-PACKAGES.json",
+                     "reports/DOCLING-GPU-DISCOVERY.md"):
+        target = dest/relative
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(ROOT/relative, target)
     if (ROOT/"licenses").is_dir():
         shutil.copytree(ROOT/"licenses",dest/"licenses")
     shutil.copyfile(launcher,dest/"Universal Book to SQL Lab.exe")

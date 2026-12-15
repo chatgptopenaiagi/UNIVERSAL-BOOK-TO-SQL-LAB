@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0
+
+[Complete 12-page edition benchmark](reports/DOCLING-GPU-MIXED.md)
+
+Adds an optional offline Docling importer with CUDA-accelerated RapidOCR, layout analysis, table reconstruction and Granite Docling 258M. The edition retains full Docling JSON and Markdown alongside the existing database exports. Includes an isolated Windows setup and a paired CPU/GPU benchmark. [Operating guide](docs/DOCLING_GPU.md)
+
 ## 0.2.1
 
 Windows instrument installations now check their destination before the queue starts. Settings displays the absolute directory and a Browse control. A protected or unwritable location produces one recovery prompt with a per-user alternative. The installation log records the rejected path and reason. Each subsequent job rechecks storage, ownership, permissions and configuration access.

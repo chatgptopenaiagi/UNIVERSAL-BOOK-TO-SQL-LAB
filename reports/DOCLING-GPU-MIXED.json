@@ -1,0 +1,86 @@
+{
+  "pages": 12,
+  "typeset_pages": 8,
+  "raster_pages": 4,
+  "fixture": "Twelve unique authored register pages; two data rows per typeset table, four lines per scanned page",
+  "results": {
+    "cpu": {
+      "full_edition_seconds": 81.64233219999005,
+      "metrics": {
+        "device": "cpu",
+        "mode": "standard",
+        "source": "source.pdf",
+        "timings_seconds": [
+          63.37349019999965
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": null,
+        "stage_devices": {
+          "layout": "cpu",
+          "ocr": "cpu",
+          "table": "cpu"
+        },
+        "pages": 12,
+        "tables": 8,
+        "passages": 40,
+        "blocked_network_attempts": [],
+        "requested_device": "cpu",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "correct_table_cells": 72,
+      "markdown_sha256": "68b78a802564c14dc10773e84caa21915b9cf42a64dc080ee54201c8570a4a03"
+    },
+    "cuda": {
+      "full_edition_seconds": 43.24010699999053,
+      "metrics": {
+        "device": "cuda",
+        "mode": "standard",
+        "source": "source.pdf",
+        "timings_seconds": [
+          25.07842609999352
+        ],
+        "torch": "2.14.1+cu130",
+        "docling": "2.159.0",
+        "rapidocr": "3.10.1",
+        "torch_cuda": "13.0",
+        "cudnn": 92400,
+        "stage_devices": {
+          "layout": "cuda:0",
+          "ocr": "cuda:0",
+          "table": "cuda:0"
+        },
+        "gpu": "NVIDIA GeForce RTX 3050",
+        "free_before_mib": 5166,
+        "device_used_peak_mib": 2077,
+        "pages": 12,
+        "tables": 8,
+        "passages": 40,
+        "allocated_peak_mib": 721.1,
+        "reserved_peak_mib": 1056.0,
+        "board_peak_mib": 3550,
+        "board_baseline_mib": 2341,
+        "board_samples": 163,
+        "blocked_network_attempts": [],
+        "requested_device": "cuda",
+        "fallback": null,
+        "native_structure": false,
+        "ocr_batch_size": 2,
+        "layout_batch_size": 2,
+        "vlm_concurrency": 1,
+        "threads": 6
+      },
+      "correct_table_cells": 72,
+      "markdown_sha256": "68b78a802564c14dc10773e84caa21915b9cf42a64dc080ee54201c8570a4a03"
+    }
+  },
+  "identical_markdown": true,
+  "input_sha256": "40d5d8c778169de55a7c8a0d29b158a602fa3b70ceedeb7255435ead014cc298"
+}

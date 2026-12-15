@@ -7,7 +7,7 @@ import tarfile
 def build(wheel,dest,parser_wheel=None):
     with tarfile.open(dest,"w:gz") as archive:
         def add(name,data,mode):
-            meta=tarfile.TarInfo("booklab-0.2.1/"+name)
+            meta=tarfile.TarInfo("booklab-0.3.0/"+name)
             meta.size=len(data);meta.mode=mode
             archive.addfile(meta,io.BytesIO(data))
         add(wheel.name,wheel.read_bytes(),0o644)

@@ -6,7 +6,7 @@
     "component": {
       "type": "application",
       "name": "UNIVERSAL-BOOK-TO-SQL-LAB",
-      "version": "0.2.1"
+      "version": "0.3.0"
     }
   },
   "components": [
@@ -465,6 +465,96 @@
               "content": "0cb4f0069ed1d1aad297075f048d07f573651824f2bbf16bc873e2cff5e23020"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "name": "torch",
+      "version": "2.14.1+cu130",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pytorch.org"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ubsl:installation",
+          "value": "Optional project-local Docling GPU environment"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "name": "torchvision",
+      "version": "0.29.1+cu130",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pytorch/vision"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ubsl:installation",
+          "value": "Optional project-local Docling GPU environment"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "name": "docling",
+      "version": "2.159.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/docling-project/docling"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ubsl:installation",
+          "value": "Optional project-local Docling GPU environment"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "name": "rapidocr",
+      "version": "3.10.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/RapidAI/RapidOCR"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ubsl:installation",
+          "value": "Optional project-local Docling GPU environment"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "scope": "optional",
+      "name": "transformers",
+      "version": "5.27.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/huggingface/transformers"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ubsl:installation",
+          "value": "Optional project-local Docling GPU environment"
         }
       ]
     }

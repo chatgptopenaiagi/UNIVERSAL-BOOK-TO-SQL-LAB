@@ -1,4 +1,8 @@
-# v0.1.0 public experimental build
+# Build and verification reports
+
+The v0.3.0 measurements cover GPU and CPU inference, reading quality, offline model use and the database round trips. The release includes the acceptance results for its distributable artifacts. [GPU verification](reports/DOCLING-GPU.md) · [Release build report](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.3.0/BUILD-REPORT.md)
+
+## v0.1.0 public experimental build
 
 For the local v0.2.0 distribution, see the [build and verification procedure](docs/BUILD_0.2.0.md) and its packaged BUILD-REPORT.md. The measurements below concern v0.1.0.
 

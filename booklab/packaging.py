@@ -134,7 +134,7 @@ def validate_manifest(meta):
 
 def convert(source, metadata, output, *, inventory=None, language="eng", force_ocr=False,
             analysis_mode=None, engines=(), ground_truth=None, seconds=180, ram_mb=4096, max_engines=30,
-            importer=None, module=None, validators=(), mapping=None):
+            importer=None, module=None, validators=(), mapping=None, docling=None):
     source, output = Path(source), Path(output)
     if output.exists():
         raise FileExistsError(output)
@@ -148,11 +148,17 @@ def convert(source, metadata, output, *, inventory=None, language="eng", force_o
     run=Run(data,fmt,language,force_ocr)
     fmt=run.config["format"]
     from .plugins import select
-    if importer and mapping:
-        raise ValueError("Choose one mapping profile or importer plugin")
-    if importer or mapping:
+    if sum(x is not None for x in (importer, mapping, docling)) > 1:
+        raise ValueError("Choose one extraction method")
+    sidecars = {}
+    if importer or mapping or docling is not None:
         run.cacheable=False
     def parse():
+        if docling is not None:
+            from .docling_intelligence import extract as extract_docling
+            document, files = extract_docling(data, fmt, docling)
+            sidecars.update(files)
+            return document
         if mapping is not None:
             from .formats.mapping import mapped
             return mapped(data,fmt,mapping)
@@ -170,6 +176,8 @@ def convert(source, metadata, output, *, inventory=None, language="eng", force_o
         (stage/"original").mkdir()
         archived = stage/"original"/source.name
         archived.write_bytes(data)
+        for name, content in sidecars.items():
+            (stage/name).write_bytes(content)
         from dataclasses import asdict
         save_json(stage/"structure.json",asdict(doc))
         if analysis_mode:
