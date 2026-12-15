@@ -2,6 +2,9 @@
 import argparse
 from hashlib import sha256
 import json
+import posixpath
+import re
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,11 +34,22 @@ def assemble(out,previous,build_report,roots,parser_source=None):
     subprocess.run(["git","archive","--format=zip","--prefix="+PREFIX+"/","-o",source,head],cwd=ROOT,check=True)
     with zipfile.ZipFile(out/(PREFIX+"-Documentation.zip"),"x",zipfile.ZIP_DEFLATED) as z:
         with zipfile.ZipFile(source) as src:
-            for n in src.namelist():
-                rel=n.partition("/")[2]
-                if not n.endswith("/") and (rel.startswith(("docs/","licenses/")) or rel in
-                        {"README.md","LICENSE","CONTRIBUTING.md","CHANGELOG.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md"}):
-                    z.writestr(rel,src.read(n))
+            entries={n.partition("/")[2]:n for n in src.namelist() if not n.endswith("/")}
+            pending=[name for name in entries if name.startswith(("docs/","licenses/","reports/","registry/","examples/"))
+                or name in {"README.md","LICENSE","CONTRIBUTING.md","CHANGELOG.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md","SECURITY.md","SOFTWARE-BILL-OF-MATERIALS.json"}]
+            included={"BUILD-REPORT.md"}
+            while pending:
+                name=pending.pop()
+                if name in included:continue
+                included.add(name)
+                contents=src.read(entries[name])
+                z.writestr(name,contents)
+                if name.endswith(".md"):
+                    for link in re.findall(r"\]\(([^)\s]+)\)",contents.decode("utf-8-sig")):
+                        url=urlsplit(link)
+                        if url.scheme or not url.path:continue
+                        target=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(url.path)))
+                        if target in entries and target not in included:pending.append(target)
         z.write(build_report,"BUILD-REPORT.md")
     with zipfile.ZipFile(out/(PREFIX+"-Instrument-Manifests.zip"),"x",zipfile.ZIP_DEFLATED) as z:
         for root in roots:
