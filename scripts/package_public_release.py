@@ -2,10 +2,13 @@
 import argparse
 from hashlib import sha256
 import json
+import posixpath
+import re
 from pathlib import Path
 import shutil
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+from urllib.parse import urlsplit
 
 PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0"
 def digest(path):
@@ -27,11 +30,24 @@ def build(folder,revision):
     subprocess.run(["git","archive","--format=zip","--prefix="+PREFIX+"/","-o",str(source.resolve()),ref],check=True,cwd=root)
     docs=folder/(PREFIX+"-Documentation.zip")
     with ZipFile(source) as s, ZipFile(docs,"x",ZIP_DEFLATED) as z:
+        included={}
         for info in s.infolist():
             name=info.filename.removeprefix(PREFIX+"/")
             if info.is_dir():continue
             if name.startswith(("docs/","licenses/","registry/","reports/","examples/")) or name in {"LICENSE","README.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md","BUILD-REPORT.md","SOFTWARE-BILL-OF-MATERIALS.json","SECURITY.md","CONTRIBUTING.md","CHANGELOG.md"}:
-                if not name.endswith(".zip"):z.writestr(name,s.read(info))
+                if not name.endswith(".zip"):included[name]=info
+        for name,info in included.items():
+            contents=s.read(info)
+            if name.endswith(".md"):
+                def link(match):
+                    target=match[1]
+                    parsed=urlsplit(target)
+                    relative=posixpath.normpath(posixpath.join(posixpath.dirname(name),parsed.path))
+                    if parsed.scheme or not parsed.path or relative in included:
+                        return match[0]
+                    return "](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/blob/"+ref+"/"+relative+")"
+                contents=re.sub(r"\]\(([^)\s]+)\)",link,contents.decode("utf-8-sig")).encode("utf-8")
+            z.writestr(name,contents)
     for name in ("BUILD-REPORT.md","SOFTWARE-BILL-OF-MATERIALS.json"):
         shutil.copyfile(root/name,folder/name)
     with ZipFile(folder/(PREFIX+"-Complete.zip"),"x",ZIP_STORED,allowZip64=True) as z:
