@@ -8,6 +8,8 @@ Turn a book into a searchable edition for a desktop, Android reader or database 
 
 **Version 0.2.0** adds the [integrated installation manager](docs/INSTALLATION_MANAGER.md). In **Computational Instruments**, select an instrument and choose **Install Selected** to install and verify it. [Verification results](reports/UBSL-003-FINAL.md)
 
+The local v0.2.1 hotfix adds **Settings → Instrument Installation Directory**. A protected Windows extraction prompts for a per-user installation folder. [Directory selection and recovery](docs/INSTALLATION_MANAGER.md#choose-an-installation-directory)
+
 ## Download v0.2.0
 
 | Platform or material | Download | Getting started |

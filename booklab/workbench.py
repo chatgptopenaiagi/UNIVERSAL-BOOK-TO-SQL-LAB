@@ -31,7 +31,8 @@ RESULT=("Find text","Caută text","Text suchen")
 
 
 class LibraryDesk:
-    def __init__(self,tabs,work,center):
+    def __init__(self,tabs,work,center,instruments_panel=None):
+        self.instruments_panel=instruments_panel
         self.tabs=tabs
         self.original=work
         self.center=center
@@ -327,6 +328,8 @@ class LibraryDesk:
             self.button(actions,("Open PDF","Deschide PDF","PDF öffnen"),
                         lambda:webbrowser.open((self.require()/"conversion-report.pdf").resolve().as_uri()))
         elif page==13:
+            if self.instruments_panel:
+                self.instruments_panel.directory_settings(actions)
             for i,label in enumerate(("English","Română","Deutsch")):
                 def choose(i=i):self.lang=i;self.draw()
                 self.button(actions,label,choose)

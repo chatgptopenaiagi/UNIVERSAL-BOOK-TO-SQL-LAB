@@ -81,6 +81,14 @@ def desktop(phase,cwd):
             obj=json.loads((report.parent/"bibleome/result.json").read_bytes())
             assert len(obj["verses"])==2 and "beginning" in obj["text"]
             evidence["converter"]="Two verses parsed by managed Bibleome through manual analysis"
+            press("Configure Automatically","sword");finish()
+            assert state("sword")["last_status"]=="READY"
+            previous=state("sword")["active"]["generation"]
+            press("Repair Selected","sword");finish()
+            repaired=state("sword")["active"]
+            assert state("sword")["last_status"]=="READY" and repaired["generation"]!=previous
+            evidence["configure_and_repair"]={"instrument":"sword","fixture":repaired["test"]["fixture"],
+                                              "replacement_generation_verified":True}
             for id in ("sword","bibleome"):
                 location=Path(state(id)["active"]["location"])
                 canary=location/"operator-note.txt";canary.write_text("Preserve")
@@ -93,6 +101,62 @@ def desktop(phase,cwd):
     root.destroy()
 
 
+def directory_gui(phase, cwd):
+    """Drive the same Settings and queue controls used in a protected Windows extraction."""
+    from unittest.mock import patch
+    from tkinter import ttk
+    from booklab.gui import create_root
+    from booklab.installer_gui import InstrumentPanel
+    from booklab.workbench import LibraryDesk
+    from booklab import install_directory as dirs
+    from booklab import instruments
+
+    root=create_root()
+    tabs=ttk.Notebook(root);tabs.pack(fill="both",expand=True)
+    work=ttk.Frame(tabs);center=ttk.Frame(tabs)
+    tabs.add(work,text="Conversion");tabs.add(center,text="Instruments")
+    dialogs=[]
+    def use_fallback(title,msg,**kw):
+        assert "INTERPRETER_DIRECTORY" in msg
+        dialogs.append(msg)
+        return True
+    with patch("booklab.installer_gui.messagebox.askyesnocancel",side_effect=use_fallback):
+        panel=InstrumentPanel(center);desk=LibraryDesk(tabs,work,center,panel)
+        root.update()
+        assert len(dialogs)==(1 if phase=="directory-recovery" else 0)
+        assert panel.directory.get()==str(dirs.fallback())
+        pref=dirs.preference(instruments.HOME)
+        saved=json.loads(pref.read_bytes())
+        assert saved["directory"]==panel.directory.get()
+        diagnostic=json.loads(pref.with_suffix(".log").read_text(encoding="utf-8").splitlines()[0])
+        assert diagnostic["reason"]=="INTERPRETER_DIRECTORY"
+        assert diagnostic["path"]==str(instruments.HOME/"runtime")
+        if phase=="directory-restart":
+            desk.page_open(13);root.update()
+            def widgets(parent):
+                for widget in parent.winfo_children():
+                    yield widget
+                    yield from widgets(widget)
+            selector=next(w for w in widgets(desk.body) if isinstance(w,ttk.Button) and w.cget("text")=="Browse…")
+            custom=cwd/"Chosen installation directory Știință"
+            with patch("booklab.installer_gui.filedialog.askdirectory",return_value=str(custom)):
+                selector.invoke()
+            assert panel.manager.root==custom and dirs.selected(instruments.HOME)==custom
+            marker=custom/dirs.MARKER
+            original=marker.read_bytes()
+            try:
+                marker.write_text('{"application":"foreign"}')
+                with patch("booklab.installer_gui.messagebox.askyesnocancel",return_value=None) as prompt:
+                    with patch.object(panel.manager,"operate",side_effect=AssertionError("Global preflight must stop queue")):
+                        panel.start("bulk")
+                    assert prompt.call_count==1 and panel.worker is None and not list((custom/"logs").iterdir())
+            finally:marker.write_bytes(original)
+            receipt=dict(first_launch_fallback_prompts=1,restart_fallback_prompts=0,
+                         settings_browse_persisted=True,blocked_batch_dialogs=1,instruments_processed_on_rejection=0)
+            (cwd/"directory-acceptance.json").write_text(json.dumps(receipt))
+    root.destroy()
+
+
 def acceptance(portable,folder):
     folder=folder.resolve();folder.mkdir(parents=True,exist_ok=False)
     app=folder/"Laborator Știință und Größe";app.mkdir()
@@ -101,13 +165,18 @@ def acceptance(portable,folder):
     sentinel=cwd/"sentinel.txt";sentinel.write_text("original")
     env={k:v for k,v in os.environ.items() if k not in {"BOOKLAB_HOME","PYTHONPATH","PYTHONHOME","TCL_LIBRARY","TK_LIBRARY"}}
     # Exclude developer tools and alternative instrument directories.
-    env.update(PATH=str(Path(os.environ["SystemRoot"])/"System32"),PYTHONUTF8="1",PYTHONDONTWRITEBYTECODE="1")
+    env.update(LOCALAPPDATA=str(folder/"local configuration"),PATH=str(Path(os.environ["SystemRoot"])/"System32"),PYTHONUTF8="1",PYTHONDONTWRITEBYTECODE="1")
     for phase in ("install","interrupt","restart"):
         result=subprocess.run([app/"runtime/python.exe","-I","-B",Path(__file__).resolve(),"--phase",phase,
                         "--folder",cwd],env=env,cwd=cwd,timeout=600)
         assert result.returncode==(77 if phase=="interrupt" else 0), (phase,result.returncode)
+    for phase in ("directory-recovery","directory-restart"):
+        recovery_env=dict(env,BOOKLAB_HOME=str(app/"runtime/rejected-test-location"))
+        subprocess.run([app/"runtime/python.exe","-I","-B",Path(__file__).resolve(),"--phase",phase,
+                        "--folder",cwd],env=recovery_env,cwd=cwd,timeout=90,check=True)
     assert sentinel.read_text()=="original"
     result=json.loads((cwd/"acceptance.json").read_bytes())
+    result["directory_recovery"]=json.loads((cwd/"directory-acceptance.json").read_bytes())
     original_manifest=app/"checksums.sha256"
     for line in original_manifest.read_text(encoding="utf-8").splitlines():
         expected,name=line.split("  ",1)
@@ -119,10 +188,11 @@ def acceptance(portable,folder):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--phase",choices=["install","interrupt","restart"]);p.add_argument("--portable",type=Path)
+    p.add_argument("--phase",choices=["install","interrupt","restart","directory-recovery","directory-restart"]);p.add_argument("--portable",type=Path)
     p.add_argument("--folder",type=Path,required=True);p.add_argument("--report",type=Path)
     args=p.parse_args()
-    if args.phase:desktop(args.phase,args.folder)
+    if args.phase and args.phase.startswith("directory-"):directory_gui(args.phase,args.folder)
+    elif args.phase:desktop(args.phase,args.folder)
     else:
         result=acceptance(args.portable,args.folder)
         args.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

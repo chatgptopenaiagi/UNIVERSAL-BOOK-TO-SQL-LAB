@@ -4,6 +4,14 @@ Extract the entire Windows portable ZIP into a writable folder and open **Univer
 
 **Discover All** reads local configuration, executable paths, bundled libraries and recognized installation locations. **Configure Automatically** and **Verify Selected** run the fixture on the selected installation. **Enable** verifies an instrument before making it available for conversion. **Disable** excludes it from subsequent analyses. **Check Updates** checks the compatible wheel versions or the native release pin. **Update Selected** resolves compatible wheels or checks the pinned native release. **Repair Selected** builds a replacement for a managed installation, then activates it after verification. **Uninstall Selected** compares manifest paths, sizes and hashes before removing owned files. Edited and extra files remain accessible in the old folder. Each operation has a persistent per-instrument log. **Cancel Operation** stops the current operation and the remaining bulk queue.
 
+## Choose an installation directory
+
+Open **Library → Settings → Instrument Installation Directory** to see the absolute destination. Choose **Browse…** to select an empty directory or an existing laboratory instrument store. Selecting a different store preserves the previous store and its installations. Choose its path again to use them.
+
+A writable portable extraction defaults to `laboratory-data/runtime` beside the launcher. If the application lives under Program Files, or its data directory fails validation, the first launch offers **Yes** to use **%LOCALAPPDATA%/Universal Book to SQL Lab/instruments-runtime**, **No** to browse, or **Cancel** to leave the choice pending. Accepting the suggestion saves the path for this checkout or extraction under the current Windows profile. Installation still requires an Install action.
+
+Each queue checks directory access, available bytes, isolation, ownership and configuration read/write access. Each instrument rechecks the selected destination. A shared path failure stops the queue. Open **Directory diagnostics** in Settings for the exact failed path and reason. The diagnostic log stays in the user profile. The laboratory uses a short-lived file to test write, atomic replace, reopen and delete access under the running account.
+
 ## Local storage and receipts
 
 A portable extraction keeps its lab data under `laboratory-data/runtime/` beside the launcher. A source checkout uses `.work/runtime/`. An explicit `BOOKLAB_HOME` selects `BOOKLAB_HOME/runtime/`. A wheel installation uses the application's per-user data directory. Choose a writable location for the full extraction. Changes to a user's system Python, PATH, registry, database servers and Windows services are outside the installation workflow.

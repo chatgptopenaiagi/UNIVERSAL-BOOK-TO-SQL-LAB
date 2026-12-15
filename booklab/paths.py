@@ -5,7 +5,7 @@ from pathlib import Path
 
 def home():
     override=os.environ.get("BOOKLAB_HOME")
-    if override:return Path(override).expanduser().resolve()
+    if override:return Path(override).expanduser().absolute()
     base=Path(sys.base_prefix)
     if (base.parent/"Universal Book to SQL Lab.exe").is_file() and base.name=="runtime":
         return base.parent/"laboratory-data"

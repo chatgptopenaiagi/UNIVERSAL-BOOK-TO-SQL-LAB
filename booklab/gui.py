@@ -207,7 +207,7 @@ def launch():
     panel=InstrumentPanel(center)
     tree=panel.tree
     from .workbench import LibraryDesk
-    desk=LibraryDesk(tabs,work,center)
+    desk=LibraryDesk(tabs,work,center,panel)
     def close_window():
         panel.cancel.set()
         if panel.worker and panel.worker.is_alive():

@@ -1,4 +1,4 @@
-"""Assemble the local 0.2 distribution from verified builds, records and matching licensed sources."""
+"""Assemble the local verified distribution from verified builds, records and matching licensed sources."""
 import argparse
 from hashlib import sha256
 import json
@@ -12,7 +12,7 @@ import tarfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0"
+PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1"
 
 
 def hash_file(path):
@@ -84,7 +84,7 @@ def assemble(out,previous,build_report,roots,parser_source=None):
     write(out/"SOFTWARE-BILL-OF-MATERIALS.json",bom)
     shutil.copyfile(build_report,out/"BUILD-REPORT.md")
     assets=sorted(p for p in out.iterdir() if p.is_file())
-    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl",".deb","0.2.0.tar.gz"]
+    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl",".deb","0.2.1.tar.gz"]
     if any(not any(p.name.endswith(ext) for p in assets) for ext in required):
         raise ValueError("Missing software distribution")
     complete=out/(PREFIX+"-Complete.zip")
@@ -99,7 +99,7 @@ def assemble(out,previous,build_report,roots,parser_source=None):
             with zipfile.ZipFile(p) as z:
                 if z.testzip():raise ValueError("ZIP CRC mismatch: "+p.name)
     manifest=out/"RELEASE-MANIFEST.json"
-    write(manifest,dict(version="0.2.0",source_commit=head,publication="local",unchanged_v010_assets=reuse,
+    write(manifest,dict(version="0.2.1",source_commit=head,publication="local",unchanged_v010_assets=reuse,
         artifacts=[dict(file=p.name,bytes=p.stat().st_size,sha256=hash_file(p)) for p in assets]))
     hashes=(out/"SHA256SUMS.txt")
     hashes.write_text("".join(hash_file(p)+"  "+p.name+"\n" for p in sorted([*assets,manifest])),encoding="utf-8")

@@ -7,7 +7,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, simpledialog
 import webbrowser
 
-from .installer import Manager, Cancelled
+from .installer import Manager, Cancelled, lab
+from . import install_directory as storage
 
 
 class InstrumentPanel:
@@ -18,6 +19,14 @@ class InstrumentPanel:
         self.manager=Manager(emit=lambda *msg:self.events.put(msg),event=self.cancel)
         self.worker=None
         self.buttons=[]
+        self.directory=tk.StringVar(value=str(self.manager.root))
+        self.directory_problem=None
+        self.available=True
+        try:
+            self.manager.preflight()
+        except storage.DirectoryError as exc:
+            self.available=False
+            self.directory_problem=exc
         self.title=tk.StringVar(value="Select an instrument to inspect its installation.")
         split=ttk.Panedwindow(parent,orient="horizontal");split.pack(fill="both",expand=True)
         left=ttk.Frame(split)
@@ -46,10 +55,80 @@ class InstrumentPanel:
         self.stop=ttk.Button(tools,text="Cancel Operation",command=self.cancel.set,state="disabled");self.stop.pack(side="right")
         self.log=tk.Text(parent,wrap="word",height=6,state="disabled");self.log.pack(fill="x")
         for id,rec in self.manager.records.items():
-            self.tree.insert("","end",iid=id,text=rec["name"],values=(self.manager.describe(id)["status"],))
+            self.tree.insert("","end",iid=id,text=rec["name"],values=(self.manager.describe(id)["status"] if self.available else "BLOCKED",))
         self.tree.bind("<<TreeviewSelect>>",lambda _:self.details())
         self.tree.selection_set(next(iter(self.manager.records)))
         parent.after(100,self.poll)
+        if self.directory_problem:
+            parent.after_idle(lambda: self.recover(self.directory_problem))
+
+    def record_problem(self, exc):
+        self.available=False
+        self.directory_problem=exc
+        storage.diagnostic(lab.HOME,exc)
+        self.text(self.log, str(exc)+"\n",True)
+        self.title.set("Installation directory needs attention")
+        for id in self.manager.records:
+            self.tree.set(id,"status","BLOCKED")
+
+    def browse_directory(self, required=0):
+        if self.worker and self.worker.is_alive():
+            return False
+        path=filedialog.askdirectory(parent=self.parent,title="Instrument Installation Directory",mustexist=False)
+        return self.choose_directory(path, required) if path else False
+
+    def choose_directory(self, path, required=0):
+        try:
+            self.manager.select_directory(path,required)
+        except storage.DirectoryError as exc:
+            storage.diagnostic(lab.HOME,exc)
+            self.text(self.log,str(exc)+"\n",True)
+            messagebox.showerror("Instrument Installation Directory",str(exc),parent=self.parent)
+            return False
+        self.available=True
+        self.directory_problem=None
+        self.directory.set(str(self.manager.root))
+        self.title.set("Installation directory verified")
+        self.text(self.log,"Installation directory verified: "+str(self.manager.root)+"\n",True)
+        for id in self.manager.records:
+            self.tree.set(id,"status",self.manager.describe(id)["status"])
+        self.details()
+        return True
+
+    def recover(self, exc, required=0):
+        if exc is None:
+            return self.available
+        self.record_problem(exc)
+        proposal=storage.fallback()
+        msg=(str(exc)+"\n\nYes: use the per-user laboratory folder below.\n"+
+             str(proposal)+"\n\nNo: browse for a dedicated folder.\nCancel: keep the current setting.")
+        choice=messagebox.askyesnocancel("Instrument Installation Directory",msg,parent=self.parent)
+        if choice is None:
+            return False
+        if choice:
+            return self.choose_directory(proposal,required)
+        return self.browse_directory(required)
+
+    def directory_settings(self, parent):
+        frame=ttk.LabelFrame(parent,text="Instrument Installation Directory",padding=8)
+        frame.pack(fill="x",pady=6)
+        ttk.Entry(frame,textvariable=self.directory,state="readonly",width=58).pack(side="left",expand=True,fill="x")
+        ttk.Button(frame,text="Browse…",command=self.browse_directory).pack(side="left",padx=4)
+        ttk.Button(frame,text="Directory diagnostics",command=self.directory_diagnostics).pack(side="left")
+
+    def directory_diagnostics(self):
+        path=storage.preference(lab.HOME).with_suffix(".log")
+        msg="Selected directory: "+self.directory.get()+"\nDiagnostic log: "+str(path)
+        try:
+            storage.isolated(path)
+            if path.is_file():
+                with path.open("rb") as stream:
+                    stream.seek(max(0,path.stat().st_size-4096))
+                    msg+="\n\n"+stream.read().decode("utf-8","replace")
+        except (ValueError,OSError) as exc:
+            msg+="\n"+str(exc)
+        messagebox.showinfo("Instrument Installation Directory",msg,parent=self.parent)
+
 
     def text(self,widget,value,append=False):
         widget.configure(state="normal")
@@ -60,6 +139,9 @@ class InstrumentPanel:
 
     def details(self):
         if not self.tree.selection():return
+        if not self.available:
+            self.text(self.card,str(self.directory_problem))
+            return
         r=self.manager.describe(self.tree.selection()[0])
         fields=[("Status",r["status"]),("Verified version",r["version"]),("Acquisition version or range",r["compatible"]),
                 ("Type",r["category"]),("Location",r["location"]),("Dependencies",r["dependencies"]),
@@ -72,6 +154,9 @@ class InstrumentPanel:
         if self.tree.selection():webbrowser.open(self.manager.records[self.tree.selection()[0]]["website"])
 
     def view_logs(self):
+        if not self.available:
+            self.text(self.log,str(self.directory_problem))
+            return
         if self.tree.selection():
             p=self.manager.root/"logs"/(self.tree.selection()[0]+".log")
             if p.exists():
@@ -85,6 +170,10 @@ class InstrumentPanel:
         ids=list(self.tree.selection())
         if action in {"discover","verify-all","bulk"}:
             ids=list(self.manager.records)
+        try:
+            self.manager.preflight()
+        except storage.DirectoryError as exc:
+            if not self.recover(exc):return
         plan=self.manager.plan(ids)
         if action=="bulk":
             # Include bundled and reused executable adapters. Report external prerequisites before installation.
@@ -92,7 +181,12 @@ class InstrumentPanel:
         if not ids:return
         if action in {"bulk","install","repair","update"}:
             items={r["id"]:r for r in plan["instruments"]}
-            selected=self.manager.plan(ids)
+            selected=self.manager.plan(ids,action)
+            try:
+                self.manager.preflight(selected["estimated_disk_bytes"])
+            except storage.DirectoryError as exc:
+                if not self.recover(exc,selected["estimated_disk_bytes"]):return
+                selected=self.manager.plan(ids,action)
             names=", ".join(items[i]["name"] for i in ids)
             extra=" + platform-dependent wheels (resolved during installation)" if selected["wheel_sizes_pending"] else ""
             bounds=f'{selected["pinned_download_bytes"]:,} bytes'+extra
@@ -135,6 +229,10 @@ class InstrumentPanel:
                     try:
                         result=self.manager.operate(id,op,fixture,settings)
                         self.events.put((id,result["status"],"Completed "+op))
+                    except storage.DirectoryError as exc:
+                        failed+=1
+                        self.events.put((None,"directory",exc))
+                        break
                     except Cancelled:break
                     except Exception as exc:
                         failed+=1
@@ -147,7 +245,9 @@ class InstrumentPanel:
         for _ in range(150):
             try:id,status,line=self.events.get_nowait()
             except queue.Empty:break
-            if id is None:
+            if status=="directory":
+                self.recover(line)
+            elif id is None:
                 for b in self.buttons:b.configure(state="normal")
                 self.stop.configure(state="disabled");self.title.set(line);self.details()
             else:

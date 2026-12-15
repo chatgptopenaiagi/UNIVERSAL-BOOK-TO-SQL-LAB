@@ -14,6 +14,7 @@ from contextlib import contextmanager
 import threading
 import uuid
 
+from . import install_directory as storage
 from . import instruments as lab
 from .installer_build import build, verify
 from .installer_io import atomic, Cancelled, checked, child_env, inside, inventory, linked, remove_owned
@@ -22,14 +23,14 @@ from .transfers import lock
 
 ESTIMATES=json.loads(Path(__file__).with_name("installer_estimates.json").read_bytes())
 SESSION={}
-FOLDERS=("instruments","environments","models","downloads","cache","configuration","logs","receipts","temporary")
+FOLDERS=storage.FOLDERS
 ACTIONS={"updates","discover","install","configure","verify","benchmark","enable","disable","repair","update","uninstall"}
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def runtime():
-    return lab.HOME/"runtime"
+    return storage.selected(lab.HOME)
 
 
 def read(path):
@@ -89,7 +90,12 @@ def scratch_job(root,id):
 
 def managed(id,root=None):
     if not re.fullmatch(r"[a-z0-9]+",id):return None
-    root=root or runtime()
+    try:
+        root=root or runtime()
+        storage.isolated(root)
+    except storage.DirectoryError:
+        # Legacy readers may run before a storage location has been accepted.
+        return None
     state=read(inside(root,"configuration/"+id+".json"))
     if state.get("active"):
         cfg=dict(state["active"]["config"])
@@ -103,7 +109,13 @@ def managed(id,root=None):
 
 class Manager:
     def __init__(self,root=None,emit=None,event=None):
-        self.root=Path(root or runtime()).absolute()
+        self.default_root = root is None
+        self.preference_error = None
+        try:
+            self.root = Path(root or runtime()).absolute()
+        except storage.DirectoryError as exc:
+            self.preference_error = exc
+            self.root = lab.HOME/"runtime"
         self.records={r["id"]:r for r in lab.catalog()}
         self.emit=emit or (lambda id,status,line:None)
         self.event=event or threading.Event()
@@ -171,11 +183,16 @@ class Manager:
             installable=(id in WHEELS or id in NATIVE) and not reason,
             reuse=found is not None)
 
-    def plan(self,ids):
+    def plan(self,ids,action="install"):
         rows=[self.describe(i) for i in dict.fromkeys(ids)]
-        downloads=sum(r["pinned_download_bytes"] for r in rows if not r["reuse"] and r["installable"])
-        # Uncompressed wheels and model sets depend on platform. Never present an unknown as zero.
-        estimates=[ESTIMATES.get(r["id"],{}) for r in rows if r["installable"] and not r["reuse"]]
+        acquisitions=[]
+        for row in rows:
+            active=self.state(row["id"]).get("active") or {}
+            replace=action in {"repair","update"} and active.get("generation")
+            if row["installable"] and (not row["reuse"] or replace):
+                acquisitions.append(row)
+        downloads=sum(r["pinned_download_bytes"] for r in acquisitions)
+        estimates=[ESTIMATES.get(r["id"],{}) for r in acquisitions]
         wheel_estimate=sum(e.get("wheel_bytes",0) for e in estimates)
         disk_estimate=downloads+sum(e.get("installed_bytes") or e.get("wheel_bytes",0)*3 for e in estimates)+wheel_estimate
         return dict(estimated_download_bytes=downloads+wheel_estimate,estimated_disk_bytes=disk_estimate,
@@ -184,34 +201,24 @@ class Manager:
             estimated_disk_bytes_at_least=downloads,free_bytes=shutil.disk_usage(next(
                 p for p in (self.root,*self.root.parents) if p.is_dir())).free)
 
-    def prepare(self):
-        for parent in (self.root,*self.root.parents):
-            if (parent.exists() or parent.is_symlink()) and linked(parent):
-                raise ValueError("Installation root contains a symbolic link or junction")
-        protected=[Path(sys.prefix),Path(sys.base_prefix)]
-        if os.name=="nt":
-            protected.extend(Path(os.environ[k]) for k in ("WINDIR","ProgramFiles","ProgramFiles(x86)") if k in os.environ)
-        else:
-            protected.extend(Path(p) for p in ("/usr","/etc","/bin","/sbin","/lib","/boot"))
-        if any(self.root.is_relative_to(p.resolve()) for p in protected):
-            raise ValueError("Choose a writable laboratory data folder outside system and interpreter directories")
-        for parent in (self.root,*self.root.parents):
-            if (parent/"pyvenv.cfg").is_file() or (parent/"conda-meta").is_dir():
-                raise ValueError("Instrument storage cannot be inside another Python environment")
-            if (parent/".git").exists():
-                if not ((parent/"booklab/installer.py").is_file() and (parent/"registry/catalog.json").is_file()):
-                    raise ValueError("Instrument storage cannot be inside an unrelated Git checkout")
-                break
-        marker=self.root/".booklab-runtime.json"
-        if marker.exists():
-            if read(inside(self.root,marker.name)).get("application")!="universal-book-to-sql-lab":
-                raise ValueError("Runtime ownership marker is invalid")
-        elif self.root.is_dir() and any(p.name not in FOLDERS for p in self.root.iterdir()):
-            raise ValueError("Selected runtime directory contains unrelated resources")
-        self.root.mkdir(parents=True,exist_ok=True)
-        if not marker.exists():atomic(marker,dict(application="universal-book-to-sql-lab",format=1))
-        for name in FOLDERS:inside(self.root,name).mkdir(exist_ok=True)
-        inside(self.root,"cache/pip").mkdir(exist_ok=True)
+    def preflight(self, required_bytes=0, initialize=False):
+        if self.preference_error:
+            raise self.preference_error
+        if self.default_root:
+            storage.check_preferences(lab.HOME)
+        return storage.preflight(self.root, required_bytes, initialize)
+
+    def select_directory(self, directory, required_bytes=0):
+        candidate = Path(directory)
+        storage.preflight(candidate, required_bytes)
+        storage.check_preferences(lab.HOME)
+        storage.preflight(candidate, required_bytes, initialize=True)
+        storage.remember(lab.HOME, candidate)
+        self.root = candidate
+        self.preference_error = None
+
+    def prepare(self, required_bytes=0):
+        return self.preflight(required_bytes,initialize=True)
 
     def dispose(self,id,key):
         root=generation(self.root,id,key)
@@ -226,7 +233,12 @@ class Manager:
     def operate(self,id,action,fixture=None,settings=None):
         if id not in self.records or action not in ACTIONS:raise ValueError("Unknown instrument or operation")
         if action=="discover":return self.describe(id)
-        self.prepare()
+        if action in {"install","repair","update"}:
+            self.preflight()
+            required=self.plan([id],action)["estimated_disk_bytes"]
+        else:
+            required=0
+        self.prepare(required)
         with lock(inside(self.root,"configuration/operation.lock")):
             return self._operate(id,action,fixture,settings)
 
