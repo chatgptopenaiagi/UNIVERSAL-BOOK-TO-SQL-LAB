@@ -1,0 +1,122 @@
+{
+  "bmc": [
+    "https://github.com/schierlm/BibleMultiConverter/releases/download/v0.0.9/BibleMultiConverter-AllInOneEdition-0.0.9.zip",
+    8851535,
+    "be7ed541dfe2a5a0b1aabcb2a81800e8ee7f2d40f7e05b83a0bf5d1590104354"
+  ],
+  "calibre": [
+    "https://github.com/kovidgoyal/calibre/releases/download/v9.20.0/calibre-portable-installer-9.20.0.exe",
+    264527112,
+    "319e1f0c11f3018feb06b4c5527bf42033820f75695d4d38947deeefcaea3338"
+  ],
+  "craft": [
+    "https://github.com/JaidedAI/EasyOCR/releases/download/pre-v1.1.6/craft_mlt_25k.zip",
+    77251756,
+    "8dc6a1c703a89ed56308ef742d26ebd45c656248cbbbda6e7fe60e569f873e65"
+  ],
+  "det_config.json": [
+    "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/config.json",
+    2871,
+    "7ac1c33f377ba58561f4b89d3180b6add2b7c5c60a4edac90fa4e0ceccdc6665"
+  ],
+  "det_inference.json": [
+    "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.json",
+    229777,
+    "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c"
+  ],
+  "det_inference.pdiparams": [
+    "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.pdiparams",
+    4692937,
+    "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b"
+  ],
+  "det_inference.yml": [
+    "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/0d63e78e2b680928f6b1747d76a08db6e645efb7/inference.yml",
+    903,
+    "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699"
+  ],
+  "english": [
+    "https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/english_g2.zip",
+    14040947,
+    "1b5eaebf1c062de6205560c97ffcfa8dc0e6f413c340e8adc5cfc57e159f61ff"
+  ],
+  "haiola": [
+    "https://haiola.org/haiola.zip",
+    6844057,
+    "aed2fa028472d56019479d020d4e3db479c5c5e539f65a5c686b1bbbeae3566a"
+  ],
+  "jre17": [
+    "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip",
+    43874958,
+    "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795"
+  ],
+  "pandoc": [
+    "https://github.com/jgm/pandoc/releases/download/3.8/pandoc-3.8-windows-x86_64.zip",
+    39106201,
+    "3c72ee9966d2a35ebb59873967e496f5fe745c15cf9e825947dc745d19b36bad"
+  ],
+  "pandoc_linux": [
+    "https://github.com/jgm/pandoc/releases/download/3.8/pandoc-3.8-linux-amd64.tar.gz",
+    34067480,
+    "1a035c1f7d295c353f614461fa4bc13d703c0e865387d44341d1556d703de59a"
+  ],
+  "python313": [
+    "https://api.nuget.org/v3-flatcontainer/python/3.13.17/python.3.13.17.nupkg",
+    14826465,
+    "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5"
+  ],
+  "rec_config.json": [
+    "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/config.json",
+    17742,
+    "e0f5ccc44fe86254956f27746058bc4cf88d86145668cecf22ba5dd962483c80"
+  ],
+  "rec_inference.json": [
+    "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.json",
+    217712,
+    "820b2ee8e5072de5156c3d55124c2b03c82ef278d59f453f857c0789bacb4da1"
+  ],
+  "rec_inference.pdiparams": [
+    "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.pdiparams",
+    7965915,
+    "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9"
+  ],
+  "rec_inference.yml": [
+    "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.yml",
+    6817,
+    "0bbe984570f597af3638e50bdf2e8276f3ab26a61966096538b3b0d1849f5c84"
+  ],
+  "sword": [
+    "https://www.crosswire.org/ftpmirror/pub/sword/utils/win32/sword-utilities-1.7.0-1.zip",
+    11330457,
+    "fd676ba5197ac405d1f471cce7f171ca8a384ce9b25f10f410e47e4b12d5303f"
+  ],
+  "traineddata": [
+    "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+    4113088,
+    "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  ],
+  "u2o": [
+    "https://codeload.github.com/adyeths/u2o/zip/dde28bc545e8d8697fa5496c243187847ec55d31",
+    48962,
+    "7a03c8fc2cee87736202ab78c81989d93fb7287a25066c5a0b3968dbffa22316"
+  ],
+  "usfmtools": [
+    "https://codeload.github.com/openenglishbible/USFM-Tools/zip/91df2d6f75c2468babcff3b55f3d459eeb6c2052",
+    253657,
+    "a6abe4e8e1834ff3dec8aa9993929092d9fc57de6d8a84aac2919087a79ba3b3"
+  ],
+  "voice": [
+    "https://huggingface.co/rhasspy/piper-voices/resolve/58a8b9408e89ae616f72cdef2df05ebce43aa58d/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+    63531379,
+    "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22"
+  ],
+  "voice_card": [
+    "https://huggingface.co/rhasspy/piper-voices/resolve/58a8b9408e89ae616f72cdef2df05ebce43aa58d/en/en_US/ljspeech/medium/MODEL_CARD",
+    517,
+    "fbee1529c89d36b3fe76d7e9f3f832dce17f44900a52d76a9bda735654766b4d"
+  ],
+  "voice_config": [
+    "https://huggingface.co/rhasspy/piper-voices/resolve/58a8b9408e89ae616f72cdef2df05ebce43aa58d/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json",
+    4972,
+    "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860"
+  ]
+}

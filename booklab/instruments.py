@@ -55,6 +55,12 @@ def configure(id, values):
 
 
 def discover(id):
+    from .installer import managed
+    active = managed(id)
+    return active if active is not None else legacy_discover(id)
+
+
+def legacy_discover(id):
     cfg=dict(config().get(id,{}))
     tools=HOME/"tools"
     if id in PLUGINS:
@@ -88,20 +94,8 @@ def discover(id):
 
 
 def install(id):
-    packages={"markitdown":"markitdown[pdf,docx]","paddleocr":"paddleocr","easyocr":"easyocr",
-              "docling":"docling","ocrmypdf":"ocrmypdf","bibleome":"bibleome","usfm3":"usfm3","bibleorgsys":"BibleOrgSys"}
-    if id not in packages:
-        raise ValueError("Use the official installation instructions and Configure to select the installed path.")
-    uv=shutil.which("uv")
-    if not uv:
-        raise ValueError("Install uv to create isolated instrument environments")
-    env=HOME/"tools"/id
-    if not (env/"pyvenv.cfg").exists():
-        subprocess.run([uv,"venv","--python",sys.executable,str(env)],check=True)
-    exe=env/("Scripts/python.exe" if os.name=="nt" else "bin/python")
-    deps=[packages[id]]+(["paddlepaddle"] if id=="paddleocr" else [])
-    subprocess.run([uv,"pip","install","--python",str(exe),*deps],check=True)
-    return discover(id)
+    from .installer import Manager
+    return Manager().operate(id, "install")
 
 
 def stop_tree(proc):
@@ -119,6 +113,22 @@ def stop_tree(proc):
 
 
 def execute(id, source, folder, cfg, seconds, ram_mb):
+    if cfg.get("_managed_runtime"):
+        from .transfers import lock
+        from .installer import managed
+        root=Path(cfg["_managed_runtime"])
+        try:
+            with lock(root/"configuration/operation.lock"):
+                active=managed(id,root)
+                if active!=cfg or not active.get("enabled"):
+                    raise ValueError("Instrument configuration changed before execution")
+                return _execute(id,source,folder,cfg,seconds,ram_mb)
+        except (BlockingIOError,PermissionError,ValueError) as exc:
+            return dict(id=id,status="failed",error=str(exc),elapsed_seconds=0,peak_tree_rss_bytes=0)
+    return _execute(id,source,folder,cfg,seconds,ram_mb)
+
+
+def _execute(id, source, folder, cfg, seconds, ram_mb):
     folder.mkdir()
     if id=="usfm3":
         from .formats.scripture import READER_CODES
@@ -127,13 +137,20 @@ def execute(id, source, folder, cfg, seconds, ram_mb):
     save_json(request,dict(id=id,source=str(source),config=cfg))
     env={**os.environ,"BOOKLAB_HOME":str(HOME),"PYTHONUTF8":"1","PYTHONIOENCODING":"utf-8",
          "OMP_NUM_THREADS":"2",**cfg.get("env",{})}
+    if cfg.get("_managed_runtime"):
+        from .installer_io import child_env
+        env = child_env(Path(cfg["_managed_runtime"]),folder)
+        env.update(cfg.get("env", {}))
+    if id=="paperless":
+        from .installer import SESSION
+        env["PAPERLESS_TOKEN"]=SESSION.get("paperless_token") or os.environ.get("PAPERLESS_TOKEN","")
     if cfg.get("path") and id=="tesseract":
         env["PATH"]=str(Path(cfg["path"]).parent)+os.pathsep+env["PATH"]
     start=time.monotonic()
     peak=0
     error=None
     with (folder/"worker.log").open("wb") as log:
-        proc=subprocess.Popen([cfg.get("python",sys.executable),"-I","-X","utf8",str(WORKER),str(request)],cwd=folder,
+        proc=subprocess.Popen([cfg.get("python",sys.executable),"-I","-B","-X","utf8",str(WORKER),str(request)],cwd=folder,
                               stdout=log,stderr=subprocess.STDOUT,env=env)
         process=psutil.Process(proc.pid)
         try:

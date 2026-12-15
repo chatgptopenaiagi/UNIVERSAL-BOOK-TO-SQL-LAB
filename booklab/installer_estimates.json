@@ -1,0 +1,98 @@
+{
+  "bibleome": {
+    "installed_bytes": 12984090,
+    "matched_wheels": 15,
+    "observed_packages": 15,
+    "wheel_bytes": 3808745
+  },
+  "bibleorgsys": {
+    "installed_bytes": 15873403,
+    "matched_wheels": 1,
+    "observed_packages": 1,
+    "wheel_bytes": 3255732
+  },
+  "bmc": {
+    "installed_bytes": 9662393,
+    "wheel_bytes": 0
+  },
+  "calibre": {
+    "installed_bytes": 985033211,
+    "wheel_bytes": 0
+  },
+  "docling": {
+    "installed_bytes": 1177920266,
+    "matched_wheels": 110,
+    "observed_packages": 110,
+    "wheel_bytes": 351948638
+  },
+  "easyocr": {
+    "installed_bytes": 927983837,
+    "matched_wheels": 26,
+    "observed_packages": 26,
+    "wheel_bytes": 261005733
+  },
+  "haiola": {
+    "installed_bytes": 47336728,
+    "wheel_bytes": 0
+  },
+  "markitdown": {
+    "installed_bytes": 185505397,
+    "matched_wheels": 28,
+    "observed_packages": 28,
+    "wheel_bytes": 60024106
+  },
+  "ocrmypdf": {
+    "installed_bytes": 114938450,
+    "matched_wheels": 30,
+    "observed_packages": 30,
+    "wheel_bytes": 39327536
+  },
+  "onnx": {
+    "installed_bytes": null,
+    "matched_wheels": 1,
+    "observed_packages": 1,
+    "wheel_bytes": 16698767
+  },
+  "paddleocr": {
+    "installed_bytes": 774110285,
+    "matched_wheels": 72,
+    "observed_packages": 72,
+    "wheel_bytes": 219805871
+  },
+  "piper": {
+    "installed_bytes": null,
+    "matched_wheels": 2,
+    "observed_packages": 2,
+    "wheel_bytes": 51499997
+  },
+  "sword": {
+    "installed_bytes": 28260864,
+    "wheel_bytes": 0
+  },
+  "tesseract": {
+    "installed_bytes": null,
+    "matched_wheels": 1,
+    "observed_packages": 1,
+    "wheel_bytes": 23168383
+  },
+  "u2o": {
+    "installed_bytes": 234877,
+    "wheel_bytes": 0
+  },
+  "usfm3": {
+    "installed_bytes": 560418,
+    "matched_wheels": 0,
+    "observed_packages": 1,
+    "wheel_bytes": 0
+  },
+  "usfmgrammar": {
+    "installed_bytes": null,
+    "matched_wheels": 0,
+    "observed_packages": 1,
+    "wheel_bytes": 0
+  },
+  "usfmtools": {
+    "installed_bytes": 725619,
+    "wheel_bytes": 0
+  }
+}

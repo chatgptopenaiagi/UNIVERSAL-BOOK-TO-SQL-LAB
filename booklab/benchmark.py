@@ -15,6 +15,28 @@ INPUTS={"u2o":"sample.usfm","bmc":"sample.usfm","haiola":"sample.usfm","bibleome
         "sqlserver":"dist/engwebp.bak","bibleorgsys":"sample.usfm","paperless":"paperless.json"}
 
 
+def accepted(id,value,cfg):
+    text=value.get("text","")
+    if id=="paperless":
+        import hashlib
+        ok=hashlib.sha256(text.encode("utf-8")).hexdigest()==cfg.get("expected_content_sha256")
+    elif id=="usfmtools":
+        ok="book.usfm" in value["diagnostics"]
+    elif id in {"sword","piper","sqlite","postgres"}:
+        ok=bool(value.get("files") or value.get("frames") or value.get("fts_hits") or value.get("table_data_entries"))
+    elif id=="qwen":
+        ok=value.get("status")=="pending" and "Laboratory" in value.get("proposed_text","")
+    elif id=="sqlserver":
+        ok=value["kind"]=="backup" and bool(value["message"])
+    elif id in {"bmc","u2o","bibleome","usfmgrammar","bibleorgsys"}:
+        ok=len(value.get("verses",[]))==2 and "beginning" in text
+    elif id in {"haiola","usfm3"}:
+        ok="beginning" in (text or str(value))
+    else:
+        ok="laboratory" in text.lower()
+    return ok
+
+
 def test(id, source=None, seconds=250):
     cfg=discover(id)
     if cfg is None:
@@ -36,24 +58,7 @@ def test(id, source=None, seconds=250):
     if run["status"]=="completed":
         result_path=report_path.parent/id/"result.json"
         value=load_json(result_path)
-        text=value.get("text","")
-        if id=="paperless":
-            import hashlib
-            ok=hashlib.sha256(text.encode("utf-8")).hexdigest()==cfg.get("expected_content_sha256")
-        elif id=="usfmtools":
-            ok="book.usfm" in value["diagnostics"]
-        elif id in {"sword","piper","sqlite","postgres"}:
-            ok=bool(value.get("files") or value.get("frames") or value.get("fts_hits") or value.get("table_data_entries"))
-        elif id=="qwen":
-            ok=value.get("status")=="pending" and "Laboratory" in value.get("proposed_text","")
-        elif id=="sqlserver":
-            ok=value["kind"]=="backup" and bool(value["message"])
-        elif id in {"bmc","u2o","bibleome","usfmgrammar","bibleorgsys"}:
-            ok=len(value.get("verses",[]))==2 and "beginning" in text
-        elif id in {"haiola","usfm3"}:
-            ok="beginning" in (text or str(value))
-        else:
-            ok="laboratory" in text.lower()
+        ok=accepted(id,value,cfg)
         run.update(status="verified" if ok else "failed",result_sha256=fingerprint(result_path),
                    evidence={k:v for k,v in value.items() if k not in {"tree","observations"} and len(str(v))<2200})
         if not ok:

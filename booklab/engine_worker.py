@@ -54,6 +54,22 @@ def run(id, src, cfg):
             pages=[p.get_text() for p in doc]
             return dict(text="\n".join(pages), pages=len(pages),
                         pages_without_text=[i for i,t in enumerate(pages,1) if not t.strip()])
+    if id == "tesseract" and cfg.get("tessdata"):
+        from tesserocr import PyTessBaseAPI, tesseract_version
+        with PyTessBaseAPI(path=cfg["tessdata"], lang="eng") as api:
+            api.SetImageFile(str(src))
+            return dict(text=api.GetUTF8Text(), confidence=api.MeanTextConf(),runtime_version=tesseract_version().splitlines()[0])
+    if id == "onnx":
+        import onnxruntime as ort
+        import numpy as np
+        model=ort.InferenceSession(src.read_bytes(),providers=["CPUExecutionProvider"])
+        output=model.run(None,{"x":np.array([3.5],dtype=np.float32)})
+        return dict(identity=float(output[0][0]),version=ort.__version__)
+    if id=="usfmgrammar" and cfg.get("grammar_isolated"):
+        # Only the laboratory's own pure model and parser are shared with the wheel environment.
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from booklab.formats.scripture import usfm
+        return reading(usfm(src.read_bytes()))
     if id in {"core","usfmgrammar","tesseract"}:
         from booklab.formats.dispatch import extract
         return reading(extract(src.read_bytes(), fmt[1:], cfg.get("language","eng"),id=="tesseract"))
@@ -94,7 +110,7 @@ def run(id, src, cfg):
             folder.mkdir()
             shutil.copyfile(src, folder/(usfm_filename(src) if fmt in {".sfm",".usfm"} else src.name))
             mode = "USFM" if fmt in {".sfm",".usfm"} else "OSIS"
-            command(["java","-jar",exe,mode,folder if mode=="USFM" else src,"OSIS","out.osis"])
+            command([cfg.get("java") or "java","-jar",exe,mode,folder if mode=="USFM" else src,"OSIS","out.osis"])
         data=Path("out.osis").read_bytes()
         from defusedxml import ElementTree as ET
         root=ET.fromstring(data)
@@ -123,7 +139,9 @@ def run(id, src, cfg):
     if id == "sword":
         out=Path("module")
         out.mkdir()
-        command([exe,out,src])
+        # The Windows SWORD CLI accepts narrow filename arguments. Preserve the bytes in a local ASCII filename.
+        shutil.copyfile(src,"input.osis")
+        command([exe,out,"input.osis"])
         files={p.name:p.stat().st_size for p in out.iterdir() if p.is_file()}
         if not any(n in files and files[n]>0 for n in ("ot","nt","nt.bzz","ot.bzz")):
             raise ValueError(f"No nonempty SWORD verse data in {files}")

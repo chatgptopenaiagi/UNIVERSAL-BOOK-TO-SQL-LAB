@@ -53,7 +53,7 @@ def main(directory,builder):
             assert names==sorted(n for n in b.namelist() if n.startswith("booklab/"))
             assert all(a.read(n)==b.read(n) for n in names)
         return {"version":ver,"installed_wheel":wheel.name,"dependency_environment":"clean relocated CPython and runtime dependencies from the tested portable ZIP",
-                "cli":"installed ubsl.exe","search":rows,"instruments_listed":len(tools.splitlines()),
+                "cli":"installed ubsl.exe","search":rows,"instruments_listed":len(json.loads(tools)),
                 "source_distribution":sdist.name,"wheel_application_files_rebuilt_and_compared":len(names)}
 
 if __name__=="__main__":

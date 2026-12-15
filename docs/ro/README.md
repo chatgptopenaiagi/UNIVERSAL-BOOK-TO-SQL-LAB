@@ -6,3 +6,5 @@ Pe Windows, extrageți arhiva portabilă și porniți **Universal Book to SQL La
 Descărcați și extrageți pachetul **World-English-Bible-engwebp.zip**. Alegeți **Biblioteca biblică → Deschide ediția** și selectați dosarul care conține cele două baze SQLite. Căutați „beginning” în ediția engleză. În aplicația Android însoțitoare, importați fișierul `bible.sqlite`. Fișierul `universal.sqlite` conține structura și adnotările folosite în laborator.
 
 Pentru o carte proprie, deschideți **Laborator de import**, indicați sursa, titlul, limba și drepturile de redistribuire. Originalul este păstrat integral. Propunerile de corectură se revizuiesc separat. Motoarele OCR și vocile opționale se instalează la cerere. Ediția exemplu este în domeniul public. [Ghidul tehnic](../INSTALLATION.md) · [Drepturile edițiilor](../TRANSLATION_RIGHTS.md)
+
+[Instalarea instrumentelor în versiunea 0.2.0](INSTALLATION_MANAGER.md)

@@ -6,6 +6,8 @@
 
 Turn a book into a searchable edition for a desktop, Android reader or database server. The same conversion engine preserves the source bytes, records how each reading unit was extracted and keeps proposed corrections in a human review ledger.
 
+**Version 0.2.0** adds the [integrated installation manager](docs/INSTALLATION_MANAGER.md). The downloads below are the published v0.1.0 release.
+
 ## Download v0.1.0
 
 | Platform or material | Download | Getting started |

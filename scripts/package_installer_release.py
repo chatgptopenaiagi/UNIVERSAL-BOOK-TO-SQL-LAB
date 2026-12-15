@@ -1,0 +1,85 @@
+"""Assemble the local 0.2 distribution from verified builds, records and matching licensed sources."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+PREFIX="UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0"
+
+
+def hash_file(path):
+    h=sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
+    return h.hexdigest()
+
+
+def write(path,value):
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+
+def assemble(out,previous,build_report,roots):
+    head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    if subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT):
+        raise ValueError("The release source archive requires the reviewed build commit")
+    source=out/(PREFIX+"-Source.zip")
+    subprocess.run(["git","archive","--format=zip","--prefix="+PREFIX+"/","-o",source,head],cwd=ROOT,check=True)
+    with zipfile.ZipFile(out/(PREFIX+"-Documentation.zip"),"x",zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(source) as src:
+            for n in src.namelist():
+                rel=n.partition("/")[2]
+                if not n.endswith("/") and (rel.startswith(("docs/","licenses/")) or rel in
+                        {"README.md","LICENSE","CONTRIBUTING.md","CHANGELOG.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md"}):
+                    z.writestr(rel,src.read(n))
+        z.write(build_report,"BUILD-REPORT.md")
+    with zipfile.ZipFile(out/(PREFIX+"-Instrument-Manifests.zip"),"x",zipfile.ZIP_DEFLATED) as z:
+        for root in roots:
+            for state in sorted((root/"configuration").glob("*.json")):
+                rec=json.loads(state.read_bytes()).get("active")
+                if not rec or not rec["generation"]:continue
+                receipt=root/"receipts"/(state.stem+"-"+rec["generation"]+".json")
+                z.write(receipt,"files/"+receipt.name)
+                z.writestr("packages/"+state.stem+".json",json.dumps(rec["packages"],indent=2))
+    fingerprints={name:h for h,name in (r.split("  ",1) for r in (previous/"SHA256SUMS.txt").read_text().splitlines() if r)}
+    reuse=["World-English-Bible-engwebp.zip","World-English-Bible-engwebp-PostgreSQL.dump",
+          "Free-Bible-Reader-UBSL-Companion-0.1.0-Android.apk","Free-Bible-Reader-0.4.2-rc.1-android-speech-sources.zip",
+          "UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Third-Party-Sources.zip"]
+    for name in reuse:
+        if hash_file(previous/name)!=fingerprints[name]:raise ValueError("Previous asset checksum mismatch: "+name)
+        shutil.copyfile(previous/name,out/name)
+    shutil.copyfile(ROOT/"SOFTWARE-BILL-OF-MATERIALS.json",out/"SOFTWARE-BILL-OF-MATERIALS.json")
+    shutil.copyfile(build_report,out/"BUILD-REPORT.md")
+    assets=sorted(p for p in out.iterdir() if p.is_file())
+    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl","_all.deb","0.2.0.tar.gz"]
+    if any(not any(p.name.endswith(ext) for p in assets) for ext in required):
+        raise ValueError("Missing software distribution")
+    complete=out/(PREFIX+"-Complete.zip")
+    with zipfile.ZipFile(complete,"x",zipfile.ZIP_STORED) as z:
+        for p in assets:z.write(p,p.name)
+        z.writestr("START-HERE.txt","Extract the portable ZIP and open Universal Book to SQL Lab.exe. See docs/INSTALLATION_MANAGER.md.")
+        z.write(ROOT/"docs/INSTALLATION_MANAGER.md","docs/INSTALLATION_MANAGER.md")
+        for lang in ("de","ro"):z.write(ROOT/"docs"/lang/"INSTALLATION_MANAGER.md","docs/"+lang+"/INSTALLATION_MANAGER.md")
+    assets.append(complete)
+    for p in assets:
+        if p.suffix in {".whl",".zip",".apk"}:
+            with zipfile.ZipFile(p) as z:
+                if z.testzip():raise ValueError("ZIP CRC mismatch: "+p.name)
+    manifest=out/"RELEASE-MANIFEST.json"
+    write(manifest,dict(version="0.2.0",source_commit=head,publication="local",unchanged_v010_assets=reuse,
+        artifacts=[dict(file=p.name,bytes=p.stat().st_size,sha256=hash_file(p)) for p in assets]))
+    hashes=(out/"SHA256SUMS.txt")
+    hashes.write_text("".join(hash_file(p)+"  "+p.name+"\n" for p in sorted([*assets,manifest])),encoding="utf-8")
+    for line in hashes.read_text().splitlines():
+        h,name=line.split("  ",1)
+        if hash_file(out/name)!=h:raise ValueError("Release recheck failed: "+name)
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out",type=Path,required=True);cli.add_argument("--previous",type=Path,required=True)
+    cli.add_argument("--report",type=Path,required=True);cli.add_argument("--runtime",type=Path,action="append",default=[])
+    a=cli.parse_args();assemble(a.out.resolve(),a.previous.resolve(),a.report.resolve(),a.runtime)

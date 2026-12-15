@@ -1,5 +1,7 @@
 # v0.1.0 public experimental build
 
+For the local v0.2.0 distribution, see the [build and verification procedure](docs/BUILD_0.2.0.md) and its packaged BUILD-REPORT.md. The measurements below concern v0.1.0.
+
 | Target | Acceptance result |
 | --- | --- |
 | Python | 35 regression tests passed locally. GitHub-hosted Ubuntu and Windows runners built packages and installed the wheel in a new virtual environment outside the checkout. The installed CLI converted Unicode text, verified its edition and searched it successfully. [Workflow](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/actions/workflows/test.yml) |

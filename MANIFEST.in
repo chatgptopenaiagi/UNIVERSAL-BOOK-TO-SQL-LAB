@@ -3,7 +3,7 @@ include THIRD_PARTY_NOTICES.md DEPENDENCIES.md SOFTWARE-BILL-OF-MATERIALS.json B
 recursive-include licenses *.txt
 recursive-include requirements *.txt
 recursive-include docs/media *.svg *.png
-recursive-include booklab *.py *.sql
+recursive-include booklab *.py *.sql *.json *.cs
 recursive-include docs *.md
 recursive-include scripts *.py *.ps1 *.c
 recursive-include tests *.py *.java

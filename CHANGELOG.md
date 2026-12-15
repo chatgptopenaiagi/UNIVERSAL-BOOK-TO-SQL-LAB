@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0
+
+Integrated instrument installation, local ownership manifests, functional verification, live desktop progress and cancellable jobs for the existing registry. See the [installation manager](docs/INSTALLATION_MANAGER.md).
+
 ## 0.1.0
 
 First public experimental release. Windows self-extractor and portable runtime, Linux installation archive, Python distributions, the upstream Android reader and the annotated public-domain example are available from GitHub Releases. The release acceptance covers both SQL script restores, emulator import, offline search, narration and fresh desktop installations. [Build report](BUILD-REPORT.md)

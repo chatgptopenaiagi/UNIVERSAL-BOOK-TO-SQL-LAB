@@ -203,104 +203,16 @@ def launch():
     for i,(name,fn) in enumerate(buttons):
         ttk.Button(actions,text=name,command=guarded(fn)).grid(row=i//4,column=i%4,sticky="ew",padx=2,pady=2)
         actions.columnconfigure(i%4,weight=1)
-    pane=ttk.Panedwindow(center,orient="horizontal")
-    pane.pack(fill="both",expand=True)
-    tree=ttk.Treeview(pane,show="tree",selectmode="extended",height=18)
-    pane.add(tree,weight=1)
-    card=tk.Text(pane,wrap="word",padx=12,pady=12,width=62)
-    pane.add(card,weight=2)
-    toolbar=ttk.Frame(center)
-    toolbar.pack(fill="x",pady=8)
-    records={r["id"]:r for r in lab.catalog()}
-    for key,color in {"GREEN":"#287145","YELLOW":"#956009","RED":"#ac342e","GRAY":"#5f6669"}.items():
-        tree.tag_configure(key,foreground=color)
-    for id,r in records.items():
-        tree.insert("","end",iid=id,text=r["name"],tags=(r.get("color","GRAY"),))
-    def selected():
-        if not tree.selection():
-            raise ValueError("Select an instrument")
-        return tree.selection()[0]
-    def details(*_):
-        id=selected()
-        r=records[id]
-        found=lab.discover(id)
-        card.delete("1.0","end")
-        card.insert("end",r["name"]+"\n\n"+r["description"]+"\n\n")
-        for key in ("website","repository","license","installed_version","latest_verified","installation_location",
-                    "formats","capabilities","hardware","installation_status","integration_status","functional_status",
-                    "last_verification","resources","limitations","last_push"):
-            card.insert("end",key.replace("_"," ").title()+"\n"+str(r.get(key) or "Unverified")+"\n\n")
-        card.insert("end","Current adapter configuration\n"+json.dumps(found,indent=2))
-    tree.bind("<<TreeviewSelect>>",details)
-    tree.selection_set(next(iter(records)))
-    def action(name):
-        id=selected()
-        r=records[id]
-        if name=="Discover":
-            details()
-        elif name=="Install":
-            if id in lab.PLUGINS:
-                background(lambda:lab.install(id),lambda _:details())
-            else:
-                webbrowser.open(r["website"])
-        elif name=="Configure":
-            value=simpledialog.askstring("Instrument settings","JSON settings (path, python, model, language or endpoint)",
-                                         initialvalue=json.dumps(lab.config().get(id,{})))
-            if value:
-                lab.configure(id,json.loads(value))
-                details()
-        elif name in {"Enable","Disable"}:
-            lab.configure(id,{"enabled":name=="Enable"})
-            details()
-        elif name in {"Test","Benchmark"}:
-            from .benchmark import INPUTS,test
-            if id not in INPUTS:
-                raise ValueError(r.get("limitations") or "This instrument has no fixture for the configured backend")
-            def complete(value):
-                status=value["status"]
-                color={"verified":"GREEN","failed":"RED"}.get(status,"GRAY")
-                r.update(functional_status=status,last_verification=value.get("finished_utc"),
-                         resources={k:value.get(k) for k in ("elapsed_seconds","peak_tree_rss_bytes")})
-                tree.item(id,tags=(color,))
-                details()
-                card.insert("1.0",json.dumps(value,ensure_ascii=False,indent=2)+"\n")
-            source=None
-            if INPUTS[id].startswith("dist/") and not (lab.ROOT/INPUTS[id]).is_file():
-                source=filedialog.askopenfilename(title="Select an edition database or its native backup")
-                if not source:
-                    return
-            background(lambda:test(id,source),complete)
-        elif name=="Documentation":
-            webbrowser.open(r["website"])
-        elif name=="View logs":
-            path=lab.HOME/"benchmarks"/(id+".json")
-            if path.exists():
-                entry=load_json(path)
-                log=Path(entry["local_report"]).parent/entry["log"]
-                card.delete("1.0","end")
-                card.insert("end",log.read_text(encoding="utf-8",errors="replace")[-24000:])
-            else:
-                card.insert("1.0","No local benchmark log yet.\n")
-        elif name=="Check updates":
-            from urllib.request import urlopen,Request
-            def check():
-                if r.get("pypi"):
-                    url="https://pypi.org/pypi/"+r["pypi"]+"/json"
-                    with urlopen(url,timeout=12) as res:
-                        return json.load(res)["info"]["version"]
-                if r["repository"].startswith("https://github.com/"):
-                    url=r["repository"].replace("https://github.com/","https://api.github.com/repos/")+"/releases/latest"
-                    with urlopen(Request(url,headers={"User-Agent":"booklab"}),timeout=12) as res:
-                        return json.load(res)["tag_name"]
-                webbrowser.open(r["website"])
-                return "See current upstream release listing"
-            background(check,lambda v:card.insert("1.0","Latest release check   "+str(v)+"\n"))
-    for i,name in enumerate(("Discover","Install","Configure","Enable","Disable","Test","Benchmark","Documentation","View logs","Check updates")):
-        ttk.Button(toolbar,text=name,command=guarded(lambda n=name:action(n))).grid(row=i//5,column=i%5,padx=2,pady=2,sticky="ew")
-        toolbar.columnconfigure(i%5,weight=1)
+    from .installer_gui import InstrumentPanel
+    panel=InstrumentPanel(center)
+    tree=panel.tree
     from .workbench import LibraryDesk
     desk=LibraryDesk(tabs,work,center)
     def close_window():
+        panel.cancel.set()
+        if panel.worker and panel.worker.is_alive():
+            root.after(100,close_window)
+            return
         desk.cancel()
         if desk.player:desk.player.close()
         root.destroy()

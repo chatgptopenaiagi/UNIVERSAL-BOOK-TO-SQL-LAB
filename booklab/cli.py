@@ -65,9 +65,10 @@ def main():
     a.add_argument("--ram-mb",type=int,default=4096)
     a.add_argument("--max-engines",type=int,default=30)
     p=sub.add_parser("instruments")
-    p.add_argument("operation",choices=["list","discover","install","configure","enable","disable"],default="list",nargs="?")
+    p.add_argument("operation",choices=["list","discover","plan","updates","install","configure","enable","disable","verify","benchmark","repair","update","uninstall"],default="list",nargs="?")
     p.add_argument("id",nargs="?")
     p.add_argument("--settings",type=Path)
+    p.add_argument("--fixture",type=Path)
     p=sub.add_parser("propose")
     for arg in ("package","ledger"):
         p.add_argument(arg,type=Path)
@@ -157,18 +158,23 @@ def main():
             from .review import decide
             decide(args.ledger,args.proposal,args.decision,args.reviewer,args.text)
         elif action=="instruments":
+            from .installer import Manager
+            import signal
+            manager=Manager(emit=lambda id,status,line: print(id,status,line,file=sys.stderr,flush=True))
             if args.operation=="list":
-                for r in catalog():
-                    print(r["id"],r["name"])
+                print(json.dumps([manager.describe(i) for i in manager.records],indent=2))
+            elif args.operation=="plan":
+                print(json.dumps(manager.plan([args.id] if args.id else manager.records),indent=2))
             elif not args.id:
                 parser.error("Select an instrument id")
-            elif args.operation=="discover":
-                print(json.dumps(discover(args.id)))
-            elif args.operation=="install":
-                print(json.dumps(install(args.id)))
+            elif args.operation=="configure" and args.settings:
+                print(json.dumps(manager.operate(args.id,"configure",args.fixture,load_json(args.settings)),indent=2))
             else:
-                configure(args.id,load_json(args.settings) if args.operation=="configure" else
-                          {"enabled":args.operation=="enable"})
+                previous=signal.signal(signal.SIGINT,lambda *_:manager.event.set())
+                try:
+                    print(json.dumps(manager.operate(args.id,args.operation,args.fixture),indent=2))
+                finally:
+                    signal.signal(signal.SIGINT,previous)
     except (ValueError,OSError,sqlite3.Error,KeyError,zipfile.BadZipFile,ParseError) as exc:
         print(str(exc),file=sys.stderr)
         return 1

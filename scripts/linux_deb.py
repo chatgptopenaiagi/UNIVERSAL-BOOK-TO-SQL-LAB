@@ -5,12 +5,39 @@ import subprocess
 import sys
 import shutil
 
+def portable_deb(root,out):
+    """Emit the Debian 2.0 ar container on build hosts without dpkg-deb."""
+    import io
+    import tarfile
+    def tar(files):
+        buf=io.BytesIO()
+        with tarfile.open(fileobj=buf,mode="w:gz",format=tarfile.GNU_FORMAT) as archive:
+            for file,name,mode in files:
+                info=tarfile.TarInfo("./"+name)
+                info.mode=mode
+                if file.is_dir():
+                    info.type=tarfile.DIRTYPE
+                    archive.addfile(info)
+                else:
+                    info.size=file.stat().st_size
+                    with file.open("rb") as src:archive.addfile(info,src)
+        return buf.getvalue()
+    control=tar([(root/"DEBIAN/control","control",0o644)])
+    payload=tar([(p,p.relative_to(root).as_posix(),0o755 if p.is_dir() or p.name=="ubsl-lab" else 0o644)
+                 for p in [root/"usr",*sorted((root/"usr").rglob("*"))]])
+    with out.open("xb") as f:
+        f.write(b"!<arch>\n")
+        for name,data in [("debian-binary",b"2.0\n"),("control.tar.gz",control),("data.tar.gz",payload)]:
+            f.write(f"{name+'/':<16}{0:<12}{0:<6}{0:<6}{'100644':<8}{len(data):<10}`\n".encode("ascii"))
+            f.write(data)
+            if len(data)%2:f.write(b"\n")
+
 def build(wheel,out):
     with tempfile.TemporaryDirectory() as name:
         root=pathlib.Path(name)
         control=root/"DEBIAN";control.mkdir()
-        (control/"control").write_text("""Package: universal-book-to-sql-lab
-Version: 0.1.0
+        (control/"control").write_bytes(b"""Package: universal-book-to-sql-lab
+Version: 0.2.0
 Section: text
 Priority: optional
 Architecture: all
@@ -25,7 +52,7 @@ Description: Book conversion and database verification laboratory
         shutil.copyfile("LICENSE",docs/"copyright")
         bin=root/"usr/bin";bin.mkdir(parents=True)
         launch=bin/"ubsl-lab"
-        launch.write_text("""#!/bin/sh
+        launch.write_bytes(b"""#!/bin/sh
 set -eu
 envdir="${XDG_DATA_HOME:-$HOME/.local/share}/universal-book-to-sql-lab/venv"
 if [ "${1:-}" = setup ]; then
@@ -43,6 +70,9 @@ if [ "$#" -eq 0 ]; then set -- gui; fi
 exec "$envdir/bin/booklab" "$@"
 """)
         launch.chmod(0o755)
+        if not shutil.which("dpkg-deb"):
+            portable_deb(root,out)
+            return
         subprocess.run(["dpkg-deb","--root-owner-group","--build",root,out],check=True)
 if __name__=="__main__":
     build(pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]))
