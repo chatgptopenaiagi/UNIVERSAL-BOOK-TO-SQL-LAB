@@ -1,0 +1,16 @@
+{
+  "runtime": "actual Free Bible Reader on host",
+  "cancelled_after_rows": 79,
+  "partial_edition_hidden": true,
+  "resumed": {
+    "rows": 31103,
+    "sha256": "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8"
+  },
+  "existing_edition_after_duplicate": "unchanged, separate personal edition identity",
+  "preserved": [
+    "note",
+    "bookmark",
+    "highlight"
+  ],
+  "damaged_database_rejected": true
+}

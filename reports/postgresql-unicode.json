@@ -1,0 +1,350 @@
+{
+  "version": "18.6",
+  "sqlite": {
+    "languages": {
+      "rows": 1,
+      "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+    },
+    "licenses": {
+      "rows": 1,
+      "sha256": "2b6918849bc0156d0ce30b5ffa939b7a7fda25a385ee6c2e742ba4febfe9feee"
+    },
+    "works": {
+      "rows": 1,
+      "sha256": "285374c3e753003e6f681237f1c52c6836d82eea7b27bd61836fdb59bb54d040"
+    },
+    "authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work_authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "editions": {
+      "rows": 1,
+      "sha256": "05e681c295b2d89bf0a49f6774920c2aa00b6319a7cf2b5d1b43e2cdb8c074ae"
+    },
+    "sources": {
+      "rows": 1,
+      "sha256": "806d409e7fdca0c9881e2b8ffaf30fb949c33bf4d641346505984d5bed9ad5e5"
+    },
+    "checksums": {
+      "rows": 1,
+      "sha256": "5590f8984fc45842c1e16b659f706eb9f4766b1f2a53c3845f763b46f5e7dfc9"
+    },
+    "books": {
+      "rows": 1,
+      "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+    },
+    "chapters": {
+      "rows": 1,
+      "sha256": "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf"
+    },
+    "paragraphs": {
+      "rows": 5,
+      "sha256": "0c12253004dce3e4c82a02b03341b1a615340b8487db2db8ef5a152e5b3f8289"
+    },
+    "verses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "footnotes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross_references": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audio_mapping": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrections": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_members": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verse_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_notes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "import": {
+    "languages": {
+      "rows": 1,
+      "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+    },
+    "licenses": {
+      "rows": 1,
+      "sha256": "2b6918849bc0156d0ce30b5ffa939b7a7fda25a385ee6c2e742ba4febfe9feee"
+    },
+    "works": {
+      "rows": 1,
+      "sha256": "285374c3e753003e6f681237f1c52c6836d82eea7b27bd61836fdb59bb54d040"
+    },
+    "authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work_authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "editions": {
+      "rows": 1,
+      "sha256": "05e681c295b2d89bf0a49f6774920c2aa00b6319a7cf2b5d1b43e2cdb8c074ae"
+    },
+    "sources": {
+      "rows": 1,
+      "sha256": "806d409e7fdca0c9881e2b8ffaf30fb949c33bf4d641346505984d5bed9ad5e5"
+    },
+    "checksums": {
+      "rows": 1,
+      "sha256": "5590f8984fc45842c1e16b659f706eb9f4766b1f2a53c3845f763b46f5e7dfc9"
+    },
+    "books": {
+      "rows": 1,
+      "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+    },
+    "chapters": {
+      "rows": 1,
+      "sha256": "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf"
+    },
+    "paragraphs": {
+      "rows": 5,
+      "sha256": "0c12253004dce3e4c82a02b03341b1a615340b8487db2db8ef5a152e5b3f8289"
+    },
+    "verses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "footnotes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross_references": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audio_mapping": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrections": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_members": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verse_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_notes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "restore": {
+    "languages": {
+      "rows": 1,
+      "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+    },
+    "licenses": {
+      "rows": 1,
+      "sha256": "2b6918849bc0156d0ce30b5ffa939b7a7fda25a385ee6c2e742ba4febfe9feee"
+    },
+    "works": {
+      "rows": 1,
+      "sha256": "285374c3e753003e6f681237f1c52c6836d82eea7b27bd61836fdb59bb54d040"
+    },
+    "authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work_authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "editions": {
+      "rows": 1,
+      "sha256": "05e681c295b2d89bf0a49f6774920c2aa00b6319a7cf2b5d1b43e2cdb8c074ae"
+    },
+    "sources": {
+      "rows": 1,
+      "sha256": "806d409e7fdca0c9881e2b8ffaf30fb949c33bf4d641346505984d5bed9ad5e5"
+    },
+    "checksums": {
+      "rows": 1,
+      "sha256": "5590f8984fc45842c1e16b659f706eb9f4766b1f2a53c3845f763b46f5e7dfc9"
+    },
+    "books": {
+      "rows": 1,
+      "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+    },
+    "chapters": {
+      "rows": 1,
+      "sha256": "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf"
+    },
+    "paragraphs": {
+      "rows": 5,
+      "sha256": "0c12253004dce3e4c82a02b03341b1a615340b8487db2db8ef5a152e5b3f8289"
+    },
+    "verses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "footnotes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross_references": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audio_mapping": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrections": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_members": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verse_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_notes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "equivalent": true,
+  "odbc_driver": "PostgreSQL ODBC Driver(UNICODE)",
+  "parameterized_load": {
+    "languages": {
+      "rows": 1,
+      "sha256": "175230dc36b6aaf08c0591940aab82d0c8f612986a203302322127ff4c67cb1c"
+    },
+    "licenses": {
+      "rows": 1,
+      "sha256": "2b6918849bc0156d0ce30b5ffa939b7a7fda25a385ee6c2e742ba4febfe9feee"
+    },
+    "works": {
+      "rows": 1,
+      "sha256": "285374c3e753003e6f681237f1c52c6836d82eea7b27bd61836fdb59bb54d040"
+    },
+    "authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work_authors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "editions": {
+      "rows": 1,
+      "sha256": "05e681c295b2d89bf0a49f6774920c2aa00b6319a7cf2b5d1b43e2cdb8c074ae"
+    },
+    "sources": {
+      "rows": 1,
+      "sha256": "806d409e7fdca0c9881e2b8ffaf30fb949c33bf4d641346505984d5bed9ad5e5"
+    },
+    "checksums": {
+      "rows": 1,
+      "sha256": "5590f8984fc45842c1e16b659f706eb9f4766b1f2a53c3845f763b46f5e7dfc9"
+    },
+    "books": {
+      "rows": 1,
+      "sha256": "b22c6ffa9207f3ce1f6b7b40064f723338e07921c35675d0f9b13a0ca5877b59"
+    },
+    "chapters": {
+      "rows": 1,
+      "sha256": "d5dce9ab1942d0fda3be44d59c40e23f3aaaa4d7c5966a3a731a545092012bcf"
+    },
+    "paragraphs": {
+      "rows": 5,
+      "sha256": "0c12253004dce3e4c82a02b03341b1a615340b8487db2db8ef5a152e5b3f8289"
+    },
+    "verses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "footnotes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cross_references": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audio_mapping": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrections": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_members": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verse_blocks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_notes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "text_codepoint_lengths": [
+    19,
+    13,
+    18,
+    9,
+    34500
+  ],
+  "coverage": [
+    "Romanian",
+    "German",
+    "RTL Hebrew",
+    "supplementary Unicode",
+    "combining marks",
+    "Unicode line separator",
+    "quotes and trailing whitespace",
+    "large text"
+  ]
+}

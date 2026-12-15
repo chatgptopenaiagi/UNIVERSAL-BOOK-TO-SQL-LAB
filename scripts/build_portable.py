@@ -40,7 +40,8 @@ def assemble(dest,launcher):
     site.mkdir(exist_ok=True)
     for pkg in files.values():
         for rel in pkg.files or []:
-            if ".." in rel.parts or rel.is_absolute() or "__pycache__" in rel.parts or rel.suffix==".pyc":continue
+            if (".." in rel.parts or rel.is_absolute() or "__pycache__" in rel.parts
+                    or rel.suffix==".pyc" or rel.name=="direct_url.json"):continue
             src=Path(pkg.locate_file(rel))
             if src.is_file():
                 out=site/rel
@@ -49,7 +50,8 @@ def assemble(dest,launcher):
     shutil.copytree(ROOT/"booklab",site/"booklab",ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     registry=runtime/"share/universal-book-to-sql-lab"
     registry.mkdir(parents=True)
-    for item in (ROOT/"registry").glob("*.json"):shutil.copyfile(item,registry/item.name)
+    for name in ("catalog.json","upstream.json","computational-instruments.json","capabilities.json"):
+        shutil.copyfile(ROOT/"registry"/name,registry/name)
     for item in ("LICENSE","README.md"):
         if (ROOT/item).is_file():shutil.copyfile(ROOT/item,dest/item)
     shutil.copyfile(launcher,dest/"Universal Book to SQL Lab.exe")

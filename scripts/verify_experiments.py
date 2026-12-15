@@ -81,14 +81,17 @@ def multiple(root,reader):
     from studio import library
     os.environ["FBR_STUDIO_DIR"]=str(root/"personal")
     path=root/"parallel.sqlite"
-    with closing(sqlite3.connect(path)) as db:
-        db.executescript(READER.split("CREATE VIRTUAL")[0])
-        for number,lang,body in [(1,"ro","În grădină."),(2,"de","Im grünen Garten.")]:
-            key="lab"+str(number)
-            db.execute("INSERT INTO Edition VALUES(?,?,?,?,?,?)",(key,key,lang,"UBSL fixture","CC0-1.0","{}"))
-            db.execute("INSERT INTO Book VALUES(?,?,?,?,?)",(key,"Gen","Genesis",1,'["1"]'))
-            db.execute("INSERT INTO Verse VALUES(?,?,?,?,?,?,?)",(key,"Gen","1","1",body,sha256(body.encode()).hexdigest(),1))
-        db.commit()
+    from booklab.reader_bundle import combine
+    sources=[]
+    for number,lang,body in [(1,"ro","În grădină."),(2,"de","Im grünen Garten.")]:
+        key="lab"+str(number)
+        input_file=root/(key+".json")
+        input_file.write_text(json.dumps([{"book":"Gen","chapter":"1","verse":"1","text":body}]),encoding="utf-8")
+        source=root/key
+        meta=authored(key);meta.update(language=lang,genre="Bible")
+        convert(input_file,meta,source)
+        sources.append(source)
+    assert combine(sources,path)=={"lab1":1,"lab2":1}
     info=library.inspect_source(path)
     inspection=info["inspection_id"]; listing=library.list_source_editions(inspection)
     assert listing["total"]==2

@@ -1,0 +1,7 @@
+# Instrument selection and evidence
+
+The 20 requested tool groups are catalogued with URLs, project and installed versions, roles, limitations and verification results. Eighteen completed local fixtures. These include actual OCR, Bible conversion, a SWORD module build, PDF extraction, an offline voice waveform and native database tools. Docling and MarkItDown were tested on HTML. Each engine has a separate evidence row and measured peak memory where available. [Measured instruments](../reports/OPEN_SOURCE_INTEGRATION.md) · [Research registry](../registry/open-source-tools.json)
+
+BibleCompiler's official repository existed with a description, license and ignore file but no executable implementation at the inspected revision. Paperless-ngx has an optional external adapter. An actual service transaction remains unverified. USFM-Tools used the Open English Bible alternative. Bibleome was verified from the actual Python distribution. Additional source candidates and their exact repository pins are recorded for follow-up. [BibleCompiler](https://github.com/Freely-Given-org/BibleCompiler) · [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) · [Research pins](../registry/upstream-pins.json)
+
+The portable core uses Python, SQLite, Tk, defusedxml, Beautiful Soup, ReportLab, PyMuPDF and selected parser libraries. Larger engines stay optional to limit installation size, memory use and transitive dependencies. Candidate-specific limits and tested input formats appear in the instrument register. [Full cards](COMPUTATIONAL_INSTRUMENTS.md)

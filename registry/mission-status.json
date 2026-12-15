@@ -1,0 +1,28 @@
+{
+  "mission": "UBSL-001",
+  "status": "PARTIAL SUCCESS",
+  "branch": "main",
+  "checkpoint": "2bf766af5bce33ab27b1497c1c7f9915512f5e43",
+  "experiments": "experiments.json",
+  "receipt": "../reports/UBSL-001-FINAL.json",
+  "continuation": "../docs/RESEARCH_BACKLOG.md",
+  "blockers": [
+    [
+      "Rich SQL Server restore",
+      "Windows integrated login failed with SSPI in the isolated execution context. Separate VPL baseline restored successfully."
+    ],
+    [
+      "Vivo V50 Lite 5G runtime",
+      "Physical device unavailable for this run."
+    ],
+    [
+      "Live Paperless-ngx service round trip",
+      "No configured local service available; read-only adapter has a controlled loopback HTTP test."
+    ],
+    [
+      "BibleCompiler execution",
+      "The inspected official repository contained a description and license with no runnable compiler."
+    ]
+  ],
+  "resume": "Verify the portable package first, then use an authorized Windows integrated SQL Server account and a separate physical Android test profile."
+}

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -26,4 +26,4 @@ include = ["booklab*"]
 booklab = ["*.sql"]
 
 [tool.setuptools.data-files]
-"share/universal-book-to-sql-lab" = ["registry/*.json"]
+"share/universal-book-to-sql-lab" = ["registry/catalog.json", "registry/upstream.json", "registry/computational-instruments.json", "registry/capabilities.json"]

@@ -13,15 +13,39 @@ from . import instruments as lab
 from .packaging import load_json
 
 
+def create_root():
+    if os.name != "nt":
+        return tk.Tk()
+    import shutil
+    import tempfile
+    base=Path(sys.base_prefix)/"tcl"
+    local=lab.HOME/("tcl-runtime-"+str(tk.TclVersion))
+    def select(folder,override=False):
+        for key,prefix in (("TCL_LIBRARY","tcl"),("TK_LIBRARY","tk")):
+            scripts=folder/(prefix+str(tk.TclVersion))
+            if scripts.is_dir() and (override or key not in os.environ):
+                os.environ[key]=scripts.resolve().as_posix()
+    select(local if local.is_dir() else base)
+    try:
+        return tk.Tk()
+    except tk.TclError as exc:
+        if "init.tcl" not in str(exc) or not base.is_dir():
+            raise
+    # Some managed Windows profiles expose the base Tcl scripts to CPython
+    # while Tcl itself cannot open their original path. Relocate matching scripts.
+    lab.HOME.mkdir(parents=True,exist_ok=True)
+    if not local.exists():
+        with tempfile.TemporaryDirectory(dir=lab.HOME) as tmp:
+            staged=Path(tmp)/"tcl"
+            shutil.copytree(base,staged)
+            try:staged.rename(local)
+            except FileExistsError:pass
+    select(local,True)
+    return tk.Tk()
+
+
 def launch():
-    if os.name == "nt":
-        # Tcl accepts these paths across both installed and relocatable CPython.
-        tcl = Path(sys.base_prefix) / "tcl"
-        for key, prefix in (("TCL_LIBRARY","tcl"),("TK_LIBRARY","tk")):
-            scripts = tcl / (prefix + str(tk.TclVersion))
-            if scripts.is_dir():
-                os.environ.setdefault(key, scripts.as_posix())
-    root=tk.Tk()
+    root=create_root()
     root.title("Universal Book to SQL Lab")
     root.geometry("1140x760")
     tabs=ttk.Notebook(root)
@@ -278,6 +302,7 @@ def launch():
     desk=LibraryDesk(tabs,work,center)
     def close_window():
         desk.cancel()
+        if desk.player:desk.player.close()
         root.destroy()
     root.protocol("WM_DELETE_WINDOW",close_window)
     root.mainloop()

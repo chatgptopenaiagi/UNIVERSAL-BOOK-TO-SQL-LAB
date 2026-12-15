@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "sqlstate": "08001",
+  "failure": "Windows integrated authentication / SSPI",
+  "diagnostic": "('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]Encryption not supported on the client. (21) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]SSL Provider: No credentials are available in the security package\\r\\n (-2146893042); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Client unable to establish connection (21); [08001] [Microsoft][ODBC"
+}

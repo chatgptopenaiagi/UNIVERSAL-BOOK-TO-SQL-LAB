@@ -1,0 +1,328 @@
+{
+  "status": {
+    "seconds": 66.971,
+    "counts": {
+      "books": 67,
+      "chapters": 1191,
+      "paragraphs": 31107,
+      "verses": 31103,
+      "footnotes": 1232,
+      "cross_references": 340
+    },
+    "status": "review"
+  },
+  "source_bytes": {
+    "engwebp_usfm.zip": 2907996,
+    "engwebp_vpl.zip": 4283513
+  },
+  "elapsed_seconds_with_profiler": 66.9972,
+  "profiled_cumulative_seconds": {
+    "audit": 0.6495,
+    "xml": 0.0392,
+    "write": 0.1295,
+    "validate": 0.0255,
+    "server_sql": 0.0417,
+    "sql_copy": 0.0937,
+    "portable": 7.4133,
+    "lexical_index": 1.8687,
+    "reader_file": 0.065
+  },
+  "peak_sampled_rss_bytes": 291057664,
+  "process_cpu_seconds": 65.5469,
+  "search": {
+    "fts": {
+      "milliseconds": [
+        1.693,
+        0.352,
+        0.283,
+        0.265,
+        0.255
+      ],
+      "results": 98
+    },
+    "word": {
+      "milliseconds": [
+        467.321,
+        545.983,
+        525.443,
+        465.579,
+        443.371
+      ],
+      "results": 98
+    }
+  },
+  "compared_to_tested_package": {
+    "bible.sqlite": {
+      "equivalent": false,
+      "tables": {
+        "Edition": {
+          "rows": [
+            1,
+            1
+          ],
+          "sha256": [
+            "f5f6d129fd763a79fd0c1cfb9a5d49cbe90f96a53c0ac87e2315bc0a39486a15",
+            "81d6979dd7f9e0e579529515588e0bfc0a305115d14d3f734524288b7dd61419"
+          ],
+          "mismatches": 1
+        },
+        "Book": {
+          "rows": [
+            66,
+            66
+          ],
+          "sha256": [
+            "69772cac97eba9d2b0a21bc34b8ddfdfa509aaa9e822c0500239207a123077f0",
+            "69772cac97eba9d2b0a21bc34b8ddfdfa509aaa9e822c0500239207a123077f0"
+          ],
+          "mismatches": 0
+        },
+        "Verse": {
+          "rows": [
+            31103,
+            31103
+          ],
+          "sha256": [
+            "4a8aa0e2a0de31012effcf3c60e12df6e5a0e047acd8066b192a85610bb7e1b7",
+            "4a8aa0e2a0de31012effcf3c60e12df6e5a0e047acd8066b192a85610bb7e1b7"
+          ],
+          "mismatches": 0
+        }
+      },
+      "integrity": [
+        true,
+        true
+      ]
+    },
+    "universal.sqlite": {
+      "equivalent": true,
+      "tables": {
+        "languages": {
+          "rows": [
+            1,
+            1
+          ],
+          "sha256": [
+            "a023d21615cb8b4f1f1799d1106cd2f0d565d404743efbb7544d1b28484abbd1",
+            "a023d21615cb8b4f1f1799d1106cd2f0d565d404743efbb7544d1b28484abbd1"
+          ],
+          "mismatches": 0
+        },
+        "licenses": {
+          "rows": [
+            1,
+            1
+          ],
+          "sha256": [
+            "5339f8ed155d1023164744c8a39cd15bbd039795a92d7b34461c5072253712a3",
+            "5339f8ed155d1023164744c8a39cd15bbd039795a92d7b34461c5072253712a3"
+          ],
+          "mismatches": 0
+        },
+        "works": {
+          "rows": [
+            1,
+            1
+          ],
+          "sha256": [
+            "4d9c3ac3d98f1151891385e377c7acf126de5749b92634fad6b9d98624bfddad",
+            "4d9c3ac3d98f1151891385e377c7acf126de5749b92634fad6b9d98624bfddad"
+          ],
+          "mismatches": 0
+        },
+        "authors": {
+          "rows": [
+            0,
+            0
+          ],
+          "sha256": [
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "mismatches": 0
+        },
+        "work_authors": {
+          "rows": [
+            0,
+            0
+          ],
+          "sha256": [
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "mismatches": 0
+        },
+        "editions": {
+          "rows": [
+            1,
+            1
+          ],
+          "sha256": [
+            "9ef38af7fa71eabe4667c0351a9e180a3fb03511e51368942b64271877e732e3",
+            "9ef38af7fa71eabe4667c0351a9e180a3fb03511e51368942b64271877e732e3"
+          ],
+          "mismatches": 0
+        },
+        "sources": {
+          "rows": [
+            3,
+            3
+          ],
+          "sha256": [
+            "926194a89788624b92726faf767c34217ebd551ebb7f5c3b0314d07e8ea17e86",
+            "926194a89788624b92726faf767c34217ebd551ebb7f5c3b0314d07e8ea17e86"
+          ],
+          "mismatches": 0
+        },
+        "checksums": {
+          "rows": [
+            3,
+            3
+          ],
+          "sha256": [
+            "4860a8ab8f3f9e40aa3af3b789605aa8a01e6e5e413954ebb94e460b0fca3785",
+            "4860a8ab8f3f9e40aa3af3b789605aa8a01e6e5e413954ebb94e460b0fca3785"
+          ],
+          "mismatches": 0
+        },
+        "books": {
+          "rows": [
+            67,
+            67
+          ],
+          "sha256": [
+            "87467ea107422e37b1771622faf04d26effff344a25af3906a97eddd59d14986",
+            "87467ea107422e37b1771622faf04d26effff344a25af3906a97eddd59d14986"
+          ],
+          "mismatches": 0
+        },
+        "chapters": {
+          "rows": [
+            1191,
+            1191
+          ],
+          "sha256": [
+            "f7142b38eedc7c56da7a8ce500fcf1fad81e930f10993ce6b8f22a3ac3a453bd",
+            "f7142b38eedc7c56da7a8ce500fcf1fad81e930f10993ce6b8f22a3ac3a453bd"
+          ],
+          "mismatches": 0
+        },
+        "paragraphs": {
+          "rows": [
+            31107,
+            31107
+          ],
+          "sha256": [
+            "ae18d5b42ce0a0a18d2b05a6f8bb9fb1875071f9292d3408d06eb75bef9c1d24",
+            "ae18d5b42ce0a0a18d2b05a6f8bb9fb1875071f9292d3408d06eb75bef9c1d24"
+          ],
+          "mismatches": 0
+        },
+        "verses": {
+          "rows": [
+            31103,
+            31103
+          ],
+          "sha256": [
+            "594efa9afe4096d9798c8f96154341f6197097fb41901bb839378dc9bb481066",
+            "594efa9afe4096d9798c8f96154341f6197097fb41901bb839378dc9bb481066"
+          ],
+          "mismatches": 0
+        },
+        "footnotes": {
+          "rows": [
+            1232,
+            1232
+          ],
+          "sha256": [
+            "5268bf5f55b17cd73da2db73c4ccd98bad061a4878ef1f5339a9c5753fd2fdac",
+            "5268bf5f55b17cd73da2db73c4ccd98bad061a4878ef1f5339a9c5753fd2fdac"
+          ],
+          "mismatches": 0
+        },
+        "cross_references": {
+          "rows": [
+            340,
+            340
+          ],
+          "sha256": [
+            "67c6e1e70e26c458228bcb1f5b9ff81bd7394809f4ec9b39772c37e4110700c9",
+            "67c6e1e70e26c458228bcb1f5b9ff81bd7394809f4ec9b39772c37e4110700c9"
+          ],
+          "mismatches": 0
+        },
+        "audio_mapping": {
+          "rows": [
+            0,
+            0
+          ],
+          "sha256": [
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "mismatches": 0
+        },
+        "corrections": {
+          "rows": [
+            0,
+            0
+          ],
+          "sha256": [
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "mismatches": 0
+        },
+        "source_members": {
+          "rows": [
+            68,
+            68
+          ],
+          "sha256": [
+            "4e6ff006558d05003a5825b986783c6efdca47c481ef8cc23821c77cb6b1093f",
+            "4e6ff006558d05003a5825b986783c6efdca47c481ef8cc23821c77cb6b1093f"
+          ],
+          "mismatches": 0
+        },
+        "source_blocks": {
+          "rows": [
+            29995,
+            29995
+          ],
+          "sha256": [
+            "5177ad62b86647744c4c801ed1940610ed1216c8452e72a484f9698c1ff5ca81",
+            "5177ad62b86647744c4c801ed1940610ed1216c8452e72a484f9698c1ff5ca81"
+          ],
+          "mismatches": 0
+        },
+        "verse_blocks": {
+          "rows": [
+            43914,
+            43914
+          ],
+          "sha256": [
+            "e9de6b6420605518e4c787295f0b701f4a0f3ea3983a897da0cb2ccd6552b9fe",
+            "e9de6b6420605518e4c787295f0b701f4a0f3ea3983a897da0cb2ccd6552b9fe"
+          ],
+          "mismatches": 0
+        },
+        "source_notes": {
+          "rows": [
+            1572,
+            1572
+          ],
+          "sha256": [
+            "125e8756d36d2a4817144a3cd0e45402a1a4c8a42885bac835815c7b36ed1df7",
+            "125e8756d36d2a4817144a3cd0e45402a1a4c8a42885bac835815c7b36ed1df7"
+          ],
+          "mismatches": 0
+        }
+      },
+      "integrity": [
+        true,
+        true
+      ]
+    }
+  },
+  "reading_projection_hash": "0194076616ea654c8a198042e60827aeef7516fdca54fe29daec54d2f482998a"
+}

@@ -7,34 +7,34 @@
       "words_equal": true,
       "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
       "nonbreaking_spaces": 0,
-      "elapsed_seconds": 0.229
+      "elapsed_seconds": 0.273
     },
     ".pdf": {
       "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.\n",
       "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
       "exact_equal": false,
       "words_equal": true,
-      "input_sha256": "96c5b9de84f7b7e16e87e151e6d916ef8ed1a0f0d338d35caa05c8afd74870f0",
+      "input_sha256": "6a6b2c720cc1b986dccf6b1c2865568977e00fd20eef88dbfee47586dde5f4c5",
       "nonbreaking_spaces": 6,
-      "elapsed_seconds": 0.193
+      "elapsed_seconds": 0.263
     },
     ".epub": {
       "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
       "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
       "exact_equal": true,
       "words_equal": true,
-      "input_sha256": "70e21c4efb708a60320f22ff01d143338e9b876ae4a1625bcab5eb07cb9cada5",
+      "input_sha256": "5b3eaca5435c06c3be9a35ca815c6be77836c841f6e7500f779c720671824cc1",
       "nonbreaking_spaces": 0,
-      "elapsed_seconds": 0.17
+      "elapsed_seconds": 0.208
     },
     ".docx": {
       "raw_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
       "expected_text": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
       "exact_equal": true,
       "words_equal": true,
-      "input_sha256": "4e1ee9c75a542db28cd437e1de4cbd97411da4479497380a56d0a1184736eccd",
+      "input_sha256": "9789d730c11615e101ec511a1ddc545ec561fae08bb803e55e4de8d594032227",
       "nonbreaking_spaces": 0,
-      "elapsed_seconds": 0.169
+      "elapsed_seconds": 0.19
     }
   },
   "repeatability": {
@@ -292,7 +292,7 @@
       "lab1": "În grădină.",
       "lab2": "Im grünen Garten."
     },
-    "database_sha256": "281788413e6d58051bf0dc9e9a29229a06ca29cf31dc0314e58063678daa985e",
+    "database_sha256": "3a09cb560b5dcda4efc2e6a1485c2241822a0cfe3004cfd638fe8be2aeec17c8",
     "parallel_ui": "UNVERIFIED",
     "status": "VERIFIED SUCCESS"
   },

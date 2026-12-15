@@ -18,10 +18,11 @@ import psutil
 from rapidfuzz.distance import Levenshtein
 
 from .packaging import fingerprint, load_json, save_json
+from .paths import home
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"registry" if (ROOT/"registry/catalog.json").exists() else Path(sysconfig.get_path("data"))/"share/universal-book-to-sql-lab"
-HOME = Path(os.environ.get("BOOKLAB_HOME", str(Path.cwd()/".work"))).resolve()
+HOME = home()
 WORKER = Path(__file__).with_name("engine_worker.py")
 MODES = ("automatic","manual","comparative","scientific","maximum","low-resource")
 PLUGINS = {"docling","ocrmypdf","paddleocr","markitdown","easyocr","bibleome","usfm3","bibleorgsys"}

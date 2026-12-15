@@ -51,9 +51,17 @@ def render(folder,output,engine,exe,voice,model=None,chapter=None,book=None,vers
                 for pid,b,c,v,text,text_hash in db.execute(sql,params):
                     if not text.strip():continue
                     single=tmp/"one.wav"
-                    args=([exe,"--model",model,"--output_file",single,"--length_scale",str(1/speed)] if engine=="piper"
-                        else [exe,"--stdin","-b","1","-s",str(round(speed*175)),"-v",voice,"-w",single])
-                    proc=subprocess.run(args,input=text.encode(),capture_output=True,timeout=180)
+                    if engine=="piper":
+                        args=[exe,"--model",model,"--output_file",single,"--length_scale",str(1/speed)]
+                        proc=subprocess.run(args,input=text.encode(),capture_output=True,timeout=180)
+                    else:
+                        source=tmp/"utterance.txt"
+                        source.write_bytes(text.encode())
+                        args=[exe,"-f",source.resolve(),"-b","1","-s",str(round(speed*175)),"-v",voice,"-w",single.resolve()]
+                        if (exe.parent/"espeak-ng-data").is_dir():
+                            args.insert(1,"--path="+str(exe.parent))
+                        proc=subprocess.run(args,stdin=subprocess.DEVNULL,cwd=exe.parent,capture_output=True,timeout=180,
+                                            creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
                     if proc.returncode:raise ValueError("Speech engine failed: "+proc.stderr.decode(errors="replace")[-500:])
                     with wave.open(str(single),"rb") as wav:
                         current=(wav.getnchannels(),wav.getsampwidth(),wav.getframerate())

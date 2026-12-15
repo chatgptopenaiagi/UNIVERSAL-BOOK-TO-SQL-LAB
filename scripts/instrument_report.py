@@ -115,7 +115,7 @@ def main():
             v=cmd([location,"--version"]).splitlines()[-1]
         if location and Path(location).is_relative_to(HOME):
             location="BOOKLAB_HOME/"+Path(location).relative_to(HOME).as_posix()
-        if location and Path(location).is_absolute():
+        elif location and Path(location).is_absolute():
             location=Path(location).name
         if id=="bmc":r["license"]="MIT for BibleMultiConverter; see notices for bundled JARs"
         if id=="usfm3":r["repository"]="https://github.com/jcuenod/usfm3"

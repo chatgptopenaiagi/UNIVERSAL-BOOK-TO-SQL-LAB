@@ -1,0 +1,5 @@
+# USFM preservation
+
+The USFM adapter uses usfm-grammar to produce USJ. It retains original member bytes before deriving text. Clean input supports verse segments and bridges, styles, paragraph and poetry markers, section headings and notes. The raw structured grammar result travels with newly converted generic editions. Ambiguous or malformed input to the generic importer stops with grammar diagnostics. Unknown or partially supported constructs remain discoverable in the original.
+
+The pinned engwebp publisher build explicitly audits grammar recovery in FRT, PSA and HAB. It records source positions, a USJ collection, a lexical note index and a per-verse comparison to independent publisher VPL. The lexical index recovered one front-matter note missing in the grammar result. Every plain reader verse uses the matching VPL text. The 160 comparisons differing beyond whitespace are recorded for review. The byte offsets in source_blocks and source_notes are half-open offsets into individual UTF-8 members of the preserved archive. [USFM specification](https://docs.usfm.bible/) · [USFM grammar](https://github.com/Bridgeconn/usfm-grammar)

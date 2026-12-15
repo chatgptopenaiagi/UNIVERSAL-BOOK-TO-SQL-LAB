@@ -1,0 +1,5 @@
+# OCR and fidelity
+
+Digital pages retain the returned text and its page locator. Scanned pages are rendered locally and sent to Tesseract. Use --force-ocr when a partial text layer hides text in images. The OCR path preserves the digital extraction as an observation when available. Word observations carry confidence, rectangles, line and paragraph groupings, engine version and language. Header/footer removal, automatic hyphen repair and complex table reconstruction need human review. Keep the source image for visual inspection.
+
+scripts/benchmark_ocr.py compares controlled English, Romanian and German PNG and JPEG pages with exact transcriptions. Character and word error rates use edit distance divided by the corresponding reference length. Trailing OCR record newlines are excluded from that benchmark. For the Romanian PNG the engine made one character edit among 61 and one word edit among ten. The JPEG of the same controlled page produced zero edits. These measurements describe this fixture alone. [OCR measurements](../reports/ocr-benchmark.json) · [Other engines](ENGINE_COMPARISON.md)

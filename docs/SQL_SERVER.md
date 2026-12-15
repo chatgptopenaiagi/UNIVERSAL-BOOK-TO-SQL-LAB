@@ -1,0 +1,5 @@
+# Microsoft SQL Server
+
+The SQL Server target uses transaction batches and NVARCHAR(MAX). UTF-16LE binary literals preserve non-ASCII text, line endings and trailing spaces across sqlcmd. The VPL baseline was restored in SQL Server 16.0.1230.4. Its verification compared 31,103 ordered records with zero text-hash mismatches. The genuine native backup is dist/engwebp.bak. It belongs to the VPL baseline. The full source-aware edition has a separate T-SQL script. Its all-table live test was blocked by Windows integrated authentication in this execution context.
+
+scripts/verify_sqlserver.py offers a parameterized pyodbc path using local integrated authentication, unique database names, Unicode collation, a copy-only native backup and a separate restore with new filenames. See its --help and inspect the generated artifact names before use. The operator requires private database-creation and backup permissions. This path retains the two isolated test databases for inspection. No SQL Server software is bundled. [Baseline restore](../reports/example-runtime.json) · [Server procedures](DATABASE_EXPORTS.md)

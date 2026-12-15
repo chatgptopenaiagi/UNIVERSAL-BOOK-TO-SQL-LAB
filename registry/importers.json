@@ -1,0 +1,98 @@
+[
+  {
+    "format": "USFM",
+    "adapter": "booklab.formats.scripture",
+    "evidence": "tests",
+    "mapping_profile": false
+  },
+  {
+    "format": "USFM ZIP",
+    "adapter": "booklab.formats.scripture",
+    "evidence": "tests",
+    "mapping_profile": false
+  },
+  {
+    "format": "OSIS",
+    "adapter": "booklab.formats.scripture",
+    "evidence": "tests",
+    "mapping_profile": false
+  },
+  {
+    "format": "SWORD ZIP",
+    "adapter": "booklab.formats.dispatch.sword",
+    "evidence": "reports/additional-experiments.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "PDF digital",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/additional-experiments.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "PDF scanned",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/instrument-fixtures.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "PDF mixed",
+    "adapter": "booklab.formats.documents",
+    "evidence": "controlled test in tests/test_mixed.py",
+    "mapping_profile": false
+  },
+  {
+    "format": "EPUB",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/additional-experiments.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "DOCX",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/additional-experiments.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "TXT",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/additional-experiments.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "HTML",
+    "adapter": "booklab.formats.documents",
+    "evidence": "tests",
+    "mapping_profile": false
+  },
+  {
+    "format": "XML",
+    "adapter": "booklab.formats.documents",
+    "evidence": "tests",
+    "mapping_profile": true
+  },
+  {
+    "format": "JSON",
+    "adapter": "booklab.formats.documents",
+    "evidence": "tests",
+    "mapping_profile": true
+  },
+  {
+    "format": "CSV",
+    "adapter": "booklab.formats.documents",
+    "evidence": "tests",
+    "mapping_profile": true
+  },
+  {
+    "format": "JPEG",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/ocr-benchmark.json",
+    "mapping_profile": false
+  },
+  {
+    "format": "PNG",
+    "adapter": "booklab.formats.documents",
+    "evidence": "reports/ocr-benchmark.json",
+    "mapping_profile": false
+  }
+]

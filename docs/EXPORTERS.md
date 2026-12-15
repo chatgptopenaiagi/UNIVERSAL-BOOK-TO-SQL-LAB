@@ -1,0 +1,7 @@
+# Exporting an edition
+
+Combine two or more explicitly redistributable biblical editions with `python -m booklab.reader_bundle --output parallel.sqlite edition1 edition2`. The exporter checks both input manifests, rejects duplicate edition ids and compares every transferred table row. The real reader's edition selector and isolated content were tested with German and Romanian fixtures.
+
+The rich Bible folder contains universal.sqlite, bible.sqlite, SQLite bootstrap SQL, transactional PostgreSQL and SQL Server scripts, PDF/JSON reports, license evidence, original archives and a SHA-256 manifest. The ordinary conversion generates one primary SQLite file containing universal tables and the reader projection where applicable. JSON and CSV are reading projections with source locators. Exporting .db copies the verified database. The explicit .sql export emits a SQLite bootstrap script. Native database backups use the corresponding server utilities.
+
+Run ubsl verify on either an edition folder or its portable ZIP. Every included file must be present in the manifest, and each digest must match. A generated ZIP is independently reopened. The publisher test also extracts the package into a clean temporary directory and reopens its SQLite file. The digest manifest omits its own entry. Users checking provenance should also verify their source and trusted artifact digest. [Rights](TRANSLATION_RIGHTS.md) · [Reader projection](FREE_BIBLE_READER_CONTRACT.md)

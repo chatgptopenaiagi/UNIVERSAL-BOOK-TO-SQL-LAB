@@ -10,10 +10,7 @@ import time
 import uuid
 
 from .model import Document, Passage
-
-
-def home():
-    return Path(os.environ.get("BOOKLAB_HOME",Path.cwd()/".work")).resolve()
+from .paths import home
 
 
 def canonical(value):

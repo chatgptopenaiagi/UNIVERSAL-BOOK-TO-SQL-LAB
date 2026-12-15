@@ -36,6 +36,7 @@ class PublisherRedirects(HTTPRedirectHandler):
 
 def acquire(edition, destination, local=None):
     """Snapshot one edition; an existing content-addressed receipt is idempotent."""
+    if edition not in CATALOG:raise ValueError("Unknown publisher edition id")
     record, = (r for r in catalog() if r["id"]==edition)
     url = f"https://ebible.org/Scriptures/{edition}_usfm.zip"
     destination = Path(destination)
@@ -46,13 +47,22 @@ def acquire(edition, destination, local=None):
         target = stage/(edition+"_usfm.zip")
         h = sha256()
         total = 0
-        with (Path(local).open("rb") if local else build_opener(PublisherRedirects).open(url,timeout=60)) as src, target.open("xb") as out:
-            while chunk:=src.read(1024*1024):
-                total+=len(chunk)
-                if total>128*1024**2:
-                    raise ValueError("Source exceeds the single-edition download limit")
-                h.update(chunk)
-                out.write(chunk)
+        resumed=0
+        if not local:
+            from .transfers import download
+            resumed=download(build_opener(PublisherRedirects),url,edition,destination,target)
+        with (Path(local) if local else target).open("rb") as src:
+            if local and Path(local).stat().st_size>128*1024**2:
+                raise ValueError("Source exceeds the single-edition download limit")
+            from contextlib import nullcontext
+            output=target.open("xb") if local else nullcontext(None)
+            with output as out:
+                while chunk:=src.read(1024*1024):
+                    total+=len(chunk)
+                    if total>128*1024**2:
+                        raise ValueError("Source exceeds the single-edition download limit")
+                    h.update(chunk)
+                    if out:out.write(chunk)
         checksum=h.hexdigest()
         if edition in PINNED and checksum!=PINNED[edition]:
             raise ValueError("Publisher revision differs from pinned edition. Review the new identity and rights.")
@@ -66,7 +76,7 @@ def acquire(edition, destination, local=None):
             if set(members)-set(covered):
                 raise ValueError("Publisher digest list does not cover every USFM member")
         receipt = {**record,"source_url":url,"method":"offline archive" if local else "publisher HTTPS",
-            "bytes":total,"sha256":checksum,"publisher_hashes_checked":len(covered),
+            "bytes":total,"resumed_bytes":resumed,"sha256":checksum,"publisher_hashes_checked":len(covered),
             "acquired_utc":datetime.now(timezone.utc).isoformat(),"signature_authentication":"UNVERIFIED",
             "verified_publisher_snapshot":checksum==PINNED.get(edition)}
         # For manually supplied, unpinned archives the embedded manifest alone is

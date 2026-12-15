@@ -1,0 +1,28 @@
+{
+  "key_source": "keys.asc in archived publisher USFM ZIP",
+  "key_file_sha256": "8659487be35d9a79b8bb41eb68db1e96e9a1933792f683b88e0de50cd3841942",
+  "published_fingerprint": "54D714D76956DA6673DC1EEA5F62009D93505F26",
+  "published_fingerprint_url": "https://mljohnson.org/gpg.htm",
+  "publisher_key_directory": "https://ebible.org/faq.php",
+  "signing_digest": "SHA1, legacy DSA signing key",
+  "member_digest": "SHA-256",
+  "archives": {
+    "engwebp_usfm.zip": {
+      "exit_code": 0,
+      "valid_under_default_policy": true,
+      "signature_status": [
+        "[GNUPG:] VALIDSIG 54D714D76956DA6673DC1EEA5F62009D93505F26 2026-12-08 1796695897 0 4 0 17 2 01 54D714D76956DA6673DC1EEA5F62009D93505F26"
+      ],
+      "matches_published_fingerprint": true
+    },
+    "engwebp_vpl.zip": {
+      "exit_code": 0,
+      "valid_under_default_policy": true,
+      "signature_status": [
+        "[GNUPG:] VALIDSIG 54D714D76956DA6673DC1EEA5F62009D93505F26 2026-12-08 1796695902 0 4 0 17 2 01 54D714D76956DA6673DC1EEA5F62009D93505F26"
+      ],
+      "matches_published_fingerprint": true
+    }
+  },
+  "external_key_authentication": "VERIFIED against publisher fingerprint"
+}

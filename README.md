@@ -4,6 +4,8 @@ Convert a book once and read it from SQLite, PostgreSQL, or SQL Server. The lab 
 
 ## Run the laboratory
 
+The full UBSL-EXP-001 edition is in `artifacts/World-English-Bible-engwebp.zip`. Its reader projection preserves all 31,103 publisher verse records. Its universal database also records 1,232 footnotes, 340 cross-references and byte offsets into the archived USFM. Extract the complete Windows portable application under `artifacts/software` and open **Universal Book to SQL Lab.exe**. [English, Romanian and German quick start](docs/QUICKSTART.md) · [Engineering receipt](reports/UBSL-001-FINAL.md) · [Android acceptance](docs/ANDROID_INTEGRATION.md)
+
 Use Python 3.12 with SQLite FTS5. Install the two scripture extras to enable the USFM grammar and SWORD ZIP readers.
 
 ```powershell

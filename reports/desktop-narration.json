@@ -1,0 +1,11 @@
+{
+  "edition": "engwebp",
+  "passages": 1,
+  "frames": 72704,
+  "sample_rate": 22050,
+  "duration_seconds": 3.297233560090703,
+  "sha256": "ded1748d7a1f6b78bd87226f71d2311bad64113a9dcae9a3ed29f79b80723882",
+  "voice": "German-Thorsten",
+  "engine": "piper",
+  "redistribution": "unreviewed; private local output"
+}

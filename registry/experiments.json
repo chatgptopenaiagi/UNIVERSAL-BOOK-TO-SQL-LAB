@@ -1,0 +1,42 @@
+{
+  "UBSL-EXP-001": {
+    "status": "PARTIAL SUCCESS",
+    "result": "Full eBible conversion, SQLite, PostgreSQL and actual Android verified. Rich SQL Server and physical device outstanding.",
+    "evidence": "artifacts/World-English-Bible-engwebp/validation.json"
+  },
+  "UBSL-EXP-002": {
+    "status": "PARTIAL SUCCESS",
+    "result": "TXT, EPUB and DOCX exact multilingual strings. Digital PDF retained all words with NBSP and a trailing line break.",
+    "evidence": "reports/additional-experiments.json"
+  },
+  "UBSL-EXP-003": {
+    "status": "VERIFIED SUCCESS",
+    "result": "6 ground-truth OCR runs including Romanian, German and English. Exact recognition errors recorded.",
+    "evidence": "reports/ocr-benchmark.json"
+  },
+  "UBSL-EXP-004": {
+    "status": "VERIFIED SUCCESS",
+    "result": "Original field notebook imported with headings, paragraph, attached note and zero verses.",
+    "evidence": "reports/additional-experiments.json"
+  },
+  "UBSL-EXP-005": {
+    "status": "PARTIAL SUCCESS",
+    "result": "Malformed inputs, duplicate editions, damaged caches, HTTP resume and legacy migration tested. Real host reader cancelled after 79 rows, resumed all 31,103 and preserved annotations. Phone storage exhaustion unverified.",
+    "evidence": "reports/reader-recovery.json"
+  },
+  "UBSL-EXP-006": {
+    "status": "PARTIAL SUCCESS",
+    "result": "Two licensed fixture editions exported together, selected independently through the actual reader and reopened with exact text. Parallel UI not exercised.",
+    "evidence": "reports/additional-experiments.json"
+  },
+  "UBSL-EXP-007": {
+    "status": "PARTIAL SUCCESS",
+    "result": "Full PostgreSQL all-table restore. Genuine SQL Server VPL baseline restore. Rich SQL Server authentication blocked.",
+    "evidence": "reports/postgresql-runtime.json"
+  },
+  "UBSL-EXP-008": {
+    "status": "VERIFIED SUCCESS",
+    "result": "Identical authored inputs reproduced all logical tables. Full publisher rerun matched all universal tables and every reader verse; one recorded original-path metadata change between software snapshots.",
+    "evidence": "reports/full-conversion-performance.json"
+  }
+}

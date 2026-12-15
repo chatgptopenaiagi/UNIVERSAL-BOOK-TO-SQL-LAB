@@ -4,7 +4,7 @@
 
 Extract the complete Windows portable ZIP into a writable folder and open **Universal Book to SQL Lab.exe**. Open **Bible library → Open edition folder** and select `artifacts/World-English-Bible-engwebp`, or extract the edition ZIP to a fresh folder first. Open **Database explorer → Find text** and enter “beginning”. Choose **Reports** for verification findings. **Android export** saves a copy of the reader database.
 
-For a new document choose **Import laboratory → Import a document**. Select your authorized source and a fresh output folder, then enter the title, language and provenance when prompted. Keep the edition folder together. Review its original and license before making a ZIP.
+For a new document choose **Import laboratory → Import a document**. Select your authorized source, enter the title and language, then choose a parent folder. The wizard records the source filename and creates a fresh edition folder. Keep the folder together. Use an explicit manifest with evidence of permission for a distributable edition.
 
 ## Română
 

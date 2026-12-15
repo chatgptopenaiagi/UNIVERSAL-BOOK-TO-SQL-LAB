@@ -1,0 +1,14 @@
+include LICENSE README.md AGENTS.md CONTRIBUTING.md CHANGELOG.md SECURITY.md
+recursive-include booklab *.py *.sql
+recursive-include docs *.md
+recursive-include scripts *.py *.ps1 *.c
+recursive-include tests *.py *.java
+recursive-include examples *.py *.json
+recursive-include registry *.json
+recursive-include adapters *.md *.py *.json *.ps1 *.cs
+recursive-include reports *.md *.json *.jsonl
+exclude reports/UBSL-001-FINAL.md reports/UBSL-001-FINAL.json registry/mission-status.json
+global-exclude *.pyc
+prune .work
+prune artifacts
+prune dist

@@ -13,6 +13,11 @@ def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+
 
 def main():
     cards=read(REG/"computational-instruments.json")
+    for r in cards:
+        location=r.get("installation_location")
+        if location and Path(location).is_absolute():
+            r["installation_location"]=Path(location).name
+    write(REG/"computational-instruments.json",cards)
     pins={r["source"].lower():r for r in read(REG/"upstream-pins.json")}
     runs=read(ROOT/"reports/instrument-fixtures.json")
     if not isinstance(runs,dict):runs={}

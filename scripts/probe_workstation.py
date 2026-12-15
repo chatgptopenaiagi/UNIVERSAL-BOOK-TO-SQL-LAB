@@ -49,7 +49,7 @@ def inventory():
            f"{platform.python_version()}, isolated environment={sys.prefix!=sys.base_prefix}","PSF-2.0",0)
     with sqlite3.connect(":memory:") as db:
         try:
-            db.executescript("CREATE VIRTUAL TABLE f USING fts5(x); INSERT INTO f VALUES('Știință und Bücher');")
+            db.executescript("CREATE VIRTUAL TABLE f USING fts5(x); INSERT INTO f VALUES('È˜tiinÈ›Äƒ und BÃ¼cher');")
             assert db.execute("SELECT COUNT(*) FROM f WHERE f MATCH 'stiinta'").fetchone()==(1,)
             record("SQLite and FTS5","VERIFIED","CREATE VIRTUAL TABLE / MATCH","SQLite "+sqlite3.sqlite_version+"; folded Romanian search passed","Public domain",0)
         except sqlite3.Error as e:

@@ -1,0 +1,26 @@
+{
+  "version": "0.1.0",
+  "zip_members_verified": 3980,
+  "sfx_members_verified": 3981,
+  "self_extractor_integrity": "7z t, actual extraction and full manifest passed",
+  "symbols": "unsigned x64 binaries",
+  "relocated_desktop": "Window titled Universal Book to SQL Lab opened and closed through WM_CLOSE",
+  "new_conversion": {
+    "status": "review",
+    "counts": {
+      "books": 1,
+      "chapters": 1,
+      "paragraphs": 1,
+      "verses": 0,
+      "footnotes": 0,
+      "cross_references": 0
+    }
+  },
+  "verification": "9 package files verified",
+  "search_result": [
+    [
+      1,
+      "O carte. Ein Buch. A book."
+    ]
+  ]
+}

@@ -279,6 +279,15 @@
     "license": "UNVERIFIED"
   },
   {
+    "instrument": "Android AVD definitions",
+    "availability": "PARTIAL",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "Medium_Phone.avd",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
     "instrument": "Windows SDK",
     "availability": "PARTIAL",
     "verification_command": "list installation directory",
@@ -288,13 +297,37 @@
     "license": "UNVERIFIED"
   },
   {
-    "instrument": "onnxruntime",
-    "availability": "PARTIAL",
-    "verification_command": "importlib.metadata",
-    "exit_code": 0,
-    "functional_test": "1.32.0",
+    "instrument": "Anaconda environments",
+    "availability": "UNAVAILABLE",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "No matching directories",
     "location": null,
-    "license": "MIT License"
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "Qwen model directories",
+    "availability": "PARTIAL",
+    "verification_command": "list installation directory",
+    "exit_code": null,
+    "functional_test": "Qwen3-4B-Q4_K_M, Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+    "location": null,
+    "license": "UNVERIFIED"
+  },
+  {
+    "instrument": "onnxruntime",
+    "availability": "VERIFIED",
+    "verification_command": "onnxruntime.get_available_providers()",
+    "exit_code": 0,
+    "functional_test": {
+      "version": "1.32.0",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "license": "MIT",
+    "location": null
   },
   {
     "instrument": "pyodbc",
@@ -376,5 +409,120 @@
     "functional_test": "0.7.1",
     "location": null,
     "license": "PSFL"
+  },
+  {
+    "instrument": "Workspace storage",
+    "availability": "VERIFIED",
+    "verification_command": "shutil.disk_usage",
+    "exit_code": 0,
+    "functional_test": "total=999127248896, available=289190465536",
+    "location": null,
+    "license": "N/A"
+  },
+  {
+    "instrument": "CPU and RAM",
+    "availability": "VERIFIED",
+    "verification_command": "psutil.virtual_memory / cpu_percent",
+    "exit_code": 0,
+    "functional_test": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD; logical CPUs=12; load=47.5%; RAM bytes total=68047667200, available=35138379776",
+    "location": null,
+    "license": "N/A"
+  },
+  {
+    "instrument": "CPU identity",
+    "availability": "VERIFIED",
+    "verification_command": "Registry ProcessorNameString",
+    "exit_code": 0,
+    "functional_test": "AMD Ryzen 5 5600G with Radeon Graphics",
+    "license": "N/A",
+    "location": null
+  },
+  {
+    "instrument": "ODBC drivers",
+    "availability": "PARTIAL",
+    "verification_command": "64-bit ODBCINST.INI inventory",
+    "exit_code": 0,
+    "functional_test": [
+      "SQL Server",
+      "ODBC Driver 17 for SQL Server",
+      "ODBC Driver 18 for SQL Server",
+      "PostgreSQL ODBC Driver(ANSI)",
+      "PostgreSQL ODBC Driver(UNICODE)"
+    ],
+    "license": "Individual driver terms",
+    "location": null
+  },
+  {
+    "instrument": "Anaconda",
+    "availability": "PARTIAL",
+    "verification_command": "Inspect conda-meta, python.exe and envs",
+    "exit_code": 0,
+    "functional_test": "Base installation present. No base changes. Named environment count under default envs: 0",
+    "license": "Distribution and package-specific terms",
+    "location": null
+  },
+  {
+    "instrument": "cuDNN",
+    "availability": "PARTIAL",
+    "verification_command": "Look for cuDNN DLL under NVIDIA installation",
+    "exit_code": 0,
+    "functional_test": [
+      "cudnn64_9.dll"
+    ],
+    "license": "NVIDIA cuDNN terms",
+    "location": null
+  },
+  {
+    "instrument": "Android application SQLite",
+    "availability": "VERIFIED",
+    "verification_command": "tests/android ReaderAcceptance",
+    "exit_code": 0,
+    "functional_test": {
+      "version": "3.53.4",
+      "fts5": true
+    },
+    "license": "Public domain",
+    "location": null
+  },
+  {
+    "instrument": "Physical Android device",
+    "availability": "UNTESTED",
+    "verification_command": "Disposable emulator test and device inventory",
+    "exit_code": null,
+    "functional_test": "Vivo V50 Lite 5G unavailable for physical acceptance",
+    "license": "Vendor terms",
+    "location": null
+  },
+  {
+    "instrument": "SQL Server default instance",
+    "availability": "VERIFIED",
+    "verification_command": "sqlcmd and baseline backup restore",
+    "exit_code": 0,
+    "functional_test": {
+      "version": "16.0.1230.4",
+      "restored_rows": 31103,
+      "ordered_text_hash_mismatches": 0,
+      "backup_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc"
+    },
+    "license": "Microsoft product terms",
+    "location": null
+  },
+  {
+    "instrument": "Piper",
+    "availability": "VERIFIED",
+    "verification_command": "booklab.narration, German model and config",
+    "exit_code": 0,
+    "functional_test": "One verse rendered to 72,704 frames at 22,050 Hz. See reports/desktop-narration.json.",
+    "license": "GPL runtime and separate model license",
+    "location": null
+  },
+  {
+    "instrument": "Local OpenAI-compatible endpoints",
+    "availability": "UNVERIFIED",
+    "verification_command": "GET /v1/models on discovered local llama-server listener",
+    "exit_code": null,
+    "functional_test": "No model response verified",
+    "license": "llama.cpp MIT, model-specific licenses",
+    "location": null
   }
 ]

@@ -286,14 +286,29 @@ def export_data(folder, target):
     folder, target = Path(folder), Path(target)
     verify(folder)
     source = universal_file(folder)
-    if target.suffix not in {".db",".sql",".csv",".json"}:
-        raise ValueError("Select .csv, .json, .sql or .db")
-    if target.suffix == ".db":
+    if target.resolve().is_relative_to(folder.resolve()):
+        raise ValueError("Choose an export destination outside the sealed edition")
+    if target.suffix not in {".sqlite",".db",".sql",".csv",".json",".pdf",".txt"}:
+        raise ValueError("Select .sqlite, .db, .sql, .csv, .json, .pdf or .txt")
+    if target.suffix in {".db",".sqlite",".pdf"}:
+        if target.suffix==".pdf":
+            source=folder/"conversion-report.pdf"
         with target.open("xb") as dst, source.open("rb") as src:
             shutil.copyfileobj(src, dst)
         return
+    if target.suffix==".txt":
+        results=load_json(folder/"validation.json")
+        with target.open("x", encoding="utf-8") as out:
+            out.write(load_json(folder/"metadata.json")["title"]+"\nVerification "+results["status"]+"\n")
+            for name,check in results["checks"].items():
+                out.write(name+" "+check["status"]+"\n")
+        return
     with closing(sqlite3.connect(source.resolve().as_uri()+"?mode=ro", uri=True)) as db:
         if target.suffix == ".sql":
+            for dialect in ("postgresql","sqlserver"):
+                if target.name.lower().endswith("."+dialect+".sql"):
+                    server_sql(db,target,dialect)
+                    return
             from .publisher import sql_copy
             sql_copy(db,target)
             return

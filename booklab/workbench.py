@@ -42,8 +42,21 @@ class LibraryDesk:
         self.page=0
         self.folder=None
         self.process=None
-        self.editions=[]
+        self.player=None
         self.home=instruments.HOME
+        self.editions=[]
+        self.catalog_file=self.home/"library-folders.sqlite"
+        if self.catalog_file.is_file():
+            try:
+                with closing(sqlite3.connect(self.catalog_file.resolve().as_uri()+"?mode=ro",uri=True)) as catalog:
+                    catalog.execute("PRAGMA trusted_schema=OFF")
+                    names=list(catalog.execute("SELECT path FROM folders ORDER BY path"))
+                for (name,) in names:
+                    folder=Path(name)
+                    if (folder/"metadata.json").is_file() and any(folder.glob("*.sqlite")):
+                        self.editions.append(folder)
+            except (OSError,sqlite3.Error):
+                self.editions=[]
         self.nav=ttk.Frame(self.frame,padding=(4,6,16,6))
         self.nav.pack(side="left",fill="y")
         self.body=ttk.Frame(self.frame,padding=16)
@@ -61,6 +74,9 @@ class LibraryDesk:
         style.configure("Treeview",fieldbackground=field,background=field,foreground=ink)
         style.configure("Title.TLabel",font=("Segoe UI",22,"bold"))
         style.configure("Count.TLabel",font=("Segoe UI",14,"bold"))
+        style.configure("Card.TFrame",background=field)
+        style.configure("Card.TLabel",background=field,foreground=ink)
+        style.configure("Number.Card.TLabel",font=("Segoe UI",23,"bold"),background=field,foreground=ink)
         style.configure("Selected.TButton",background=accent)
         style.map("TButton",background=[("active",accent)])
         style.map("TNotebook.Tab",background=[("selected",accent)])
@@ -79,9 +95,17 @@ class LibraryDesk:
             folder=Path(path)
             universal_file(folder)
             load_json(folder/"metadata.json")
-            self.folder=folder
-            if folder not in self.editions:self.editions.append(folder)
+            self.remember(folder)
             self.draw()
+
+    def remember(self,folder):
+        self.folder=Path(folder).resolve()
+        if self.folder not in self.editions:self.editions.append(self.folder)
+        self.home.mkdir(parents=True,exist_ok=True)
+        with closing(sqlite3.connect(self.catalog_file)) as catalog:
+            catalog.execute("CREATE TABLE IF NOT EXISTS folders(path TEXT PRIMARY KEY NOT NULL)")
+            catalog.execute("INSERT OR IGNORE INTO folders VALUES(?)",(str(self.folder),))
+            catalog.commit()
 
     def page_open(self,index):
         self.page=index;self.draw()
@@ -147,7 +171,7 @@ class LibraryDesk:
         args=["-m","booklab","convert",source,meta,dest,"--ocr-language",{"en":"eng","ro":"ron","de":"deu"}.get(lang,lang)]
         if ocr:args.append("--force-ocr")
         def done():
-            self.folder=dest;self.editions.append(dest);self.draw()
+            self.remember(dest);self.draw()
         self.launch(args,done)
 
     def search(self):
@@ -233,7 +257,32 @@ class LibraryDesk:
                     db.execute("PRAGMA trusted_schema=OFF")
                     for k in counts:counts[k]+=db.execute(f'SELECT COUNT(*) FROM {k}').fetchone()[0]
                     languages.update(x[0] for x in db.execute("SELECT tag FROM languages"))
-            self.display({**counts,"languages":sorted(languages),"database_bytes":size,"active_conversions":int(bool(self.process))})
+            self.output.pack_forget()
+            panel=ttk.Frame(self.body)
+            panel.pack(before=footer,fill="both",expand=True)
+            labels={"works":("Works","Opere","Werke"),"editions":("Editions","Ediții","Ausgaben"),
+                    "books":("Book records","Cărți înregistrate","Bucheinträge"),"chapters":("Chapter records","Capitole înregistrate","Kapiteleinträge"),
+                    "verses":("Verse records","Versete","Verse"),"paragraphs":("Passages","Pasaje","Abschnitte"),
+                    "languages":("Languages","Limbi","Sprachen"),"size":("Database size","Mărimea bazei","Datenbankgröße")}
+            for col in range(4):panel.columnconfigure(col,weight=1,uniform="stats")
+            for i,(name,count) in enumerate({**counts,"languages":len(languages),"size":f"{size/1048576:.1f} MiB"}.items()):
+                card=ttk.Frame(panel,style="Card.TFrame",padding=(12,8));card.grid(row=i//4,column=i%4,sticky="nsew",padx=3,pady=3)
+                ttk.Label(card,text=f"{count:,}" if isinstance(count,int) else count,style="Number.Card.TLabel").pack(anchor="w")
+                ttk.Label(card,text=labels[name][self.lang],style="Card.TLabel").pack(anchor="w")
+            if self.editions:
+                library=ttk.Treeview(panel,columns=("name","lang"),show="headings",height=4)
+                library.heading("name",text=("Edition","Ediție","Ausgabe")[self.lang])
+                library.heading("lang",text=("Language","Limbă","Sprache")[self.lang]);library.column("lang",width=100,stretch=False)
+                for i,folder in enumerate(self.editions):
+                    meta=load_json(folder/"metadata.json")
+                    library.insert("","end",iid=str(i),values=(meta["title"],meta["language"]))
+                library.grid(row=2,column=0,columnspan=4,sticky="ew",pady=12)
+                def select_edition(event):
+                    selected=library.selection()
+                    if selected:self.folder=self.editions[int(selected[0])];self.page_open(8)
+                library.bind("<Double-1>",select_edition);library.bind("<Return>",select_edition)
+            import psutil
+            ttk.Label(actions,text=f"CPU {psutil.cpu_percent(interval=None):.0f}%   RAM {psutil.virtual_memory().percent:.0f}%").pack(anchor="w")
         elif page==3:
             self.display(acquisition.catalog())
             def get():
@@ -258,6 +307,20 @@ class LibraryDesk:
                 file=filedialog.askopenfilename(filetypes=[("Text","*.txt")])
                 if file:self.launch(["-m","booklab","analyze",file,"--mode","manual","--engine","piper"])
             self.button(actions,("Generate audio","Generează audio","Audio erzeugen"),speak)
+            if os.name=="nt":
+                from .playback import WavePlayer
+                if self.player is None:self.player=WavePlayer()
+                def load_audio():
+                    path=filedialog.askopenfilename(parent=self.frame,filetypes=[("WAV","*.wav")])
+                    if path:self.player.load(path);self.display(Path(path).name)
+                self.button(actions,("Open WAV","Deschide WAV","WAV öffnen"),load_audio)
+                transport=ttk.Frame(actions);transport.pack(anchor="w")
+                for key,labels in [("play",("Play","Redă","Abspielen")),("pause",("Pause","Pauză","Pause")),
+                                   ("resume",("Resume","Continuă","Fortsetzen")),("stop",("Stop","Oprește","Stopp"))]:
+                    def control(k=key):
+                        try:self.player.control(k)
+                        except (OSError,ValueError) as exc:self.status.set(str(exc))
+                    ttk.Button(transport,text=labels[self.lang],command=control).pack(side="left")
         elif page==12:
             self.button(actions,("Show validation report","Raport de validare","Prüfbericht anzeigen"),
                         lambda:self.display(load_json(self.require()/"validation.json")))

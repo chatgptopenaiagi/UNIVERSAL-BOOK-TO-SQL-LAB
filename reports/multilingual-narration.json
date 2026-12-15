@@ -1,0 +1,46 @@
+{
+  "ro": {
+    "edition": "ro",
+    "passages": 1,
+    "frames": 83712,
+    "sample_rate": 22050,
+    "duration_seconds": 3.7964625850340137,
+    "sha256": "22dc337bd7e9ca972ca46733287263ff9333f8fc21213d035670cd9c65330e0b",
+    "voice": "ro_RO-mihai-medium",
+    "engine": "piper",
+    "redistribution": "unreviewed; private local output",
+    "input_sha256": "fda987384b1d6ffec2e689445cf5711a13fd19fcc1058230090f75c6d5ee62ad",
+    "model_sha256": "ac9e1be65c059279c53500f11e8c276657c7e48a2d33b733add35dbe75748e29",
+    "config_sha256": "9fbd3514535fa11fe01c41f0b7277ac6a32e08b2580c799c4f1fc86bb9c30841",
+    "model_card_sha256": "40fc63296c26be3d826390102a39e6e90b299b6431210c33a368338a3f9f2a8b",
+    "model_card": "# Model card for mihai (medium)\n\n* Language: ro_RO (Romanian, Romania)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/OHF-Voice/voice-datasets\n* License: CC0\n\n## Training\n\nFinetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.\n\nDefault inference settings are noise_scale 0.5 and noise_w 0.333.\n\nRequires Piper 1.5 or higher."
+  },
+  "de": {
+    "edition": "de",
+    "passages": 1,
+    "frames": 62720,
+    "sample_rate": 22050,
+    "duration_seconds": 2.8444444444444446,
+    "sha256": "9a2c005cd6489b3c0f6a7c117dd82de49c8566b8d407f22eb01bef3aa23ca19b",
+    "voice": "de_DE-thorsten-medium",
+    "engine": "piper",
+    "redistribution": "unreviewed; private local output",
+    "input_sha256": "bf4bb939f0e268068b8b3db18b4ddf83af45191147425a1bc7ab66c9bbd27a78",
+    "model_sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+    "config_sha256": "cf245c91668e74cb6716f38647ae3d6d9bac42965872596f65f9ab2b7d7221ed",
+    "model_card_sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0",
+    "model_card": "# Model card for thorsten (medium)\n\n* Language: de_DE (German, Germany)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/thorstenMueller/Thorsten-Voice\n* License: CC0\n\n## Training\n\nFinetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.\n\nDefault inference settings are noise_scale 0.5 and noise_w 0.333.\n\nRequires Piper 1.5 or higher."
+  },
+  "en": {
+    "edition": "en",
+    "passages": 1,
+    "frames": 30557,
+    "sample_rate": 22050,
+    "duration_seconds": 1.3858049886621315,
+    "sha256": "c66e8ee48d1c4e060722e688c6b83e6de6756096eab7ff2bcf8f0c5bfe1f12f5",
+    "voice": "en",
+    "engine": "espeak",
+    "redistribution": "unreviewed; private local output",
+    "input_sha256": "265b8165313f732c454b26a2629e724d5801c22af43aa1cbeb04b0e6df065039"
+  }
+}

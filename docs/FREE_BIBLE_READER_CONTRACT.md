@@ -22,4 +22,6 @@ Personal Edition adds status. Personal Verse adds an integer primary key, source
 
 ## Verified boundary
 
+The host recovery run cancelled a real guided import after 79 committed rows. The unfinished edition stayed hidden. Explicit resume yielded all 31,103 rows with the same digest. A duplicate import received a separate personal id, the existing ready edition remained intact, and a note, bookmark and highlight retained their complete stored values. The importer rejected a damaged database. [Recovery evidence](../reports/reader-recovery.json)
+
 The real host importer and the compiled Android app accepted 66 books, 1,189 chapters and all 31,103 verse records. Independent canonical UTF-8 digests matched before and after import. A fresh process read Genesis 1. The emulator read John 3:16, searched and completed a local narration request offline. The stock Android SQL interface lacked FTS5 on this system image. The application's own SQLite runtime supported it. The projection omits markup, source ranges, the full license evidence, notes, cross-references, derivation history and audio maps. Keep universal.sqlite and the package beside the reader projection for research. [Host evidence](../reports/reader-runtime.json) · [Android evidence](../reports/android-runtime.json)

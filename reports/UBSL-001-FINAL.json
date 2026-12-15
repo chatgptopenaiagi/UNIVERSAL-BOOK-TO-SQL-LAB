@@ -1,0 +1,721 @@
+{
+  "mission": "UBSL-001",
+  "classification": "PARTIAL SUCCESS",
+  "recorded_utc": "2026-12-15T08:26:21.481597+00:00",
+  "repository": {
+    "location": ".",
+    "branch": "main",
+    "head": "2bf766af5bce33ab27b1497c1c7f9915512f5e43",
+    "root_commits": [
+      "2bf766af5bce33ab27b1497c1c7f9915512f5e43"
+    ],
+    "remote_names": [],
+    "git_publication": "No publication performed by this mission session",
+    "tracked_checkpoint_files": 87,
+    "worktree_changes_after_checkpoint": [
+      "M README.md",
+      " M booklab/acquisition.py",
+      " M booklab/checkpoint.py",
+      " M booklab/cli.py",
+      " M booklab/gui.py",
+      " M booklab/instruments.py",
+      " M booklab/narration.py",
+      " M booklab/packaging.py",
+      " M booklab/workbench.py",
+      " M docs/FREE_BIBLE_READER_CONTRACT.md",
+      " M docs/QUICKSTART.md",
+      " M pyproject.toml",
+      " M registry/capabilities.json",
+      " M registry/computational-instruments.json",
+      " M registry/open-source-tools.json",
+      " M reports/additional-experiments.json",
+      " M scripts/assemble_research.py",
+      " M scripts/build_portable.py",
+      " M scripts/instrument_report.py",
+      " M scripts/verify_experiments.py",
+      " M scripts/verify_postgresql.py",
+      "?? AGENTS.md",
+      "?? CHANGELOG.md",
+      "?? CONTRIBUTING.md",
+      "?? MANIFEST.in",
+      "?? SECURITY.md",
+      "?? booklab/paths.py",
+      "?? booklab/playback.py",
+      "?? booklab/reader_bundle.py",
+      "?? booklab/transfers.py",
+      "?? docs/ARCHITECTURE.md",
+      "?? docs/BIBLE_MODULE.md",
+      "?? docs/BIBLE_SOURCES.md",
+      "?? docs/CLI_REFERENCE.md",
+      "?? docs/DATABASE_MODEL.md",
+      "?? docs/DATA_DICTIONARY.md",
+      "?? docs/DEPENDENCY_LICENSES.md",
+      "?? docs/DISTRIBUTION.md",
+      "?? docs/ENVIRONMENT.md",
+      "?? docs/EXPORTERS.md",
+      "?? docs/IMPORTERS.md",
+      "?? docs/INSTALLATION.md",
+      "?? docs/KNOWN_LIMITATIONS.md",
+      "?? docs/NARRATION.md",
+      "?? docs/OCR.md",
+      "?? docs/OPEN_SOURCE_RESEARCH.md",
+      "?? docs/PLUGIN_DEVELOPMENT.md",
+      "?? docs/POSTGRESQL.md",
+      "?? docs/RESEARCH_BACKLOG.md",
+      "?? docs/SCHEMA_MIGRATIONS.md",
+      "?? docs/SQL_SERVER.md",
+      "?? docs/TROUBLESHOOTING.md",
+      "?? docs/USER_GUIDE.md",
+      "?? docs/USFM.md",
+      "?? docs/VALIDATION.md",
+      "?? registry/experiments.json",
+      "?? registry/exporters.json",
+      "?? registry/importers.json",
+      "?? registry/mission-status.json",
+      "?? reports/UBSL-001-FINAL.json",
+      "?? reports/UBSL-001-FINAL.md",
+      "?? reports/desktop-narration.json",
+      "?? reports/desktop-widgets.json",
+      "?? reports/full-conversion-performance.json",
+      "?? reports/multilingual-narration.json",
+      "?? reports/postgresql-unicode.json",
+      "?? reports/publisher-review.jsonl",
+      "?? reports/python-runtime.json",
+      "?? reports/reader-recovery.json",
+      "?? reports/repeat-bible.sqlite.jsonl",
+      "?? reports/source-distribution.json",
+      "?? reports/source-signatures.json",
+      "?? reports/sqlserver-rich-connectivity.json",
+      "?? reports/windows-runtime.json",
+      "?? scripts/build_release.py",
+      "?? scripts/document_schema.py",
+      "?? scripts/explain_validation.py",
+      "?? scripts/load_postgres_odbc.py",
+      "?? scripts/measure_full_edition.py",
+      "?? scripts/mission_receipt.py",
+      "?? scripts/supplement_inventory.py",
+      "?? scripts/verify_desktop.py",
+      "?? scripts/verify_multilingual_postgres.py",
+      "?? scripts/verify_python_distribution.py",
+      "?? scripts/verify_reader_recovery.py",
+      "?? scripts/verify_source_distribution.py",
+      "?? scripts/verify_source_signatures.py",
+      "?? scripts/verify_voices.py",
+      "?? scripts/verify_windows_distribution.py",
+      "?? tests/test_distribution.py",
+      "?? tests/test_mixed.py",
+      "?? tests/test_transfers.py"
+    ]
+  },
+  "version": "0.1.0",
+  "files_in_source_workspace": [
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "MANIFEST.in",
+    "README.md",
+    "SECURITY.md",
+    "adapters/HaiolaConvert.cs",
+    "booklab/__init__.py",
+    "booklab/__main__.py",
+    "booklab/acquisition.py",
+    "booklab/benchmark.py",
+    "booklab/checkpoint.py",
+    "booklab/cli.py",
+    "booklab/compare.py",
+    "booklab/edition_audit.py",
+    "booklab/engine_worker.py",
+    "booklab/fixtures.py",
+    "booklab/formats/__init__.py",
+    "booklab/formats/detect.py",
+    "booklab/formats/dispatch.py",
+    "booklab/formats/documents.py",
+    "booklab/formats/mapping.py",
+    "booklab/formats/scripture.py",
+    "booklab/gui.py",
+    "booklab/instruments.py",
+    "booklab/local_suggestions.py",
+    "booklab/migrations.py",
+    "booklab/model.py",
+    "booklab/narration.py",
+    "booklab/packaging.py",
+    "booklab/paths.py",
+    "booklab/playback.py",
+    "booklab/plugins.py",
+    "booklab/publisher.py",
+    "booklab/reader.sql",
+    "booklab/reader_bundle.py",
+    "booklab/review.py",
+    "booklab/schema.sql",
+    "booklab/searching.py",
+    "booklab/storage.py",
+    "booklab/transfers.py",
+    "booklab/validation.py",
+    "booklab/workbench.py",
+    "docs/ANDROID_INTEGRATION.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BIBLE_MODULE.md",
+    "docs/BIBLE_SOURCES.md",
+    "docs/CLI_REFERENCE.md",
+    "docs/COMPUTATIONAL_INSTRUMENTS.md",
+    "docs/DATABASE_EXPORTS.md",
+    "docs/DATABASE_MODEL.md",
+    "docs/DATA_DICTIONARY.md",
+    "docs/DEPENDENCY_LICENSES.md",
+    "docs/DISTRIBUTION.md",
+    "docs/ENGINE_COMPARISON.md",
+    "docs/ENVIRONMENT.md",
+    "docs/EXPORTERS.md",
+    "docs/FREE_BIBLE_READER_CONTRACT.md",
+    "docs/IMPORTERS.md",
+    "docs/INSTALLATION.md",
+    "docs/INSTRUMENT_SETUP.md",
+    "docs/KNOWN_LIMITATIONS.md",
+    "docs/MULTI_ENGINE_ARCHITECTURE.md",
+    "docs/NARRATION.md",
+    "docs/OCR.md",
+    "docs/OPEN_SOURCE_RESEARCH.md",
+    "docs/PLUGIN_DEVELOPMENT.md",
+    "docs/POSTGRESQL.md",
+    "docs/QUICKSTART.md",
+    "docs/RESEARCH_BACKLOG.md",
+    "docs/SCHEMA_MIGRATIONS.md",
+    "docs/SQL_SERVER.md",
+    "docs/TRANSLATION_RIGHTS.md",
+    "docs/TROUBLESHOOTING.md",
+    "docs/USER_GUIDE.md",
+    "docs/USFM.md",
+    "docs/VALIDATION.md",
+    "examples/engwebp/World-English-Bible.zip",
+    "examples/engwebp/build.py",
+    "examples/engwebp/metadata.json",
+    "pyproject.toml",
+    "registry/capabilities.json",
+    "registry/catalog.json",
+    "registry/computational-instruments.json",
+    "registry/dependencies.json",
+    "registry/experiments.json",
+    "registry/exporters.json",
+    "registry/importers.json",
+    "registry/mission-status.json",
+    "registry/open-source-tools.json",
+    "registry/upstream-pins.json",
+    "registry/upstream.json",
+    "reports/OPEN_SOURCE_INTEGRATION.md",
+    "reports/UBSL-001-FINAL.json",
+    "reports/UBSL-001-FINAL.md",
+    "reports/additional-experiments.json",
+    "reports/android-runtime.json",
+    "reports/desktop-narration.json",
+    "reports/desktop-widgets.json",
+    "reports/engine-comparison.json",
+    "reports/example-reader-import.json",
+    "reports/example-runtime.json",
+    "reports/full-conversion-performance.json",
+    "reports/instrument-fixtures.json",
+    "reports/multilingual-narration.json",
+    "reports/ocr-benchmark.json",
+    "reports/postgresql-runtime.json",
+    "reports/postgresql-unicode.json",
+    "reports/publisher-review.jsonl",
+    "reports/python-runtime.json",
+    "reports/reader-recovery.json",
+    "reports/reader-runtime.json",
+    "reports/repeat-bible.sqlite.jsonl",
+    "reports/source-distribution.json",
+    "reports/source-signatures.json",
+    "reports/sqlserver-rich-connectivity.json",
+    "reports/windows-runtime.json",
+    "scripts/Build-ReaderAcceptance.ps1",
+    "scripts/accept_restores.py",
+    "scripts/assemble_research.py",
+    "scripts/benchmark_ocr.py",
+    "scripts/build_portable.py",
+    "scripts/build_release.py",
+    "scripts/comparison_report.py",
+    "scripts/document_schema.py",
+    "scripts/explain_validation.py",
+    "scripts/instrument_report.py",
+    "scripts/investigate.py",
+    "scripts/load_postgres_odbc.py",
+    "scripts/measure_full_edition.py",
+    "scripts/mission_receipt.py",
+    "scripts/probe_workstation.py",
+    "scripts/supplement_inventory.py",
+    "scripts/verify_desktop.py",
+    "scripts/verify_experiments.py",
+    "scripts/verify_multilingual_postgres.py",
+    "scripts/verify_postgresql.py",
+    "scripts/verify_python_distribution.py",
+    "scripts/verify_reader_import.py",
+    "scripts/verify_reader_recovery.py",
+    "scripts/verify_source_distribution.py",
+    "scripts/verify_source_signatures.py",
+    "scripts/verify_sqlserver.py",
+    "scripts/verify_voices.py",
+    "scripts/verify_windows_distribution.py",
+    "scripts/windows_launcher.c",
+    "tests/android/BookLabOffline.java",
+    "tests/android/ReaderAcceptance.java",
+    "tests/android/reader_acceptance.py",
+    "tests/test_distribution.py",
+    "tests/test_lab.py",
+    "tests/test_mission.py",
+    "tests/test_mixed.py",
+    "tests/test_paperless_adapter.py",
+    "tests/test_transfers.py"
+  ],
+  "changes": "Independent repository created in the designated workspace; rich integration and documentation continue beyond the local checkpoint. Source list excludes generated artifacts and private scratch.",
+  "dependencies": {
+    "bill": "registry/dependencies.json",
+    "environment_distributions": 37,
+    "isolated_python_implementation": "CPython 3.12.14",
+    "reused": "Windows x64, SQLite/FTS5, MSVC, Gradle and Android SDK/NDK, JDK, PostgreSQL 18.6, SQL Server 16.x, Tesseract, Piper and local voice models",
+    "isolated_tools": [
+      "Docling",
+      "OCRmyPDF",
+      "Tesseract OCR",
+      "PaddleOCR",
+      "PyMuPDF",
+      "Calibre",
+      "Pandoc",
+      "MarkItDown",
+      "u2o",
+      "BibleMultiConverter",
+      "Haiola",
+      "USFM-Tools",
+      "Bibleome",
+      "CrossWire SWORD",
+      "SQLite + FTS5",
+      "PostgreSQL",
+      "Piper Neural TTS",
+      "EasyOCR"
+    ],
+    "additional_language_data": "Tesseract tessdata_fast eng/deu/ron. SHA-256 per model in OCR benchmark."
+  },
+  "tests": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 35,
+    "seconds": 86.336,
+    "blocked_within_pytest": 0
+  },
+  "blocked_acceptance_groups": 4,
+  "experiments": {
+    "UBSL-EXP-001": {
+      "status": "PARTIAL SUCCESS",
+      "result": "Full eBible conversion, SQLite, PostgreSQL and actual Android verified. Rich SQL Server and physical device outstanding.",
+      "evidence": "artifacts/World-English-Bible-engwebp/validation.json"
+    },
+    "UBSL-EXP-002": {
+      "status": "PARTIAL SUCCESS",
+      "result": "TXT, EPUB and DOCX exact multilingual strings. Digital PDF retained all words with NBSP and a trailing line break.",
+      "evidence": "reports/additional-experiments.json"
+    },
+    "UBSL-EXP-003": {
+      "status": "VERIFIED SUCCESS",
+      "result": "6 ground-truth OCR runs including Romanian, German and English. Exact recognition errors recorded.",
+      "evidence": "reports/ocr-benchmark.json"
+    },
+    "UBSL-EXP-004": {
+      "status": "VERIFIED SUCCESS",
+      "result": "Original field notebook imported with headings, paragraph, attached note and zero verses.",
+      "evidence": "reports/additional-experiments.json"
+    },
+    "UBSL-EXP-005": {
+      "status": "PARTIAL SUCCESS",
+      "result": "Malformed inputs, duplicate editions, damaged caches, HTTP resume and legacy migration tested. Real host reader cancelled after 79 rows, resumed all 31,103 and preserved annotations. Phone storage exhaustion unverified.",
+      "evidence": "reports/reader-recovery.json"
+    },
+    "UBSL-EXP-006": {
+      "status": "PARTIAL SUCCESS",
+      "result": "Two licensed fixture editions exported together, selected independently through the actual reader and reopened with exact text. Parallel UI not exercised.",
+      "evidence": "reports/additional-experiments.json"
+    },
+    "UBSL-EXP-007": {
+      "status": "PARTIAL SUCCESS",
+      "result": "Full PostgreSQL all-table restore. Genuine SQL Server VPL baseline restore. Rich SQL Server authentication blocked.",
+      "evidence": "reports/postgresql-runtime.json"
+    },
+    "UBSL-EXP-008": {
+      "status": "VERIFIED SUCCESS",
+      "result": "Identical authored inputs reproduced all logical tables. Full publisher rerun matched all universal tables and every reader verse; one recorded original-path metadata change between software snapshots.",
+      "evidence": "reports/full-conversion-performance.json"
+    }
+  },
+  "edition": {
+    "id": "engwebp",
+    "publisher": "https://ebible.org/find/details.php?id=engwebp",
+    "scripture_books": 66,
+    "scripture_chapters": 1189,
+    "verse_records": 31103,
+    "footnotes": 1232,
+    "cross_references": 340,
+    "source_blocks": 29995,
+    "nonverse_members": [
+      "FRT",
+      "GLO"
+    ],
+    "grammar_diagnostics": {
+      "FRT": 8,
+      "PSA": 56,
+      "HAB": 12
+    },
+    "parser_footnotes": 1231,
+    "publisher_differences": {
+      "whitespace_only": 30943,
+      "reading_difference": 160
+    },
+    "source_digests": {
+      "usfm": "97241a139e4ef0f0e8e544b28eb56e2cf2f3ccfdb7f40856851eb333e5065c1a",
+      "vpl": "ffb3e9cfce107c8f4bda16cb9bdd8e384251ba6b9f705eedfe90a9ae80e1c6ff"
+    },
+    "underlying_db_counts": {
+      "books": 67,
+      "chapters": 1191,
+      "paragraphs": 31107,
+      "verses": 31103,
+      "footnotes": 1232,
+      "cross_references": 340
+    },
+    "review_status": "review",
+    "matched_package_files": 17,
+    "issue_ledger": "reports/publisher-review.jsonl"
+  },
+  "sqlite": {
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_violations": [],
+    "fts5": true,
+    "reader_ordered_logical_sha256": "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8"
+  },
+  "publisher_signatures": {
+    "key_source": "keys.asc in archived publisher USFM ZIP",
+    "key_file_sha256": "8659487be35d9a79b8bb41eb68db1e96e9a1933792f683b88e0de50cd3841942",
+    "published_fingerprint": "54D714D76956DA6673DC1EEA5F62009D93505F26",
+    "published_fingerprint_url": "https://mljohnson.org/gpg.htm",
+    "publisher_key_directory": "https://ebible.org/faq.php",
+    "signing_digest": "SHA1, legacy DSA signing key",
+    "member_digest": "SHA-256",
+    "archives": {
+      "engwebp_usfm.zip": {
+        "exit_code": 0,
+        "valid_under_default_policy": true,
+        "signature_status": [
+          "[GNUPG:] VALIDSIG 54D714D76956DA6673DC1EEA5F62009D93505F26 2026-12-08 1796695897 0 4 0 17 2 01 54D714D76956DA6673DC1EEA5F62009D93505F26"
+        ],
+        "matches_published_fingerprint": true
+      },
+      "engwebp_vpl.zip": {
+        "exit_code": 0,
+        "valid_under_default_policy": true,
+        "signature_status": [
+          "[GNUPG:] VALIDSIG 54D714D76956DA6673DC1EEA5F62009D93505F26 2026-12-08 1796695902 0 4 0 17 2 01 54D714D76956DA6673DC1EEA5F62009D93505F26"
+        ],
+        "matches_published_fingerprint": true
+      }
+    },
+    "external_key_authentication": "VERIFIED against publisher fingerprint"
+  },
+  "postgresql": {
+    "version": "18.6",
+    "rich_restored_tables": 20,
+    "equivalent": true,
+    "parameterized_unicode_restore": true,
+    "unicode_evidence": "reports/postgresql-unicode.json"
+  },
+  "sqlserver": {
+    "baseline": {
+      "version": "16.0.1230.4",
+      "restored_rows": 31103,
+      "ordered_text_hash_mismatches": 0,
+      "backup_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc"
+    },
+    "rich_full_restore": "BLOCKED",
+    "connectivity": {
+      "status": "BLOCKED",
+      "sqlstate": "08001",
+      "failure": "Windows integrated authentication / SSPI",
+      "diagnostic": "('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]Encryption not supported on the client. (21) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]SSL Provider: No credentials are available in the security package\\r\\n (-2146893042); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Client unable to establish connection (21); [08001] [Microsoft][ODBC"
+    },
+    "evidence": "reports/example-runtime.json"
+  },
+  "android": {
+    "package": "com.freebiblereader.complete.regenesis",
+    "version": "0.4.2-rc.1",
+    "version_code": 404,
+    "min_api": 26,
+    "target_api": 36,
+    "actual_runtime_api": "37",
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "signature": "development key, APK v2 verified",
+    "reader": "VERIFIED SUCCESS",
+    "offline_search_hits": 98,
+    "voice": "COMPLETE",
+    "artifact": "artifacts/android-test",
+    "evidence": "reports/android-runtime.json"
+  },
+  "narration": {
+    "languages": [
+      "ro",
+      "de",
+      "en"
+    ],
+    "windows_controls": "play, pause, resume, stop exercised",
+    "human_listening": "UNVERIFIED"
+  },
+  "reader_recovery": {
+    "runtime": "actual Free Bible Reader on host",
+    "cancelled_after_rows": 79,
+    "partial_edition_hidden": true,
+    "resumed": {
+      "rows": 31103,
+      "sha256": "85a052cd2a694dcc5810d33b1d9f373a21144a376d048602cb68cf73e278acb8"
+    },
+    "existing_edition_after_duplicate": "unchanged, separate personal edition identity",
+    "preserved": [
+      "note",
+      "bookmark",
+      "highlight"
+    ],
+    "damaged_database_rejected": true
+  },
+  "desktop_navigation": {
+    "pages": 14,
+    "navigation_locales": 3,
+    "rendered_page_locale_pairs": 42,
+    "persisted_entries_reopened": 1,
+    "tk_version": "8.6.12"
+  },
+  "distribution": {
+    "windows": {
+      "version": "0.1.0",
+      "zip_members_verified": 3980,
+      "sfx_members_verified": 3981,
+      "self_extractor_integrity": "7z t, actual extraction and full manifest passed",
+      "symbols": "unsigned x64 binaries",
+      "relocated_desktop": "Window titled Universal Book to SQL Lab opened and closed through WM_CLOSE",
+      "new_conversion": {
+        "status": "review",
+        "counts": {
+          "books": 1,
+          "chapters": 1,
+          "paragraphs": 1,
+          "verses": 0,
+          "footnotes": 0,
+          "cross_references": 0
+        }
+      },
+      "verification": "9 package files verified",
+      "search_result": [
+        [
+          1,
+          "O carte. Ein Buch. A book."
+        ]
+      ]
+    },
+    "python": {
+      "version": "0.1.0",
+      "installed_wheel": "universal_book_to_sql_lab-0.1.0-py3-none-any.whl",
+      "dependency_environment": "clean relocated CPython and runtime dependencies from the tested portable ZIP",
+      "cli": "installed ubsl.exe",
+      "search": [
+        [
+          1,
+          "Originală. Grüße."
+        ]
+      ],
+      "instruments_listed": 30,
+      "source_distribution": "universal_book_to_sql_lab-0.1.0.tar.gz",
+      "wheel_application_files_rebuilt_and_compared": 36
+    },
+    "hash_manifest": "artifacts/distribution.sha256"
+  },
+  "performance": {
+    "initial_publisher_build_seconds": 46.874,
+    "profiled_repeat_seconds": 66.9972,
+    "peak_rss_bytes": 291057664,
+    "search": {
+      "fts": {
+        "milliseconds": [
+          1.693,
+          0.352,
+          0.283,
+          0.265,
+          0.255
+        ],
+        "results": 98
+      },
+      "word": {
+        "milliseconds": [
+          467.321,
+          545.983,
+          525.443,
+          465.579,
+          443.371
+        ],
+        "results": 98
+      }
+    },
+    "evidence": "reports/full-conversion-performance.json"
+  },
+  "artifacts": {
+    "artifacts/World-English-Bible-engwebp.zip": {
+      "bytes": 43220729,
+      "sha256": "0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454"
+    },
+    "artifacts/World-English-Bible-engwebp/bible.sqlite": {
+      "bytes": 8298496,
+      "sha256": "727529599b04450576fa990bac99808d92ed8d060c480b62192bdbbaf32c5c4f"
+    },
+    "artifacts/World-English-Bible-engwebp/bible.sqlite.sql": {
+      "bytes": 41344488,
+      "sha256": "2b7f7984444828dd20f8a60b73373f8e2c34b49303cacfb1dcba49a7d96e1f9f"
+    },
+    "artifacts/World-English-Bible-engwebp/book.postgresql.sql": {
+      "bytes": 23356886,
+      "sha256": "dabe0211a591c4b13685ac2621f95d4e40d716a17cb8a9a44596b18b8ee87aa3"
+    },
+    "artifacts/World-English-Bible-engwebp/book.sqlserver.sql": {
+      "bytes": 34410874,
+      "sha256": "5cbe819e29d88a7c9c2faedcf82f63e4255e773cdd85c5334dda468a8cad5d68"
+    },
+    "artifacts/World-English-Bible-engwebp/checksums.sha256": {
+      "bytes": 1475,
+      "sha256": "92816fd22daf8a1d69db1327bd91c13245bdce9a412583906ee0ffbda1c34de4"
+    },
+    "artifacts/World-English-Bible-engwebp/conversion-report.pdf": {
+      "bytes": 42486,
+      "sha256": "ede5cfbaa58b4868c95d8b242048e30692c23ba484c8cfa4bc8e1b3238004f96"
+    },
+    "artifacts/World-English-Bible-engwebp/license.json": {
+      "bytes": 262,
+      "sha256": "062edd95769e772905eb1e4252de98dcbdb9dac4f88e6bc134e23b5a6b965c8f"
+    },
+    "artifacts/World-English-Bible-engwebp/metadata.json": {
+      "bytes": 560,
+      "sha256": "e8cec5ecd47e59b5d5751dc7543234baa240c1e5a7401ac99f6832171c2814f3"
+    },
+    "artifacts/World-English-Bible-engwebp/original/engwebp_usfm.zip": {
+      "bytes": 2907996,
+      "sha256": "97241a139e4ef0f0e8e544b28eb56e2cf2f3ccfdb7f40856851eb333e5065c1a"
+    },
+    "artifacts/World-English-Bible-engwebp/original/engwebp_vpl.zip": {
+      "bytes": 4283513,
+      "sha256": "ffb3e9cfce107c8f4bda16cb9bdd8e384251ba6b9f705eedfe90a9ae80e1c6ff"
+    },
+    "artifacts/World-English-Bible-engwebp/provenance.json": {
+      "bytes": 367,
+      "sha256": "9dd59ad2968f395997363a82288010910caaadb3cd1e01665daee7dbe54df3e0"
+    },
+    "artifacts/World-English-Bible-engwebp/publisher-notice.htm": {
+      "bytes": 2251,
+      "sha256": "2d89677e7bfe70a2810a25ab4621cbdae0edf4df1fd4da121b6ec38aff71da4f"
+    },
+    "artifacts/World-English-Bible-engwebp/README.txt": {
+      "bytes": 281,
+      "sha256": "347c13cd0c14516dde0624cb3aa374321607ac5578b238489bcdfc54c5d36829"
+    },
+    "artifacts/World-English-Bible-engwebp/structure/engwebp-rich-usj.zip": {
+      "bytes": 5859045,
+      "sha256": "76235fe17c314bc84553a13d22470fa16ca1660f8364dd883b190d0460361cf7"
+    },
+    "artifacts/World-English-Bible-engwebp/structure/publisher-comparison.json": {
+      "bytes": 36076,
+      "sha256": "ed3078adc60d6c8969f83cd43ff772f62bf17d26457615e693331ae58b602006"
+    },
+    "artifacts/World-English-Bible-engwebp/structure/publisher-differences.csv": {
+      "bytes": 39601,
+      "sha256": "7e174be8e8b7b069c945dba77515575cb451482559fbad1f9af8ba657ac05db5"
+    },
+    "artifacts/World-English-Bible-engwebp/universal.sqlite": {
+      "bytes": 25292800,
+      "sha256": "1d8a04638541e301b057081063e0346197a6fb7c8a970eea457c33ead0422ab0"
+    },
+    "artifacts/World-English-Bible-engwebp/validation.json": {
+      "bytes": 12843,
+      "sha256": "6be7eeb4e3927c1d35553584343ea75439278618fc0c52fa5525464c0e7993e9"
+    },
+    "artifacts/software/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Portable.zip": {
+      "bytes": 68470715,
+      "sha256": "068b29e9a359c43fdb3648dd66298aee87dccbc6b88cdfbf5ba3047890af857d"
+    },
+    "artifacts/software/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Windows-x64.exe": {
+      "bytes": 50064794,
+      "sha256": "835f8b1f21e794c3f3ca053ee286332c4d12f2e92fe64d9e150263120811f1bc"
+    },
+    "artifacts/software/universal_book_to_sql_lab-0.1.0-py3-none-any.whl": {
+      "bytes": 98016,
+      "sha256": "bcea485486e97039693701311270a9d65ce5cf790fc566af5b1fcf2001455b9e"
+    },
+    "artifacts/software/universal_book_to_sql_lab-0.1.0.tar.gz": {
+      "bytes": 244615,
+      "sha256": "06c8853e39a0060929354c255cced9ac5173118d909f86480df64c944f239085"
+    },
+    "artifacts/android-test/Free-Bible-Reader-0.4.2-rc.1-Complete-UBSL-Test.apk": {
+      "bytes": 196308509,
+      "sha256": "b7dbdd9f06513c752c80a35a35bce23fbd0ee4571d2cf345072428ce61a19013"
+    },
+    "artifacts/android-test/UBSL-Reader-Acceptance.apk": {
+      "bytes": 3522296,
+      "sha256": "9ee2581bc88c4fbf440d7a5502395e087bbc419d4346c56b0069797e55da1d47"
+    },
+    "artifacts/engwebp-postgresql/book.postgresql.dump": {
+      "bytes": 3583676,
+      "sha256": "76f110d9875fe7716366c93eacb7160064648b1d15d4cb8db8a233a0ac0241ea"
+    },
+    "dist/engwebp.bak": {
+      "bytes": 22111744,
+      "sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc"
+    },
+    "dist/engwebp.dump": {
+      "bytes": 3053468,
+      "sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412"
+    },
+    "examples/engwebp/World-English-Bible.zip": {
+      "bytes": 17834400,
+      "sha256": "0245de55d041013ded5df438f9636f857165a38425d6747368d69dc142b9ec7e"
+    }
+  },
+  "limitations": {
+    "reader_commit": "f17d072330cca22db8b60be534911650f3049a13",
+    "physical_device": "UNVERIFIED",
+    "signature_authentication": "VERIFIED against publisher fingerprint",
+    "recorded_blocked_acceptance_groups": [
+      [
+        "Rich SQL Server restore",
+        "Windows integrated login failed with SSPI in the isolated execution context. Separate VPL baseline restored successfully."
+      ],
+      [
+        "Vivo V50 Lite 5G runtime",
+        "Physical device unavailable for this run."
+      ],
+      [
+        "Live Paperless-ngx service round trip",
+        "No configured local service available; read-only adapter has a controlled loopback HTTP test."
+      ],
+      [
+        "BibleCompiler execution",
+        "The inspected official repository contained a description and license with no runnable compiler."
+      ]
+    ],
+    "software_distribution": "local unsigned builds, complete combined-binary public redistribution review pending",
+    "remaining_detail": "docs/KNOWN_LIMITATIONS.md",
+    "next_mission": "Rich SQL Server restore, physical Vivo acceptance and public-distribution review"
+  },
+  "launch": [
+    ".\\.venv\\Scripts\\python.exe -m booklab gui",
+    ".\\.venv\\Scripts\\python.exe -m booklab verify artifacts/World-English-Bible-engwebp.zip"
+  ]
+}

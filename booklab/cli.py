@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
+import zipfile
+from xml.etree.ElementTree import ParseError
 
 from .formats.dispatch import extract
 from .packaging import convert, export_data, load_json, portable, verify, universal_file
@@ -17,7 +19,7 @@ def main():
     sub.add_parser("doctor")
     p=sub.add_parser("sources")
     p.add_argument("operation",choices=["list","search"]);p.add_argument("--language")
-    p=sub.add_parser("acquire");p.add_argument("--edition",required=True);p.add_argument("--local",type=Path);p.add_argument("--destination",type=Path,required=True)
+    p=sub.add_parser("acquire");p.add_argument("--edition",required=True,action="append");p.add_argument("--local",type=Path);p.add_argument("--destination",type=Path,required=True)
     p=sub.add_parser("compare");p.add_argument("left",type=Path);p.add_argument("right",type=Path);p.add_argument("--differences",type=Path,required=True)
     p=sub.add_parser("inspect");p.add_argument("input",type=Path)
     cv=sub.add_parser("convert")
@@ -90,7 +92,12 @@ def main():
         if action in {"sources","acquire"}:
             from .acquisition import catalog as editions,acquire
             if action=="sources":print(json.dumps(editions(args.language),ensure_ascii=False))
-            else:print(acquire(args.edition,args.destination,args.local))
+            else:
+                ids=list(dict.fromkeys(args.edition))
+                if args.local and len(ids)!=1:raise ValueError("Choose one edition for a local archive")
+                if set(ids)-{r["id"] for r in editions()}:raise ValueError("Unknown publisher edition")
+                paths=[str(acquire(key,args.destination,args.local)) for key in ids]
+                print(paths[0] if len(paths)==1 else json.dumps(paths))
             return 0
         if action=="compare":
             from .compare import compare
@@ -162,7 +169,7 @@ def main():
             else:
                 configure(args.id,load_json(args.settings) if args.operation=="configure" else
                           {"enabled":args.operation=="enable"})
-    except (ValueError,OSError,sqlite3.Error,KeyError) as exc:
+    except (ValueError,OSError,sqlite3.Error,KeyError,zipfile.BadZipFile,ParseError) as exc:
         print(str(exc),file=sys.stderr)
         return 1
     return 0

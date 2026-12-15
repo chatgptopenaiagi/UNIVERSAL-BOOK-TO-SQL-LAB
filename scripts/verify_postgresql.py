@@ -4,6 +4,7 @@ Run with --help. Uses only client/server binaries under --bin. Never connects to
 a pre-existing database. The script and SQLite file must be trusted lab outputs.
 """
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -53,15 +54,15 @@ def run(args):
         for table, names in cols.items():
             projection = ",".join('"' + name + '"' for name in names)
             sql = f'SELECT row_to_json(t) FROM (SELECT {projection} FROM "{table}" ORDER BY id) t'
-            lines = invoke("psql", "-XAt", "-v", "ON_ERROR_STOP=1", "-d", database, "-c", sql).splitlines()
-            result[table] = fingerprint(json.loads(line).values() for line in lines)
+            lines = invoke("psql", "-XAt", "-v", "ON_ERROR_STOP=1", "-d", database, "-c", sql).rstrip("\r\n").split("\n")
+            result[table] = fingerprint(json.loads(line).values() for line in lines if line)
         return result
 
     args.output.mkdir(parents=True, exist_ok=True)
     backup = args.output / "book.postgresql.dump"
     if backup.exists():
         raise FileExistsError("Choose a fresh output directory to preserve the existing backup")
-    with sqlite3.connect(args.sqlite.resolve().as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(args.sqlite.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         cols = {table: [r[1] for r in db.execute(f'PRAGMA table_info("{table}")')] for table in TABLES}
         expected = {table: fingerprint(db.execute(f'SELECT * FROM "{table}" ORDER BY id')) for table in TABLES}
     with tempfile.TemporaryDirectory(prefix="ubsl-pg-", dir=args.temp) as directory:
@@ -98,6 +99,16 @@ def run(args):
             before, restored = snapshot("ubsl_import", cols), snapshot("ubsl_restore", cols)
             result = {"version": version, "sqlite": expected, "import": before, "restore": restored,
                       "equivalent": expected == before == restored}
+            if getattr(args,"odbc_python",None):
+                invoke("createdb","ubsl_bound")
+                loader=Path(__file__).with_name("load_postgres_odbc.py")
+                proc=subprocess.run([args.odbc_python,"-I","-B",loader,args.sqlite.resolve(),data],
+                                    capture_output=True,env=env,timeout=300)
+                if proc.returncode:
+                    raise RuntimeError(proc.stderr.decode("utf-8","replace")[-1200:].replace(password,"[redacted]"))
+                result["odbc_driver"]=proc.stdout.decode("utf-8").strip()
+                result["parameterized_load"]=snapshot("ubsl_bound",cols)
+                result["equivalent"] &= result["parameterized_load"]==expected
             if result["equivalent"]:
                 with staged.open("rb") as src, backup.open("xb") as dst:
                     shutil.copyfileobj(src, dst)
@@ -116,6 +127,7 @@ if __name__ == "__main__":
     for key in ("bin", "sqlite", "sql", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--temp", type=Path)
+    p.add_argument("--odbc-python",type=Path,help="Optional interpreter with pyodbc for a second bound-parameter load")
     opts = p.parse_args()
     evidence = run(opts)
     print(json.dumps(evidence, indent=2))

@@ -1,0 +1,15 @@
+{
+  "version": "0.1.0",
+  "installed_wheel": "universal_book_to_sql_lab-0.1.0-py3-none-any.whl",
+  "dependency_environment": "clean relocated CPython and runtime dependencies from the tested portable ZIP",
+  "cli": "installed ubsl.exe",
+  "search": [
+    [
+      1,
+      "Originală. Grüße."
+    ]
+  ],
+  "instruments_listed": 30,
+  "source_distribution": "universal_book_to_sql_lab-0.1.0.tar.gz",
+  "wheel_application_files_rebuilt_and_compared": 36
+}

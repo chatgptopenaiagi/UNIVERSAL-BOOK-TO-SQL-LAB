@@ -979,7 +979,7 @@
     },
     "advantage": "Inspect, import and search reader packages",
     "limitations": "The reader's own importer performed a full host-profile import. See separate Android acceptance evidence for device scope.",
-    "decision": "research only"
+    "decision": "optional external"
   },
   {
     "name": "Bible-Translation-Tools/usfm-tools",

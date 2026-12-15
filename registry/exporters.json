@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sqlite",
+    "output": "Universal; .sqlite or .db"
+  },
+  {
+    "id": "sqlite-sql",
+    "output": "SQLite installation script"
+  },
+  {
+    "id": "postgresql",
+    "output": "UTF-8 transactional SQL; native pg_dump via server"
+  },
+  {
+    "id": "sqlserver",
+    "output": "T-SQL NVARCHAR; native BACKUP through a server"
+  },
+  {
+    "id": "free-bible-reader",
+    "output": "Single and multiple editions; ordinary SQLite tables"
+  },
+  {
+    "id": "json",
+    "output": "Reading rows with source locators"
+  },
+  {
+    "id": "csv",
+    "output": "Reading rows with source locators"
+  },
+  {
+    "id": "zip",
+    "output": "Rights-checked edition and SHA-256 manifest"
+  },
+  {
+    "id": "pdf",
+    "output": "Conversion checks"
+  },
+  {
+    "id": "txt",
+    "output": "Validation status summary"
+  }
+]
