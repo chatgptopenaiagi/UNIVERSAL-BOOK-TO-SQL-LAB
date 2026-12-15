@@ -19,7 +19,8 @@ WHEELS = {
 }
 MODEL_FILES = {
     "tesseract":{"traineddata":"tessdata/eng.traineddata"},
-    "ocrmypdf":{"traineddata":"tessdata/eng.traineddata"},
+    "ocrmypdf":{"traineddata":"tessdata/eng.traineddata",
+               **{"tessconfig_"+name:"tessdata/configs/"+name for name in ("hocr","pdf","txt")}},
     "easyocr":{"craft":"models/", "english":"models/"},
     "piper":{"voice":"models/en_US-ljspeech-medium.onnx","voice_config":"models/en_US-ljspeech-medium.onnx.json","voice_card":"models/MODEL_CARD"},
     "paddleocr":{k:k.replace("_","/",1) for k in ASSETS if k.startswith(("det_","rec_"))},

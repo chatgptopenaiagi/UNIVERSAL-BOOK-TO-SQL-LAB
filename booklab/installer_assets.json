@@ -89,6 +89,21 @@
     11330457,
     "fd676ba5197ac405d1f471cce7f171ca8a384ce9b25f10f410e47e4b12d5303f"
   ],
+  "tessconfig_hocr": [
+    "https://raw.githubusercontent.com/tesseract-ocr/tesseract/edf18e3da00c9c089282d959ef72f8e767424ada/tessdata/configs/hocr",
+    40,
+    "d6a7ec7c5143317a59fce2393054f6b7a8261824b934e7426fdd24febc929ad6"
+  ],
+  "tessconfig_pdf": [
+    "https://raw.githubusercontent.com/tesseract-ocr/tesseract/edf18e3da00c9c089282d959ef72f8e767424ada/tessdata/configs/pdf",
+    22,
+    "54d56e81dfefe289b0d2e4c7bc9bbe662711f5b8255c128b73bcd66efb6bba1a"
+  ],
+  "tessconfig_txt": [
+    "https://raw.githubusercontent.com/tesseract-ocr/tesseract/edf18e3da00c9c089282d959ef72f8e767424ada/tessdata/configs/txt",
+    166,
+    "9bcbdbe285fd3a024be563cb237751ceb3435d86610e231f08894023321af5d7"
+  ],
   "traineddata": [
     "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
     4113088,

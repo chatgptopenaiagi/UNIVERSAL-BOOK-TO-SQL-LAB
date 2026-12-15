@@ -43,6 +43,7 @@ def python_build(id, dest, root, scratch, env, event, log, stage):
     run([python,"-I","-B",Path(__file__).with_name("installer_pip.py"),"download",
          "--only-binary=:all:","--index-url","https://pypi.org/simple","--dest",wheels,*WHEELS[id]],
         scratch,env,event,log)
+    transfers=json.loads((scratch/"wheel-transfers.json").read_bytes())
     packages=[];locks=[]
     for path in sorted(wheels.glob("*.whl")):
         checked(event)
@@ -57,7 +58,7 @@ def python_build(id, dest, root, scratch, env, event, log, stage):
         fingerprint=digest(path)
         if not entry or entry["digests"]["sha256"]!=fingerprint or entry["size"]!=path.stat().st_size:
             raise ValueError(f"PyPI integrity check failed for {path.name}")
-        packages.append(dict(package=name,version=version,bytes=entry["size"],sha256=fingerprint))
+        packages.append(dict(package=name,version=version,bytes=entry["size"],sha256=fingerprint,cache_hit=transfers.get(path.name) is False))
         locks.append(path.as_uri()+" --hash=sha256:"+fingerprint)
     if shutil.disk_usage(dest).free < sum(x["bytes"] for x in packages)*3:
         raise ValueError("Insufficient free space for resolved wheels")
@@ -79,7 +80,7 @@ def build(id, dest, root, scratch, env, event, log, stage):
         transferred+=received
     if id in WHEELS:
         cfg,version,packages,dependency_bytes=python_build(id,dest,root,scratch,env,event,log,stage)
-        transferred+=dependency_bytes+sum(p["bytes"] for p in packages)
+        transferred+=dependency_bytes+sum(p["bytes"] for p in packages if not p["cache_hit"])
         for key,rel in MODEL_FILES.get(id,{}).items():
             target=dest/member(rel.rstrip("/"))
             if rel.endswith("/"):

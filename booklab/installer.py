@@ -211,6 +211,7 @@ class Manager:
         self.root.mkdir(parents=True,exist_ok=True)
         if not marker.exists():atomic(marker,dict(application="universal-book-to-sql-lab",format=1))
         for name in FOLDERS:inside(self.root,name).mkdir(exist_ok=True)
+        inside(self.root,"cache/pip").mkdir(exist_ok=True)
 
     def dispose(self,id,key):
         root=generation(self.root,id,key)

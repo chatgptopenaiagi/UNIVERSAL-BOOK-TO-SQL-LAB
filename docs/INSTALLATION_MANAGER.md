@@ -17,7 +17,7 @@ A portable extraction keeps its lab data under `laboratory-data/runtime/` beside
 | logs, receipts | Live diagnostics and generation file manifests |
 | temporary | Wheel resolution, probes and disposable subprocess home |
 
-Python acquisition checks interpreter and wheel compatibility, downloads binary wheels from PyPI, compares each with the index's SHA-256 and installs offline into a private venv. Native recipes use pinned upstream assets. Calibre's Windows resource is decompressed as data. Windows child processes run under a kill-on-close job. Bulk estimates use observed Windows environments and corresponding published wheel sizes. Platform, package versions, cache reuse, models and transient expansion affect actual storage. Cached downloads remain available across uninstall and repair. Published release artifacts omit acquired instruments and model weights. [PyPI secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/) · [Pandoc portable releases](https://pandoc.org/installing.html)
+Python acquisition checks interpreter and wheel compatibility, resolves binary wheels against PyPI using a project-local HTTP cache, compares each with the index's SHA-256 and installs offline into a private venv. Native recipes use pinned upstream assets. Calibre's Windows resource is decompressed as data. Windows child processes run under a kill-on-close job. Bulk estimates use observed Windows environments and corresponding published wheel sizes. Platform, package versions, cache reuse, models and transient expansion affect actual storage. Cached downloads remain available across uninstall and repair. Published release artifacts omit acquired instruments and model weights. [PyPI secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/) · [Pandoc portable releases](https://pandoc.org/installing.html)
 
 ## Registry coverage
 
@@ -27,7 +27,7 @@ Python acquisition checks interpreter and wheel compatibility, downloads binary 
 | MarkItDown, Docling | Private Python environments. Extract text from authored HTML. PDF layout models may have additional prerequisites. |
 | Tesseract | Existing CLI, or private tesserocr with official English tessdata. Recognize an image. Additional languages require matching trained data. |
 | EasyOCR, PaddleOCR | Private CPU environments with pinned detector and recognizer weights. Image text check. Wheel availability depends on the platform. |
-| OCRmyPDF | Python environment with private English language data, plus a discoverable Tesseract executable and upstream rasterization prerequisites. Produce searchable PDF and sidecar text. |
+| OCRmyPDF | Python environment with private English language data and Tesseract output configurations, plus a discoverable Tesseract executable and upstream rasterization prerequisites. Produce searchable PDF and sidecar text. |
 | PyMuPDF, SQLite + FTS5, usfm-grammar | Reuse bundled components. Extract a PDF, run SQLite integrity and full-text queries, or parse USFM. A wheel installation may need the USFM extra. |
 | Pandoc, Calibre | Upstream Windows portable data. Pandoc also has Linux x86-64 acquisition. Verify an HTML or EPUB conversion. |
 | u2o, USFM-Tools | Pinned upstream source archives with fixed script entry points. Convert USFM to OSIS or lint the fixture. |
