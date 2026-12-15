@@ -1,0 +1,1227 @@
+{
+  "mission": "UBSL-003",
+  "version": "0.2.0",
+  "build_commit": "af0089b3b244366970a75847477f00e061823932",
+  "baseline": "e64d359aee5e44cd48343517cde9d55b352f7ba5",
+  "generated_utc": "2026-12-15T12:12:48+00:00",
+  "publication": "Local release preparation. Public release authorization pending.",
+  "registry_entries": 30,
+  "verified_distinct": 24,
+  "verified_managed_installations": 18,
+  "verified_reused_only": 6,
+  "instruments": [
+    {
+      "id": "docling",
+      "name": "Docling",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "2.159.0",
+          "location": ".work/ubsl003/trial/runtime/environments/docling/e5cdd0ba97744657b1778d9834fa7423",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/docling.json",
+          "disk_bytes": 1140801918,
+          "downloaded_payload_bytes": 352117697,
+          "test": {
+            "fixture": "sample.html",
+            "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+            "result_sha256": "a511ebdca4cbfc78ab3c5a9167e8473d58500ebc03548bd0ac3f5e3283544e03",
+            "runtime_version": null,
+            "seconds": 11.813
+          },
+          "verified_utc": "2026-12-15T12:03:33+00:00",
+          "resolved_packages": 110,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/docling-e5cdd0ba97744657b1778d9834fa7423.json"
+        },
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "2.159.0",
+          "location": ".work/tools/docling/Scripts/python.exe",
+          "configuration": ".work/ubsl003/reused/configuration/docling.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.html",
+            "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+            "result_sha256": "a511ebdca4cbfc78ab3c5a9167e8473d58500ebc03548bd0ac3f5e3283544e03",
+            "seconds": 37.593
+          },
+          "verified_utc": "2026-12-15T11:36:06+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "17.15.1",
+          "location": ".work/ubsl003/trial/runtime/environments/ocrmypdf/1f8de8f095ab4a43821fc8229172bc29",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/ocrmypdf.json",
+          "disk_bytes": 120013419,
+          "downloaded_payload_bytes": 41140904,
+          "test": {
+            "fixture": "scan.pdf",
+            "input_sha256": "7caa0ac2d43f713d41024a518bc03785a5dba14ccc13ab83337de59f4294edff",
+            "result_sha256": "c5edfc4eca4c0657718b8df7e5fb738c20b124846f8503637193311b4bd433b4",
+            "runtime_version": null,
+            "seconds": 7.75
+          },
+          "verified_utc": "2026-12-15T12:04:04+00:00",
+          "resolved_packages": 30,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/ocrmypdf-1f8de8f095ab4a43821fc8229172bc29.json"
+        },
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "17.15.1",
+          "location": ".work/tools/ocrmypdf/Scripts/python.exe",
+          "configuration": ".work/ubsl003/reused/configuration/ocrmypdf.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "scan.pdf",
+            "input_sha256": "34915a2d41e509f87f40ab8eeb9c8cbc5d158dfa6906274c37972a89f710c70a",
+            "result_sha256": "f8d505443d1d9d281997c92f1acd8165db59f2395da5cc9fecb9aff82b0cfc85",
+            "seconds": 4.172
+          },
+          "verified_utc": "2026-12-15T11:36:11+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract OCR",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "2.13.0",
+          "location": ".work/ubsl003/trial/runtime/environments/tesseract/259003c308aa4a7f81f24d4dbf466e07",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/tesseract.json",
+          "disk_bytes": 74700590,
+          "downloaded_payload_bytes": 27281471,
+          "test": {
+            "fixture": "sample.png",
+            "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+            "result_sha256": "8d4d5cb8d49e90eb5d924242eccad1d427e2d4bdd284e8a47ad487b6aa8e1776",
+            "runtime_version": "tesseract 5.5.4",
+            "seconds": 0.313
+          },
+          "verified_utc": "2026-12-15T12:04:25+00:00",
+          "resolved_packages": 1,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/tesseract-259003c308aa4a7f81f24d4dbf466e07.json"
+        }
+      ]
+    },
+    {
+      "id": "paddleocr",
+      "name": "PaddleOCR",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "3.8.0",
+          "location": ".work/ubsl003/trial/runtime/environments/paddleocr/60cc2e68c8614a4eaa72327b5236e010",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/paddleocr.json",
+          "disk_bytes": 753027672,
+          "downloaded_payload_bytes": 234665035,
+          "test": {
+            "fixture": "sample.png",
+            "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+            "result_sha256": "15638a2849ed46912898b41871ac23038f2f595140e12b8cf29b007a972c7943",
+            "runtime_version": null,
+            "seconds": 13.593
+          },
+          "verified_utc": "2026-12-15T12:04:19+00:00",
+          "resolved_packages": 72,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/paddleocr-60cc2e68c8614a4eaa72327b5236e010.json"
+        },
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "3.8.0",
+          "location": ".work/tools/paddleocr/Scripts/python.exe",
+          "configuration": ".work/ubsl003/reused/configuration/paddleocr.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.png",
+            "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+            "result_sha256": "15638a2849ed46912898b41871ac23038f2f595140e12b8cf29b007a972c7943",
+            "seconds": 5.062
+          },
+          "verified_utc": "2026-12-15T11:37:30+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "pymupdf",
+      "name": "PyMuPDF",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "1.28.2",
+          "location": ".venv/Scripts/python.exe",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/pymupdf.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.pdf",
+            "input_sha256": "a9d7bb63219b488c0c5c38f09f7b79d793112a9e880f36685490db212ad3f26f",
+            "result_sha256": "43fa3a1212050de395a565c3ca8ddc6093b2aa0ee682f7770080ff8039bbd1cd",
+            "runtime_version": null,
+            "seconds": 0.343
+          },
+          "verified_utc": "2026-12-15T12:04:24+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "9.20.0",
+          "location": ".work/ubsl003/trial/runtime/instruments/calibre/41c9828fd51b43dcbc38b5367f7c3fc5",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/calibre.json",
+          "disk_bytes": 984256275,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.epub",
+            "input_sha256": "3aa4dbbbc662ad26270e39beec93d9c55d5ae72f1472c5a02267dd8ec9b6aad5",
+            "result_sha256": "75bd7f9db0ceeceaa2daf6a228e5f4b6fe6e22bd4a71ae1e3842a133023359c3",
+            "runtime_version": null,
+            "seconds": 0.859
+          },
+          "verified_utc": "2026-12-15T12:03:21+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/calibre-41c9828fd51b43dcbc38b5367f7c3fc5.json"
+        }
+      ]
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "pandoc 3.8",
+          "location": "External resource (pandoc.exe)",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/pandoc.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.html",
+            "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+            "result_sha256": "3c7eb34402a6dba1caef18de1d07720f2f11b63fb47eb7df436d7a387b1b48ef",
+            "runtime_version": null,
+            "seconds": 0.187
+          },
+          "verified_utc": "2026-12-15T12:04:20+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        },
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "3.8",
+          "location": ".work/ubsl003/standalone/runtime/instruments/pandoc/af3eb1ebe6ec496cbacdd73a23e4ce05",
+          "configuration": ".work/ubsl003/standalone/runtime/configuration/pandoc.json",
+          "disk_bytes": 228426724,
+          "downloaded_payload_bytes": 39106201,
+          "test": {
+            "fixture": "sample.html",
+            "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+            "result_sha256": "3c7eb34402a6dba1caef18de1d07720f2f11b63fb47eb7df436d7a387b1b48ef",
+            "runtime_version": null,
+            "seconds": 0.188
+          },
+          "verified_utc": "2026-12-15T12:04:29+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/standalone/runtime/receipts/pandoc-af3eb1ebe6ec496cbacdd73a23e4ce05.json"
+        }
+      ]
+    },
+    {
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.1.10",
+          "location": ".work/ubsl003/trial/runtime/environments/markitdown/7f4f56d4879b41e7bbccb87e2fed0f4b",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/markitdown.json",
+          "disk_bytes": 192571654,
+          "downloaded_payload_bytes": 70550146,
+          "test": {
+            "fixture": "sample.html",
+            "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+            "result_sha256": "9efcb4c66d17772e204a921895d43dd329467a8b6c1eb7ef66f9ed4c76717075",
+            "runtime_version": null,
+            "seconds": 2.031
+          },
+          "verified_utc": "2026-12-15T12:03:56+00:00",
+          "resolved_packages": 28,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/markitdown-7f4f56d4879b41e7bbccb87e2fed0f4b.json"
+        }
+      ]
+    },
+    {
+      "id": "biblecompiler",
+      "name": "BibleCompiler",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "The upstream repository has no executable compiler.",
+      "observations": []
+    },
+    {
+      "id": "u2o",
+      "name": "u2o",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.7 (dde28bc)",
+          "location": ".work/ubsl003/trial/runtime/instruments/u2o/d14e407bcc11435fb98ad0bad9209ac7",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/u2o.json",
+          "disk_bytes": 152461,
+          "downloaded_payload_bytes": 48962,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "c80e04676f9b7ca2f575faf0d44b73ac7b8fa19e68e01c31dc4247bf34b5978a",
+            "runtime_version": null,
+            "seconds": 0.656
+          },
+          "verified_utc": "2026-12-15T12:04:26+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/u2o-d14e407bcc11435fb98ad0bad9209ac7.json"
+        }
+      ]
+    },
+    {
+      "id": "bmc",
+      "name": "BibleMultiConverter",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.0.9",
+          "location": ".work/ubsl003/trial/runtime/instruments/bmc/782eb8cca2534525b90b8930553090cf",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/bmc.json",
+          "disk_bytes": 9662393,
+          "downloaded_payload_bytes": 8851535,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "e3357dc4c95c6b84bc1086ff4d99bbeae80a287549e0596097800bce7a26b2df",
+            "runtime_version": null,
+            "seconds": 0.828
+          },
+          "verified_utc": "2026-12-15T12:03:20+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/bmc-782eb8cca2534525b90b8930553090cf.json"
+        }
+      ]
+    },
+    {
+      "id": "haiola",
+      "name": "Haiola",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "SHA-256 aed2fa028472",
+          "location": ".work/ubsl003/trial/runtime/instruments/haiola/2dac35828e674393b658e06689423aef",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/haiola.json",
+          "disk_bytes": 47336728,
+          "downloaded_payload_bytes": 6844057,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "396037f53c32268b95cdbe2bcbbbaaaf0a0bbf3395005ed7a6fe4359f583577f",
+            "runtime_version": null,
+            "seconds": 0.625
+          },
+          "verified_utc": "2026-12-15T12:03:54+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/haiola-2dac35828e674393b658e06689423aef.json"
+        }
+      ]
+    },
+    {
+      "id": "usfmtools",
+      "name": "USFM-Tools",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "91df2d6f75c2",
+          "location": ".work/ubsl003/trial/runtime/instruments/usfmtools/4c91eb545fb14b25bed4846bac6ac986",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/usfmtools.json",
+          "disk_bytes": 443643,
+          "downloaded_payload_bytes": 253657,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "cd9e4cfce092f1e3abfc88800a324006d07e626460179bddc0dddfc777cf071e",
+            "runtime_version": null,
+            "seconds": 0.266
+          },
+          "verified_utc": "2026-12-15T12:04:28+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/usfmtools-4c91eb545fb14b25bed4846bac6ac986.json"
+        }
+      ]
+    },
+    {
+      "id": "bibleome",
+      "name": "Bibleome",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.4.3",
+          "location": ".work/ubsl003/trial/runtime/environments/bibleome/ca50a09c59324ab29e7f491a3244c53d",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/bibleome.json",
+          "disk_bytes": 25044852,
+          "downloaded_payload_bytes": 3808745,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24",
+            "runtime_version": null,
+            "seconds": 0.406
+          },
+          "verified_utc": "2026-12-15T12:03:17+00:00",
+          "resolved_packages": 15,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/bibleome-ca50a09c59324ab29e7f491a3244c53d.json"
+        }
+      ]
+    },
+    {
+      "id": "sword",
+      "name": "CrossWire SWORD",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "1.7.0-1",
+          "location": ".work/ubsl003/trial/runtime/instruments/sword/95e1296d3a404cba8b05b3a0b7318bbb",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/sword.json",
+          "disk_bytes": 28260864,
+          "downloaded_payload_bytes": 11330457,
+          "test": {
+            "fixture": "sample.osis",
+            "input_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+            "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a",
+            "runtime_version": null,
+            "seconds": 0.563
+          },
+          "verified_utc": "2026-12-15T12:04:25+00:00",
+          "resolved_packages": 0,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/sword-95e1296d3a404cba8b05b3a0b7318bbb.json"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite + FTS5",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "3.53.1",
+          "location": ".venv/Scripts/python.exe",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/sqlite.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.sqlite",
+            "input_sha256": "7fa496ab7a9aac4b927e9da41fb112c9d182257b88408213b6a5746303a45b2d",
+            "result_sha256": "375b6f08135ff845af4bc053c9950f7d7c4501a53b391fbe00f9616680762aca",
+            "runtime_version": "3.53.1",
+            "seconds": 0.156
+          },
+          "verified_utc": "2026-12-15T12:04:24+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "paperless",
+      "name": "Paperless-ngx",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "Requires an authorized local Paperless server, document ID and API token.",
+      "observations": []
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "status": "READY",
+      "requirement": "Uses a read-only PostgreSQL archive test. A compatible pg_restore and test dump are required.",
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "pg_restore (PostgreSQL) 18.6",
+          "location": "External resource (pg_restore.exe)",
+          "configuration": ".work/ubsl003/reused/configuration/postgres.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "engwebp.dump",
+            "input_sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412",
+            "result_sha256": "a5d3012a89fb87e65d6c485bf8fa2649426d1d9a289a000e50697d420f793b21",
+            "runtime_version": null,
+            "seconds": 0.156
+          },
+          "verified_utc": "2026-12-15T12:04:29+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "piper",
+      "name": "Piper Neural TTS",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "1.9.1",
+          "location": ".work/ubsl003/trial/runtime/environments/piper/3a93bf9b13c2416c829d09a974936792",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/piper.json",
+          "disk_bytes": 220612726,
+          "downloaded_payload_bytes": 128286105,
+          "test": {
+            "fixture": "sample.txt",
+            "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+            "result_sha256": "f5aa0bfabf18a7f5d40cddc48efeea55ba82977c13d26bb0db47a2212a4a3f1a",
+            "runtime_version": null,
+            "seconds": 3.0
+          },
+          "verified_utc": "2026-12-15T12:04:23+00:00",
+          "resolved_packages": 7,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/piper-3a93bf9b13c2416c829d09a974936792.json"
+        }
+      ]
+    },
+    {
+      "id": "easyocr",
+      "name": "EasyOCR",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "1.7.2",
+          "location": ".work/ubsl003/trial/runtime/environments/easyocr/b3b5f2840f974063a870da333f8e8f7e",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/easyocr.json",
+          "disk_bytes": 986851765,
+          "downloaded_payload_bytes": 352298436,
+          "test": {
+            "fixture": "sample.png",
+            "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+            "result_sha256": "77cfb064e953ce697815b829e5197b08d213d3bc42380b79329a288d390f162b",
+            "runtime_version": null,
+            "seconds": 19.125
+          },
+          "verified_utc": "2026-12-15T12:03:53+00:00",
+          "resolved_packages": 26,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/easyocr-b3b5f2840f974063a870da333f8e8f7e.json"
+        },
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "1.7.2",
+          "location": ".work/tools/easyocr/Scripts/python.exe",
+          "configuration": ".work/ubsl003/reused/configuration/easyocr.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.png",
+            "input_sha256": "d9fff80c14784794918fe589ca02818a49b296fd7e564597f283960b6d83ed98",
+            "result_sha256": "fe63fd4e2bfdfc7cf0961b5a23702e0e801262ce9542cd256e2d0a13f7844780",
+            "seconds": 21.485
+          },
+          "verified_utc": "2026-12-15T11:36:33+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "ebible",
+      "name": "BibleNLP/eBible",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "Use the edition acquisition desk to select a text and review its individual permissions.",
+      "observations": []
+    },
+    {
+      "id": "bibleorgsys",
+      "name": "BibleOrgSys",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.0.20",
+          "location": ".work/ubsl003/trial/runtime/environments/bibleorgsys/7ad71e831a7341d0a5b373943aacf9cd",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/bibleorgsys.json",
+          "disk_bytes": 25949809,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "7626b928218886d4b4a0aa3d33f531cd38a383ccb6805ea1ddb3143e74fd5446",
+            "runtime_version": null,
+            "seconds": 1.64
+          },
+          "verified_utc": "2026-12-15T12:03:19+00:00",
+          "resolved_packages": 1,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/bibleorgsys-7ad71e831a7341d0a5b373943aacf9cd.json"
+        }
+      ]
+    },
+    {
+      "id": "usfmgrammar",
+      "name": "usfm-grammar",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "3.2.3",
+          "location": ".venv/Scripts/python.exe",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/usfmgrammar.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "e147c65f90fa58611e72638d95d9f79b71cacb418437bd5954c1bb453c5bab16",
+            "runtime_version": null,
+            "seconds": 0.594
+          },
+          "verified_utc": "2026-12-15T12:04:28+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "usfm3",
+      "name": "usfm3",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "0.3.2",
+          "location": ".work/ubsl003/trial/runtime/environments/usfm3/706c71cc1ec3421db519857dff33a3b9",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/usfm3.json",
+          "disk_bytes": 51678961,
+          "downloaded_payload_bytes": 15032005,
+          "test": {
+            "fixture": "sample.usfm",
+            "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+            "result_sha256": "b5a6b678c3cec012aca5c3e1128237e7026c7417397fca68585f80103420872f",
+            "runtime_version": null,
+            "seconds": 0.453
+          },
+          "verified_utc": "2026-12-15T12:04:27+00:00",
+          "resolved_packages": 1,
+          "manifest": ".work/ubsl003/trial/runtime/receipts/usfm3-706c71cc1ec3421db519857dff33a3b9.json"
+        }
+      ]
+    },
+    {
+      "id": "umi",
+      "name": "Umi-OCR",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "The registry has no conversion worker for Umi-OCR's desktop/HTTP interface.",
+      "observations": []
+    },
+    {
+      "id": "sqlserver",
+      "name": "Microsoft SQL Server 2022",
+      "status": "READY",
+      "requirement": "Requires an existing local SQL Server, sqlcmd, integrated authentication and a readable test backup.",
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "16.0.1230.4",
+          "location": "External resource (SQLCMD.EXE)",
+          "configuration": ".work/ubsl003/reused/configuration/sqlserver.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "engwebp.bak",
+            "input_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc",
+            "result_sha256": "253a8f7d70f8b5eb0fab347a1cc36f7c8048f0c4d4a17dace0077d4e38c12cf7",
+            "runtime_version": null,
+            "seconds": 0.344
+          },
+          "verified_utc": "2026-12-15T12:04:39+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "Local Qwen models",
+      "status": "READY",
+      "requirement": "Requires a locally licensed GGUF model and llama-cli.",
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "Qwen3-4B-Q4_K_M.gguf",
+          "location": "External resource (llama-cli.exe)",
+          "configuration": ".work/ubsl003/reused/configuration/qwen.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "sample.txt",
+            "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+            "result_sha256": "c5d9f50aa59e64aa0dc2e21e89e5cf19f37e0cce7379362bcdbda9abe74b484b",
+            "runtime_version": null,
+            "seconds": 8.875
+          },
+          "verified_utc": "2026-12-15T12:04:38+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        }
+      ]
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX Runtime",
+      "status": "READY",
+      "requirement": null,
+      "observations": [
+        {
+          "type": "reused",
+          "status": "READY",
+          "version": "1.32.0",
+          "location": ".venv/Scripts/python.exe",
+          "configuration": ".work/ubsl003/trial/runtime/configuration/onnx.json",
+          "disk_bytes": null,
+          "downloaded_payload_bytes": 0,
+          "test": {
+            "fixture": "identity.onnx",
+            "input_sha256": "0a15410dae216fee083e1f6acd0821e06f0f3ca31cd4a32bb8b92a68ba1e696f",
+            "result_sha256": "cad23e7e03d856c72507dd6802534bdf5f6e9ec195930b0cff12177d1fbe569d",
+            "runtime_version": "1.32.0",
+            "seconds": 0.328
+          },
+          "verified_utc": "2026-12-15T12:04:04+00:00",
+          "resolved_packages": 0,
+          "manifest": null
+        },
+        {
+          "type": "managed",
+          "status": "READY",
+          "version": "1.32.0",
+          "location": ".work/ubsl003/standalone/runtime/environments/onnx/49537a47fde7485fa46a4c7432a0d794",
+          "configuration": ".work/ubsl003/standalone/runtime/configuration/onnx.json",
+          "disk_bytes": 107234835,
+          "downloaded_payload_bytes": 29923702,
+          "test": {
+            "fixture": "identity.onnx",
+            "input_sha256": "0a15410dae216fee083e1f6acd0821e06f0f3ca31cd4a32bb8b92a68ba1e696f",
+            "result_sha256": "cad23e7e03d856c72507dd6802534bdf5f6e9ec195930b0cff12177d1fbe569d",
+            "runtime_version": "1.32.0",
+            "seconds": 0.735
+          },
+          "verified_utc": "2026-12-15T12:04:29+00:00",
+          "resolved_packages": 5,
+          "manifest": ".work/ubsl003/standalone/runtime/receipts/onnx-49537a47fde7485fa46a4c7432a0d794.json"
+        }
+      ]
+    },
+    {
+      "id": "cuda",
+      "name": "CUDA infrastructure",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "GPU driver and toolkit provisioning changes system software.",
+      "observations": []
+    },
+    {
+      "id": "reader",
+      "name": "Free Bible Reader",
+      "status": "EXTERNAL REQUIREMENT",
+      "requirement": "Free Bible Reader is deployed separately. Use the existing Android import contract.",
+      "observations": []
+    }
+  ],
+  "regression": "52 passed in 7.82s",
+  "desktop": {
+    "cancel": "Cancel button interrupted acquisition; no active generation",
+    "sword": {
+      "version": "1.7.0-1",
+      "disk_bytes": 28260864,
+      "downloaded_bytes": 11330457,
+      "verified": "2026-12-15T12:03:35+00:00",
+      "test": {
+        "fixture": "sample.osis",
+        "input_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+        "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a",
+        "runtime_version": null,
+        "seconds": 3.813
+      },
+      "generation": "1c835e7325464efc9f672f14bc98959f"
+    },
+    "bibleome": {
+      "version": "0.4.3",
+      "disk_bytes": 25069245,
+      "downloaded_bytes": 3808745,
+      "verified": "2026-12-15T12:04:28+00:00",
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24",
+        "runtime_version": null,
+        "seconds": 0.515
+      },
+      "generation": "e697f818eda74ce398ad503a4b5c41b4"
+    },
+    "hard_interruption": "Recovered uncommitted repair after forced process exit; previous generation verified",
+    "converter": "Two verses parsed by managed Bibleome through manual analysis",
+    "restart": true,
+    "safe_uninstall": true,
+    "registry_entries": 30,
+    "location": "Extracted application/laboratory-data/runtime",
+    "original_runtime_hashes": "Every file in original portable manifest rechecked",
+    "external_canary": "Unrelated working-directory sentinel retained its original contents"
+  },
+  "windows": {
+    "version": "0.2.0",
+    "zip_members_verified": 4021,
+    "sfx_members_verified": 4022,
+    "self_extractor_integrity": "7z t, actual extraction and full manifest passed",
+    "symbols": "unsigned x64 binaries",
+    "relocated_desktop": "Window titled Universal Book to SQL Lab opened and closed through WM_CLOSE",
+    "new_conversion": {
+      "status": "review",
+      "counts": {
+        "books": 1,
+        "chapters": 1,
+        "paragraphs": 1,
+        "verses": 0,
+        "footnotes": 0,
+        "cross_references": 0
+      }
+    },
+    "verification": "9 package files verified",
+    "search_result": [
+      [
+        1,
+        "O carte. Ein Buch. A book."
+      ]
+    ]
+  },
+  "python": {
+    "version": "0.2.0",
+    "installed_wheel": "universal_book_to_sql_lab-0.2.0-py3-none-any.whl",
+    "dependency_environment": "clean relocated CPython and runtime dependencies from the tested portable ZIP",
+    "cli": "installed ubsl.exe",
+    "search": [
+      [
+        1,
+        "Originală. Grüße."
+      ]
+    ],
+    "instruments_listed": 30,
+    "source_distribution": "universal_book_to_sql_lab-0.2.0.tar.gz",
+    "wheel_application_files_rebuilt_and_compared": 48
+  },
+  "linux": {
+    "cold_guest_log_sha256": "44f5deb216277679f2e4f6ea2f56c033e18520b518bd976ecc5bf766f04597b3",
+    "native_parser_sha256": "9e4b32889cf4b4b82be793fa8456010d1fba8ffce9d252d20698b48fd481ee5a",
+    "guest": "Debian GNU/Linux 13 amd64, QEMU, disposable project-local disk",
+    "status": "passed",
+    "deb": "dpkg installed the actual archive; the non-root user ran ubsl-lab setup and the CLI",
+    "archive": "The tar installer installed the included wheel in an independent user environment",
+    "checks": [
+      "SQLite integrity and FTS5 functional probe",
+      "Unicode text conversion and search"
+    ],
+    "raw_log": ".work/ubsl003/linux-guest/shipping-proof.log",
+    "sha256": "eeccffb0f05d60ff0a0f1a5d441146f407c6f0468b73cc0052f6e41edc3057b4"
+  },
+  "isolation": [
+    "Windows desktop tests used an extracted program on a Unicode path, with PATH limited to System32.",
+    "The original portable checksums and unrelated sentinel were rechecked after installs, repair interruption, restart and uninstall.",
+    "The tests preserved modified and extra files and rejected unsafe archive names, foreign Git worktrees and existing Python environments.",
+    "These checks measure the exercised paths; they are not a system-wide file or registry trace."
+  ],
+  "limitations": [
+    "Externally configured services, datasets and system toolkits retain their own lifecycle.",
+    "New Python installs require binary wheels compatible with a discovered interpreter. Native acquisition is platform-specific.",
+    "OCRmyPDF requires an existing Tesseract command and a compatible rasterization backend. Its isolated Python installation passed the scanned-PDF fixture again with the saved executable path and private English language data.",
+    "Windows binaries are unsigned. The unchanged Android companion retains its upstream identity and development signature. Android hardware was not retested for v0.2.",
+    "Package byte counts cover accepted package and model payloads. TLS, metadata traffic, shared cache files and scratch space are excluded from generation totals.",
+    "Windows child processes run with the invoking account's permissions. Acceptance used a fresh application directory on this workstation, without UAC; a separate standard-user account and a host-wide filesystem/registry trace were not exercised."
+  ],
+  "final_worker_replay": {
+    "commit": "f4ceebb7931e9d74a819db2313474a26a5b36cbf",
+    "runs": {
+      "bibleome": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "bibleorgsys": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "bmc": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "calibre": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.epub"
+      },
+      "docling": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.html"
+      },
+      "easyocr": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.png"
+      },
+      "haiola": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "markitdown": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.html"
+      },
+      "ocrmypdf": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "scan.pdf"
+      },
+      "onnx": {
+        "owned": true,
+        "profile": "standalone/runtime",
+        "status": "READY",
+        "fixture": "identity.onnx"
+      },
+      "paddleocr": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.png"
+      },
+      "pandoc": {
+        "owned": true,
+        "profile": "standalone/runtime",
+        "status": "READY",
+        "fixture": "sample.html"
+      },
+      "piper": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.txt"
+      },
+      "pymupdf": {
+        "owned": false,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.pdf"
+      },
+      "sqlite": {
+        "owned": false,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.sqlite"
+      },
+      "sword": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.osis"
+      },
+      "tesseract": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.png"
+      },
+      "u2o": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "usfm3": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "usfmgrammar": {
+        "owned": false,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "usfmtools": {
+        "owned": true,
+        "profile": "trial/runtime",
+        "status": "READY",
+        "fixture": "sample.usfm"
+      },
+      "postgres": {
+        "owned": false,
+        "profile": "reused",
+        "status": "READY",
+        "fixture": "engwebp.dump"
+      },
+      "qwen": {
+        "owned": false,
+        "profile": "reused",
+        "status": "READY",
+        "fixture": "sample.txt"
+      },
+      "sqlserver": {
+        "owned": false,
+        "profile": "reused",
+        "status": "READY",
+        "fixture": "engwebp.bak"
+      }
+    }
+  },
+  "authorized_example": {
+    "example_sha256": "0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454",
+    "universal_integrity": "ok",
+    "fts_beginning_hits": 98
+  },
+  "primary_candidates_verified": 18,
+  "linux_parser": {
+    "source": "tree_sitter_usfm3-3.2.3.tar.gz",
+    "license": "MIT",
+    "source_sha256": "2e9652a8fb73c0028698d98847447717063b4abc6ae244959172cbd2b7060c20",
+    "wheel": "tree_sitter_usfm3-3.2.3-cp38-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "wheel_sha256": "9e4b32889cf4b4b82be793fa8456010d1fba8ffce9d252d20698b48fd481ee5a",
+    "builder_receipt": ".work/ubsl003/linux-guest/builder2-report.log"
+  },
+  "dependency_checks": {
+    "portable_java": {
+      "fixture": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "e3357dc4c95c6b84bc1086ff4d99bbeae80a287549e0596097800bce7a26b2df",
+        "runtime_version": null,
+        "seconds": 2.407
+      },
+      "version": "Temurin 17.0.21.1+2 x64",
+      "storage": ".work/ubsl003/portable-jre/runtime/instruments/bmc/709a8fa4b6ee44a080b8ac1716965a18",
+      "condition": "Java discovery deliberately returned unavailable in this test"
+    },
+    "portable_cpython": {
+      "distribution": "Official CPython NuGet 3.13.17 x64",
+      "fixture": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "b5a6b678c3cec012aca5c3e1128237e7026c7417397fca68585f80103420872f",
+        "runtime_version": null,
+        "seconds": 0.453
+      },
+      "storage": ".work/ubsl003/trial/runtime/environments/usfm3/706c71cc1ec3421db519857dff33a3b9"
+    },
+    "verified_http_cache": {
+      "instrument": "BibleOrgSys",
+      "cached_wheels": 1,
+      "downloaded_wheel_bytes": 0
+    }
+  },
+  "artifacts": [
+    {
+      "file": "BUILD-REPORT.md",
+      "bytes": 5473,
+      "sha256": "245d31e6b845e212bfdc53f89c1e90275b493e71fd292fab58a058a6851116be"
+    },
+    {
+      "file": "Free-Bible-Reader-0.4.2-rc.1-android-speech-sources.zip",
+      "bytes": 46573549,
+      "sha256": "d79a5f1f9a939b8806ecd0efb73669f23e4d81fa27159ed66d773960e5b09f69"
+    },
+    {
+      "file": "Free-Bible-Reader-UBSL-Companion-0.1.0-Android.apk",
+      "bytes": 196308509,
+      "sha256": "0cb4f0069ed1d1aad297075f048d07f573651824f2bbf16bc873e2cff5e23020"
+    },
+    {
+      "file": "SOFTWARE-BILL-OF-MATERIALS.json",
+      "bytes": 14761,
+      "sha256": "b30ca31b04f3f4ee94bdad5fb021c8ebe40af37eb7e7fd4c616bb8d38fc14cd8"
+    },
+    {
+      "file": "tree_sitter_usfm3-3.2.3.tar.gz",
+      "bytes": 565418,
+      "sha256": "2e9652a8fb73c0028698d98847447717063b4abc6ae244959172cbd2b7060c20"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Third-Party-Sources.zip",
+      "bytes": 71382764,
+      "sha256": "fe3464965b163ac8cf44258ecf0095c144646978033bcd992f8b599a2de8e496"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Documentation.zip",
+      "bytes": 17990064,
+      "sha256": "d261a847e9a2187314f55229009fad8331f3c32224126bd5bd0eca0aec93f11f"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Instrument-Manifests.zip",
+      "bytes": 4360588,
+      "sha256": "b09fdb73d9ea165b1d12d5af75c09c57a5c561be03e56c36f677163c363d5f8e"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Linux.tar.gz",
+      "bytes": 269814,
+      "sha256": "7cd0f66f0485e04b529c8acddb415fd171b42ab665e501e327f0f17e753c51dd"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Portable.zip",
+      "bytes": 68551208,
+      "sha256": "fac36db129dbe2c81585d7bb33ecc198a71a861309176d75ad79a07960789801"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Source.zip",
+      "bytes": 18198418,
+      "sha256": "67b8b29590db37d0c1b8f1171763aa7812707abbaed24ba407e0c43a48803b76"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Windows-x64.exe",
+      "bytes": 50106312,
+      "sha256": "64e9a0d147fe856e846565109603290c5388c95e5b4c05072645fb3074d46032"
+    },
+    {
+      "file": "universal-book-to-sql-lab_0.2.0_amd64.deb",
+      "bytes": 270392,
+      "sha256": "18cf1c1f61540a3975dc9cb70927e18846865f10411c90d0c117daa73d5ed125"
+    },
+    {
+      "file": "universal_book_to_sql_lab-0.2.0-py3-none-any.whl",
+      "bytes": 126870,
+      "sha256": "0a5258a91e22e799649ccd690bf159521a1077595fbd5bb5eb7e1605b24032f0"
+    },
+    {
+      "file": "universal_book_to_sql_lab-0.2.0.tar.gz",
+      "bytes": 403957,
+      "sha256": "814df22b7b4974ecd1426f1dc936fef8d2a2cfb54d5d96a99d748e4176316bcb"
+    },
+    {
+      "file": "World-English-Bible-engwebp-PostgreSQL.dump",
+      "bytes": 3584082,
+      "sha256": "bdbcbf2a0bd4707c1146556da8f280736be63d94f23585b0d07208ae097d9b93"
+    },
+    {
+      "file": "World-English-Bible-engwebp.zip",
+      "bytes": 43220729,
+      "sha256": "0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.0-Complete.zip",
+      "bytes": 521946252,
+      "sha256": "06b6e3ae211cb9dfae4370e1352a41f432ccbe478a620a191200a8535e79d845"
+    },
+    {
+      "file": "RELEASE-MANIFEST.json",
+      "sha256": "ebd3bd31c7d7eeb0f2f06ef0db5f849cc621367bff71049f4851a3a9ff9609ef",
+      "bytes": 3794
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "sha256": "0aa40b1c2d7dac008ab701893ed57f41f1a074cd21f12a4f6ded1a4fa80a1cbd",
+      "bytes": 2076
+    }
+  ],
+  "distribution_directory": "artifacts/UBSL-003",
+  "published": false,
+  "independent_archive_verification": {
+    "sha256_entries_rechecked": 19,
+    "sha256_matched_inside_complete_zip": 17,
+    "ownership_manifests_parsed": 18,
+    "standalone_documentation_links": "passed",
+    "git_archive_comment": "af0089b3b244366970a75847477f00e061823932"
+  }
+}
