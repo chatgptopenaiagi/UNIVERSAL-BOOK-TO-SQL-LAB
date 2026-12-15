@@ -19,6 +19,7 @@ WHEELS = {
 }
 MODEL_FILES = {
     "tesseract":{"traineddata":"tessdata/eng.traineddata"},
+    "ocrmypdf":{"traineddata":"tessdata/eng.traineddata"},
     "easyocr":{"craft":"models/", "english":"models/"},
     "piper":{"voice":"models/en_US-ljspeech-medium.onnx","voice_config":"models/en_US-ljspeech-medium.onnx.json","voice_card":"models/MODEL_CARD"},
     "paddleocr":{k:k.replace("_","/",1) for k in ASSETS if k.startswith(("det_","rec_"))},
@@ -65,8 +66,8 @@ def prerequisite(id):
         return "An existing Java runtime is required for BibleMultiConverter."
     if id=="haiola" and not compiler().is_file():
         return "The read-only .NET Framework C# compiler is required for the Haiola library adapter."
-    if id=="ocrmypdf" and not shutil.which("tesseract"):
-        return "OCRmyPDF requires an existing Tesseract command on the process PATH."
+    if id=="ocrmypdf" and not tesseract_cli():
+        return "OCRmyPDF requires a discoverable Tesseract executable."
     return ""
 
 
@@ -81,4 +82,17 @@ def java():
                  Path(os.environ.get("ProgramFiles","."))/"Android/Android Studio/jbr"]:
         exe=base/"bin/java.exe"
         if exe.is_absolute() and exe.is_file():return str(exe)
+    return None
+
+def tesseract_cli():
+    from . import instruments as lab
+    previous=lab.legacy_discover("tesseract")
+    if previous and previous.get("path"):
+        return previous["path"]
+    found=shutil.which("tesseract")
+    if found:return found
+    if os.name=="nt":
+        for key in ("ProgramFiles","ProgramFiles(x86)"):
+            candidate=Path(os.environ.get(key,"."))/"Tesseract-OCR/tesseract.exe"
+            if candidate.is_absolute() and candidate.is_file():return str(candidate)
     return None

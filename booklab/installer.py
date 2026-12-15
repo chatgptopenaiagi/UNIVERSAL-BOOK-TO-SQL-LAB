@@ -43,7 +43,7 @@ def generation(root,id,key):
 
 
 def valid(cfg):
-    return all(Path(cfg[k]).is_file() for k in ("path","python","model") if k in cfg)
+    return all(Path(cfg[k]).is_file() for k in ("path","python","model","ocr_command") if k in cfg)
 
 
 def current(root,id,active):

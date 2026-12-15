@@ -144,6 +144,8 @@ def _execute(id, source, folder, cfg, seconds, ram_mb):
     if id=="paperless":
         from .installer import SESSION
         env["PAPERLESS_TOKEN"]=SESSION.get("paperless_token") or os.environ.get("PAPERLESS_TOKEN","")
+    if cfg.get("ocr_command"):
+        env["PATH"]=str(Path(cfg["ocr_command"]).parent)+os.pathsep+env["PATH"]
     if cfg.get("path") and id=="tesseract":
         env["PATH"]=str(Path(cfg["path"]).parent)+os.pathsep+env["PATH"]
     start=time.monotonic()

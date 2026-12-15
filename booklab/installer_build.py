@@ -18,7 +18,7 @@ import zipfile
 
 from . import instruments as lab
 from .installer_io import checked, digest, extract, fetch, member, run
-from .installer_recipes import ASSETS, MODEL_FILES, NATIVE, WHEELS, asset_keys, compiler, java
+from .installer_recipes import ASSETS, MODEL_FILES, NATIVE, WHEELS, asset_keys, compiler, java, tesseract_cli
 
 
 def python_build(id, dest, root, scratch, env, event, log, stage):
@@ -88,6 +88,8 @@ def build(id, dest, root, scratch, env, event, log, stage):
             else:
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(assets[key],target)
+        if id=="ocrmypdf":
+            cfg.update(ocr_command=tesseract_cli(),env={"TESSDATA_PREFIX":str(dest/"tessdata")})
         if id=="usfmgrammar":cfg["grammar_isolated"]=True
         if id=="tesseract":cfg["tessdata"]=str(dest/"tessdata")
         if id=="easyocr":cfg.update(models=str(dest/"models"),languages=["en"],download_models=False)
@@ -166,6 +168,8 @@ def verify(id,cfg,scratch,env,event,log,fixture=None):
         from .formats.scripture import READER_CODES
         cfg=dict(cfg,reader_codes=READER_CODES)
     env=dict(env,**{k:v for k,v in cfg.get("env",{}).items() if k in {"PATH","TESSDATA_PREFIX"}})
+    if cfg.get("ocr_command"):
+        env=dict(env,PATH=str(Path(cfg["ocr_command"]).parent)+os.pathsep+env["PATH"])
     if cfg.get("path") and id=="tesseract":
         env=dict(env,PATH=str(Path(cfg["path"]).parent)+os.pathsep+env["PATH"])
     request=work/"request.json";request.write_text(json.dumps(dict(id=id,source=str(source.resolve()),config=cfg)))

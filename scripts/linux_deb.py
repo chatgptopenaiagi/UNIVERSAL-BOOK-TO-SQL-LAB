@@ -32,24 +32,30 @@ def portable_deb(root,out):
             f.write(data)
             if len(data)%2:f.write(b"\n")
 
-def build(wheel,out):
+def build(wheel,out,parser_wheel=None):
     with tempfile.TemporaryDirectory() as name:
         root=pathlib.Path(name)
         control=root/"DEBIAN";control.mkdir()
-        (control/"control").write_bytes(b"""Package: universal-book-to-sql-lab
+        (control/"control").write_bytes("""Package: universal-book-to-sql-lab
 Version: 0.2.0
 Section: text
 Priority: optional
-Architecture: all
+Architecture: {arch}
 Maintainer: Universal Book to SQL Lab contributors <noreply@github.com>
 Depends: python3 (>= 3.10), python3-venv, python3-tk
 Description: Book conversion and database verification laboratory
  Includes the application wheel and a per-user isolated installation command.
-""")
+""".format(arch="amd64" if parser_wheel else "all").encode())
         share=root/"usr/share/universal-book-to-sql-lab";share.mkdir(parents=True)
         shutil.copyfile(wheel,share/wheel.name)
         docs=root/"usr/share/doc/universal-book-to-sql-lab";docs.mkdir(parents=True)
         shutil.copyfile("LICENSE",docs/"copyright")
+        if parser_wheel:
+            if not parser_wheel.name.startswith("tree_sitter_usfm3-3.2.3-") or not parser_wheel.name.endswith("x86_64.whl"):
+                raise ValueError("Expected the verified Linux x86_64 tree-sitter-usfm3 wheel")
+            wheels=share/"wheels";wheels.mkdir()
+            shutil.copyfile(parser_wheel,wheels/parser_wheel.name)
+            shutil.copyfile("licenses/tree-sitter-usfm3-LICENSE.txt",docs/"parser-copyright")
         bin=root/"usr/bin";bin.mkdir(parents=True)
         launch=bin/"ubsl-lab"
         launch.write_bytes(b"""#!/bin/sh
@@ -58,7 +64,11 @@ envdir="${XDG_DATA_HOME:-$HOME/.local/share}/universal-book-to-sql-lab/venv"
 if [ "${1:-}" = setup ]; then
     python3 -m venv "$envdir"
     for wheel in /usr/share/universal-book-to-sql-lab/*.whl; do
-        "$envdir/bin/python" -m pip install "$wheel[usfm,sword]"
+        set -- "$wheel[usfm,sword]"
+        if [ -d /usr/share/universal-book-to-sql-lab/wheels ]; then
+            set -- --find-links /usr/share/universal-book-to-sql-lab/wheels "$@"
+        fi
+        "$envdir/bin/python" -m pip install "$@"
     done
     exit 0
 fi
@@ -75,4 +85,8 @@ exec "$envdir/bin/booklab" "$@"
             return
         subprocess.run(["dpkg-deb","--root-owner-group","--build",root,out],check=True)
 if __name__=="__main__":
-    build(pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("wheel",type=pathlib.Path);parser.add_argument("output",type=pathlib.Path)
+    parser.add_argument("--parser-wheel",type=pathlib.Path)
+    args=parser.parse_args();build(args.wheel,args.output,args.parser_wheel)

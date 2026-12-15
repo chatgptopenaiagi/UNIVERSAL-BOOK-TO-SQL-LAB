@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ def write(path,value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
-def assemble(out,previous,build_report,roots):
+def assemble(out,previous,build_report,roots,parser_source=None):
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     if subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT):
         raise ValueError("The release source archive requires the reviewed build commit")
@@ -51,10 +52,21 @@ def assemble(out,previous,build_report,roots):
     for name in reuse:
         if hash_file(previous/name)!=fingerprints[name]:raise ValueError("Previous asset checksum mismatch: "+name)
         shutil.copyfile(previous/name,out/name)
-    shutil.copyfile(ROOT/"SOFTWARE-BILL-OF-MATERIALS.json",out/"SOFTWARE-BILL-OF-MATERIALS.json")
+    bom=json.loads((ROOT/"SOFTWARE-BILL-OF-MATERIALS.json").read_bytes())
+    if list(out.glob("*_amd64.deb")):
+        if not parser_source or hash_file(parser_source)!="2e9652a8fb73c0028698d98847447717063b4abc6ae244959172cbd2b7060c20":
+            raise ValueError("Supply the verified tree-sitter-usfm3 source used for the Linux build")
+        shutil.copyfile(parser_source,out/"tree_sitter_usfm3-3.2.3.tar.gz")
+        with tarfile.open(next(out.glob("*-Linux.tar.gz"))) as archive:
+            native,=[n for n in archive.getnames() if "/wheels/" in n and n.endswith(".whl")]
+            fingerprint=sha256(archive.extractfile(native).read()).hexdigest()
+        component=next(c for c in bom["components"] if c["name"]=="tree-sitter-usfm3")
+        component["properties"]=[{"name":"ubsl:linux:wheel","value":Path(native).name},
+            {"name":"ubsl:linux:wheel-sha256","value":fingerprint}]
+    write(out/"SOFTWARE-BILL-OF-MATERIALS.json",bom)
     shutil.copyfile(build_report,out/"BUILD-REPORT.md")
     assets=sorted(p for p in out.iterdir() if p.is_file())
-    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl","_all.deb","0.2.0.tar.gz"]
+    required=["-Portable.zip","-Windows-x64.exe","-Linux.tar.gz",".whl",".deb","0.2.0.tar.gz"]
     if any(not any(p.name.endswith(ext) for p in assets) for ext in required):
         raise ValueError("Missing software distribution")
     complete=out/(PREFIX+"-Complete.zip")
@@ -82,4 +94,5 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,required=True);cli.add_argument("--previous",type=Path,required=True)
     cli.add_argument("--report",type=Path,required=True);cli.add_argument("--runtime",type=Path,action="append",default=[])
-    a=cli.parse_args();assemble(a.out.resolve(),a.previous.resolve(),a.report.resolve(),a.runtime)
+    cli.add_argument("--parser-source",type=Path)
+    a=cli.parse_args();assemble(a.out.resolve(),a.previous.resolve(),a.report.resolve(),a.runtime,a.parser_source)
