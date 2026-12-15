@@ -1,0 +1,796 @@
+{
+  "mission": "UBSL-004",
+  "version": "0.2.1",
+  "publication": "local",
+  "build_commit": "0557a1c3a272096ce51254d4e9dd864c651edd2e",
+  "generated_utc": "2026-12-15T17:15:02+00:00",
+  "regression": "62 passed in 6.23s",
+  "incident": {
+    "original": "v0.2.0",
+    "legacy_documents_copy": "v0.1.0",
+    "rejected": "%ProgramFiles(x86)%\\universal\\laboratory-data\\runtime",
+    "reason": "SYSTEM_DIRECTORY",
+    "cause": "The portable data default inherited the installation location under Program Files. Every queued instrument retried the same rejected root."
+  },
+  "windows": {
+    "version": "0.2.1",
+    "zip_members_verified": 4024,
+    "sfx_members_verified": 4025,
+    "self_extractor_integrity": "7z t, actual extraction and full manifest passed",
+    "symbols": "unsigned x64 binaries",
+    "relocated_desktop": "Window titled Universal Book to SQL Lab opened and closed through WM_CLOSE",
+    "new_conversion": {
+      "status": "review",
+      "counts": {
+        "books": 1,
+        "chapters": 1,
+        "paragraphs": 1,
+        "verses": 0,
+        "footnotes": 0,
+        "cross_references": 0
+      }
+    },
+    "verification": "9 package files verified",
+    "search_result": [
+      [
+        1,
+        "O carte. Ein Buch. A book."
+      ]
+    ]
+  },
+  "launcher_compilation": {
+    "machine": "0x8664",
+    "matches_shipped_machine": true,
+    "compiled_text_sha256": "6751fc7d21551488e15cd0d755fd2519816312a94c0ddbafd3eafd55d54b34fc",
+    "packaged_text_sha256": "6751fc7d21551488e15cd0d755fd2519816312a94c0ddbafd3eafd55d54b34fc",
+    "identical_code_section": true
+  },
+  "wheel": {
+    "version": "0.2.1",
+    "installed_wheel": "universal_book_to_sql_lab-0.2.1-py3-none-any.whl",
+    "dependency_environment": "clean relocated CPython and runtime dependencies from the tested portable ZIP",
+    "cli": "installed ubsl.exe",
+    "search": [
+      [
+        1,
+        "Originală. Grüße."
+      ]
+    ],
+    "instruments_listed": 30,
+    "source_distribution": "universal_book_to_sql_lab-0.2.1.tar.gz",
+    "wheel_application_files_rebuilt_and_compared": 51
+  },
+  "desktop": {
+    "cancel": "Cancel button interrupted acquisition; no active generation",
+    "sword": {
+      "version": "1.7.0-1",
+      "disk_bytes": 28260864,
+      "downloaded_bytes": 11330457,
+      "verified": "2026-12-15T17:04:21+00:00",
+      "test": {
+        "fixture": "sample.osis",
+        "input_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+        "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a",
+        "runtime_version": null,
+        "seconds": 1.609
+      },
+      "generation": "72bd725849d7"
+    },
+    "bibleome": {
+      "version": "0.4.3",
+      "disk_bytes": 25057153,
+      "downloaded_bytes": 3808745,
+      "verified": "2026-12-15T17:04:48+00:00",
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24",
+        "runtime_version": null,
+        "seconds": 0.437
+      },
+      "generation": "8c3167b13219"
+    },
+    "hard_interruption": "Recovered uncommitted repair after forced process exit; previous generation verified",
+    "converter": "Two verses parsed by managed Bibleome through manual analysis",
+    "configure_and_repair": {
+      "instrument": "sword",
+      "fixture": "sample.osis",
+      "replacement_generation_verified": true
+    },
+    "restart": true,
+    "safe_uninstall": true,
+    "registry_entries": 30,
+    "location": "Extracted application/laboratory-data/runtime",
+    "directory_recovery": {
+      "first_launch_fallback_prompts": 1,
+      "restart_fallback_prompts": 0,
+      "settings_browse_persisted": true,
+      "blocked_batch_dialogs": 1,
+      "instruments_processed_on_rejection": 0
+    },
+    "original_runtime_hashes": "Every file in original portable manifest rechecked",
+    "external_canary": "Unrelated working-directory sentinel retained its original contents"
+  },
+  "original_installation_checks": [
+    {
+      "version": "0.1.0",
+      "manifest_files": 4010,
+      "mismatches": 0
+    },
+    {
+      "version": "0.2.0",
+      "manifest_files": 4022,
+      "mismatches": 0
+    }
+  ],
+  "global_preflight": {
+    "real_protected_path_dialog_counts": [
+      1,
+      0
+    ],
+    "real_directory_acl_dialog_counts": [
+      1,
+      0
+    ],
+    "filesystem_reason": "FILESYSTEM_ACCESS",
+    "oversized_path_reason": "WINDOWS_PATH_LENGTH"
+  },
+  "windows_test_identity": {
+    "tested_gui_image": "pythonw.exe",
+    "medium_integrity": true,
+    "integrity_sid": "S-1-16-8192",
+    "administrators_group_enabled": false,
+    "token_elevation_flag": 1,
+    "account": "Existing Administrator with Windows Basic User restrictions",
+    "genuine_standard_user": "UNVERIFIED"
+  },
+  "legacy_generation_tests": {
+    "sword": {
+      "legacy_generation": "3fed1d5128ec4376af548416be647434",
+      "unmodified_configuration_sha256": "26df8bed9d48aed5b9d99d249bec3807006a1938c16c2fdac41dcb4ddd2f256f",
+      "fixture": "sample.osis",
+      "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a"
+    },
+    "bibleome": {
+      "legacy_generation": "b4344bb1f684431f87361eae6707fd97",
+      "unmodified_configuration_sha256": "62b7669a5b462f55857a7ccce8826cd07b47a47614c708f8b3db617c20ee5afb",
+      "fixture": "sample.usfm",
+      "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24"
+    }
+  },
+  "registry_total": 30,
+  "verified_distinct": 24,
+  "owned_installations": 18,
+  "other_verified": 6,
+  "instruments": [
+    {
+      "id": "docling",
+      "name": "Docling",
+      "status": "READY",
+      "error": null,
+      "version": "2.159.0",
+      "owned": true,
+      "test": {
+        "fixture": "sample.html",
+        "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+        "result_sha256": "a511ebdca4cbfc78ab3c5a9167e8473d58500ebc03548bd0ac3f5e3283544e03",
+        "runtime_version": null,
+        "seconds": 20.968
+      },
+      "disk": 1140771375,
+      "button": "Install Selected",
+      "download_bytes": 295280322
+    },
+    {
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "status": "READY",
+      "error": null,
+      "version": "17.15.1",
+      "owned": true,
+      "test": {
+        "fixture": "scan.pdf",
+        "input_sha256": "7ae89a81b4279a97449e0b473d5dbaf79846ac3f76700b298a48bee08ff1a363",
+        "result_sha256": "f984862ff0e2dafd50131875e5017e5516e94375c4d08ce39a971159810ccc41",
+        "runtime_version": null,
+        "seconds": 4.469
+      },
+      "disk": 119989716,
+      "button": "Install Selected",
+      "download_bytes": 22202943
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract OCR",
+      "status": "READY",
+      "error": null,
+      "version": "2.13.0",
+      "owned": true,
+      "test": {
+        "fixture": "sample.png",
+        "input_sha256": "67525c5fbac808b05b106466e6a6662a7ff18a30d7b4ef8969bc3d51809cecb8",
+        "result_sha256": "d0210c7ed0c608892cf42b355cff3a4900319371cc50a94543a5926be2fc3e25",
+        "runtime_version": "tesseract 5.5.4",
+        "seconds": 2.203
+      },
+      "disk": 74679545,
+      "button": "Install Selected",
+      "download_bytes": 23168383
+    },
+    {
+      "id": "paddleocr",
+      "name": "PaddleOCR",
+      "status": "READY",
+      "error": null,
+      "version": "3.8.0",
+      "owned": true,
+      "test": {
+        "fixture": "sample.png",
+        "input_sha256": "67525c5fbac808b05b106466e6a6662a7ff18a30d7b4ef8969bc3d51809cecb8",
+        "result_sha256": "c8725658aaf6583d6dc190c11a7cb6ab343b4267cc9716caaa9c6e4a0bf95912",
+        "runtime_version": null,
+        "seconds": 18.484
+      },
+      "disk": 753000617,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "pymupdf",
+      "name": "PyMuPDF",
+      "status": "READY",
+      "error": null,
+      "version": "1.28.2",
+      "owned": false,
+      "test": {
+        "fixture": "sample.pdf",
+        "input_sha256": "18e3e9f1347133848c6fa99636726fdfd3b92a6faed9ebecd7691ced1b546633",
+        "result_sha256": "43fa3a1212050de395a565c3ca8ddc6093b2aa0ee682f7770080ff8039bbd1cd",
+        "runtime_version": null,
+        "seconds": 2.141
+      },
+      "disk": null,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre",
+      "status": "READY",
+      "error": null,
+      "version": "9.20.0",
+      "owned": true,
+      "test": {
+        "fixture": "sample.epub",
+        "input_sha256": "87de15a8c3060324baaeb980408e41c34943e20fd3812c3efd91f292c0b4cd71",
+        "result_sha256": "75bd7f9db0ceeceaa2daf6a228e5f4b6fe6e22bd4a71ae1e3842a133023359c3",
+        "runtime_version": null,
+        "seconds": 3.062
+      },
+      "disk": 984256275,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "status": "READY",
+      "error": null,
+      "version": "3.8",
+      "owned": true,
+      "test": {
+        "fixture": "sample.html",
+        "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+        "result_sha256": "3c7eb34402a6dba1caef18de1d07720f2f11b63fb47eb7df436d7a387b1b48ef",
+        "runtime_version": null,
+        "seconds": 2.859
+      },
+      "disk": 228426724,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "status": "READY",
+      "error": null,
+      "version": "0.1.10",
+      "owned": true,
+      "test": {
+        "fixture": "sample.html",
+        "input_sha256": "b8871e55e625277d64ea90193f92055c050804db49ab14f9c0b070e2250b6919",
+        "result_sha256": "9efcb4c66d17772e204a921895d43dd329467a8b6c1eb7ef66f9ed4c76717075",
+        "runtime_version": null,
+        "seconds": 3.266
+      },
+      "disk": 192548797,
+      "button": "Install Selected",
+      "download_bytes": 13494246
+    },
+    {
+      "id": "biblecompiler",
+      "name": "BibleCompiler",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "The upstream repository has no executable compiler."
+    },
+    {
+      "id": "u2o",
+      "name": "u2o",
+      "status": "READY",
+      "error": null,
+      "version": "0.7 (dde28bc)",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "c80e04676f9b7ca2f575faf0d44b73ac7b8fa19e68e01c31dc4247bf34b5978a",
+        "runtime_version": null,
+        "seconds": 1.547
+      },
+      "disk": 152461,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "bmc",
+      "name": "BibleMultiConverter",
+      "status": "READY",
+      "error": null,
+      "version": "0.0.9",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "e3357dc4c95c6b84bc1086ff4d99bbeae80a287549e0596097800bce7a26b2df",
+        "runtime_version": null,
+        "seconds": 1.328
+      },
+      "disk": 9662393,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "haiola",
+      "name": "Haiola",
+      "status": "READY",
+      "error": null,
+      "version": "SHA-256 aed2fa028472",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "396037f53c32268b95cdbe2bcbbbaaaf0a0bbf3395005ed7a6fe4359f583577f",
+        "runtime_version": null,
+        "seconds": 0.906
+      },
+      "disk": 47336728,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "usfmtools",
+      "name": "USFM-Tools",
+      "status": "READY",
+      "error": null,
+      "version": "91df2d6f75c2",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "cd9e4cfce092f1e3abfc88800a324006d07e626460179bddc0dddfc777cf071e",
+        "runtime_version": null,
+        "seconds": 0.407
+      },
+      "disk": 443643,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "bibleome",
+      "name": "Bibleome",
+      "status": "READY",
+      "error": null,
+      "version": "0.4.3",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "77aa4757d3e238a9cd2095fb23ca920d83d868eadac42e707774b058984d6a24",
+        "runtime_version": null,
+        "seconds": 0.407
+      },
+      "disk": 25023034,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "sword",
+      "name": "CrossWire SWORD",
+      "status": "READY",
+      "error": null,
+      "version": "1.7.0-1",
+      "owned": true,
+      "test": {
+        "fixture": "sample.osis",
+        "input_sha256": "74f32cd80c2c441b3382e6dcdb2d5547a3e10eb251f1dae9cbb99cd22bad3928",
+        "result_sha256": "65751955d2ed9f16c0f83e802c466b6d0cf5790fc025a6475a4492618458db7a",
+        "runtime_version": null,
+        "seconds": 1.422
+      },
+      "disk": 28260864,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite + FTS5",
+      "status": "READY",
+      "error": null,
+      "version": "3.53.1",
+      "owned": false,
+      "test": {
+        "fixture": "sample.sqlite",
+        "input_sha256": "7fa496ab7a9aac4b927e9da41fb112c9d182257b88408213b6a5746303a45b2d",
+        "result_sha256": "375b6f08135ff845af4bc053c9950f7d7c4501a53b391fbe00f9616680762aca",
+        "runtime_version": "3.53.1",
+        "seconds": 0.343
+      },
+      "disk": null,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "paperless",
+      "name": "Paperless-ngx",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "Requires an authorized local Paperless server, document ID and API token."
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "status": "READY",
+      "error": null,
+      "version": "pg_restore (PostgreSQL) 18.6",
+      "owned": false,
+      "test": {
+        "fixture": "engwebp.dump",
+        "input_sha256": "b8b4cc578df762f16f0ca59a2bc552de37c8f8497d12fb85148afe615816b412",
+        "result_sha256": "a5d3012a89fb87e65d6c485bf8fa2649426d1d9a289a000e50697d420f793b21",
+        "runtime_version": null,
+        "seconds": 0.5
+      },
+      "disk": null,
+      "button": "Verify Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "piper",
+      "name": "Piper Neural TTS",
+      "status": "READY",
+      "error": null,
+      "version": "1.9.1",
+      "owned": true,
+      "test": {
+        "fixture": "sample.txt",
+        "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+        "result_sha256": "9989a03b4a6ce83c76a2158dc1b8ad7a761182f464639918d566ba2dc066952f",
+        "runtime_version": null,
+        "seconds": 3.562
+      },
+      "disk": 220591207,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "easyocr",
+      "name": "EasyOCR",
+      "status": "READY",
+      "error": null,
+      "version": "1.7.2",
+      "owned": true,
+      "test": {
+        "fixture": "sample.png",
+        "input_sha256": "67525c5fbac808b05b106466e6a6662a7ff18a30d7b4ef8969bc3d51809cecb8",
+        "result_sha256": "ff9e837722c77404624e9cff5dffc83719e47d711667828e99c59fa571d501b9",
+        "runtime_version": null,
+        "seconds": 21.188
+      },
+      "disk": 986828448,
+      "button": "Install Selected",
+      "download_bytes": 15713564
+    },
+    {
+      "id": "ebible",
+      "name": "BibleNLP/eBible",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "Use the edition acquisition desk to select a text and review its individual permissions."
+    },
+    {
+      "id": "bibleorgsys",
+      "name": "BibleOrgSys",
+      "status": "READY",
+      "error": null,
+      "version": "0.0.20",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "7626b928218886d4b4a0aa3d33f531cd38a383ccb6805ea1ddb3143e74fd5446",
+        "runtime_version": null,
+        "seconds": 1.219
+      },
+      "disk": 25928688,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "usfmgrammar",
+      "name": "usfm-grammar",
+      "status": "READY",
+      "error": null,
+      "version": "3.2.3",
+      "owned": false,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "e147c65f90fa58611e72638d95d9f79b71cacb418437bd5954c1bb453c5bab16",
+        "runtime_version": null,
+        "seconds": 1.438
+      },
+      "disk": null,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "usfm3",
+      "name": "usfm3",
+      "status": "READY",
+      "error": null,
+      "version": "0.3.2",
+      "owned": true,
+      "test": {
+        "fixture": "sample.usfm",
+        "input_sha256": "f6ae25708213a14993a4444b813e625cd2e1a63e64b6b6169a6ce500042dd591",
+        "result_sha256": "b5a6b678c3cec012aca5c3e1128237e7026c7417397fca68585f80103420872f",
+        "runtime_version": null,
+        "seconds": 0.438
+      },
+      "disk": 51657953,
+      "button": "Install Selected",
+      "download_bytes": 205540
+    },
+    {
+      "id": "umi",
+      "name": "Umi-OCR",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "The registry has no conversion worker for Umi-OCR's desktop/HTTP interface."
+    },
+    {
+      "id": "sqlserver",
+      "name": "Microsoft SQL Server 2022",
+      "status": "READY",
+      "error": null,
+      "version": "16.0.1230.4",
+      "owned": false,
+      "test": {
+        "fixture": "engwebp.bak",
+        "input_sha256": "80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc",
+        "result_sha256": "253a8f7d70f8b5eb0fab347a1cc36f7c8048f0c4d4a17dace0077d4e38c12cf7",
+        "runtime_version": null,
+        "seconds": 0.625
+      },
+      "disk": null,
+      "button": "Verify Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "qwen",
+      "name": "Local Qwen models",
+      "status": "READY",
+      "error": null,
+      "version": "Qwen3-4B-Q4_K_M.gguf",
+      "owned": false,
+      "test": {
+        "fixture": "sample.txt",
+        "input_sha256": "5d73059db45845a2c2c44e37bafcb1bd45207cd9e22cbacd6fed47f5f11cba46",
+        "result_sha256": "c5d9f50aa59e64aa0dc2e21e89e5cf19f37e0cce7379362bcdbda9abe74b484b",
+        "runtime_version": null,
+        "seconds": 8.125
+      },
+      "disk": null,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX Runtime",
+      "status": "READY",
+      "error": null,
+      "version": "1.32.0",
+      "owned": true,
+      "test": {
+        "fixture": "identity.onnx",
+        "input_sha256": "0a15410dae216fee083e1f6acd0821e06f0f3ca31cd4a32bb8b92a68ba1e696f",
+        "result_sha256": "cad23e7e03d856c72507dd6802534bdf5f6e9ec195930b0cff12177d1fbe569d",
+        "runtime_version": "1.32.0",
+        "seconds": 1.672
+      },
+      "disk": 107211138,
+      "button": "Install Selected",
+      "download_bytes": 0
+    },
+    {
+      "id": "cuda",
+      "name": "CUDA infrastructure",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "GPU driver and toolkit provisioning changes system software."
+    },
+    {
+      "id": "reader",
+      "name": "Free Bible Reader",
+      "status": "EXTERNAL REQUIREMENT",
+      "reason": "Free Bible Reader is deployed separately. Use the existing Android import contract."
+    }
+  ],
+  "ocr": {
+    "direct_load_failures": [
+      {
+        "filename": "leptonica-1.87.0-b3175453698a8126c7d1916fbde69ada.dll",
+        "utf16_units": 253,
+        "loader_error": 206
+      },
+      {
+        "filename": "tesseract55-a353c6df28c139558755a8cce82db953.dll",
+        "utf16_units": 248,
+        "loader_error": 206
+      },
+      {
+        "filename": "tesserocr.cp312-win_amd64.pyd",
+        "utf16_units": 224,
+        "loader_error": 206
+      }
+    ],
+    "long_path_units": 253,
+    "short_path_units": 222,
+    "storage_root_units": 110,
+    "binding": "2.13.0",
+    "fixture": {
+      "fixture": "sample.png",
+      "input_sha256": "67525c5fbac808b05b106466e6a6662a7ff18a30d7b4ef8969bc3d51809cecb8",
+      "result_sha256": "d0210c7ed0c608892cf42b355cff3a4900319371cc50a94543a5926be2fc3e25",
+      "runtime_version": "tesseract 5.5.4",
+      "seconds": 1.625
+    },
+    "reference": "Laboratory sample\nȘtiință și înțeles. Grüße aus Köln.",
+    "recognized": "Laboratory sample\nStiinta si inteles. Gruf&e aus KGln.",
+    "character_edits": 10
+  },
+  "linux": {
+    "guest": "Debian 13 amd64 under QEMU",
+    "status": "passed",
+    "log_sha256": "bc75267ab773811f7e6450bff0f863a109cad68051d75a93a6cbb08fbdab60fe",
+    "checks": [
+      "Clean dpkg installation",
+      "Separate archive installation",
+      "Non-root USFM parser and SQLite FTS5 verification",
+      "Multilingual conversion and search"
+    ]
+  },
+  "limitations": [
+    "Genuine Windows standard-user sign-in was unavailable. No account was created. Medium-integrity Basic User testing used the existing Administrator identity with its Administrators group disabled; Windows still reported TokenElevation=1.",
+    "Windows binaries are unsigned. English OCR language data lost some Romanian and German characters in the test scan.",
+    "Folder and install confirmation responses were driven by the acceptance harness. Native first-launch dialogs were independently exercised using the Windows launcher.",
+    "Windows file and DLL path limits here are conservative application budgets. Package versions and native loaders can introduce other constraints.",
+    "The existing companion Android binary was carried forward. This Windows hotfix does not include new Android device testing."
+  ],
+  "artifacts": [
+    {
+      "file": "BUILD-REPORT.md",
+      "bytes": 6130,
+      "sha256": "959d9048bfc23e5fb1c8a29c742d520e6f2ea78e3ea3277b0a5a5be42de88b9c"
+    },
+    {
+      "file": "Free-Bible-Reader-0.4.2-rc.1-android-speech-sources.zip",
+      "bytes": 46573549,
+      "sha256": "d79a5f1f9a939b8806ecd0efb73669f23e4d81fa27159ed66d773960e5b09f69"
+    },
+    {
+      "file": "Free-Bible-Reader-UBSL-Companion-0.1.0-Android.apk",
+      "bytes": 196308509,
+      "sha256": "0cb4f0069ed1d1aad297075f048d07f573651824f2bbf16bc873e2cff5e23020"
+    },
+    {
+      "file": "SOFTWARE-BILL-OF-MATERIALS.json",
+      "bytes": 14761,
+      "sha256": "8a08e8571546ceb2d12911dcc225d96b907988d04ff101fd6bf87f0f3b91a76e"
+    },
+    {
+      "file": "tree_sitter_usfm3-3.2.3.tar.gz",
+      "bytes": 565418,
+      "sha256": "2e9652a8fb73c0028698d98847447717063b4abc6ae244959172cbd2b7060c20"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Third-Party-Sources.zip",
+      "bytes": 71382764,
+      "sha256": "fe3464965b163ac8cf44258ecf0095c144646978033bcd992f8b599a2de8e496"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Documentation.zip",
+      "bytes": 18007953,
+      "sha256": "caf49a9a22c8ad3d37922c43c3f7447445b71964b7bad8bfc4fba10ca5542318"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Instrument-Manifests.zip",
+      "bytes": 4360144,
+      "sha256": "4e852f047828eb46ad4317119317346738e1d17c30e42ed478798292004df923"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Linux.tar.gz",
+      "bytes": 276832,
+      "sha256": "dd5679d52c4214f7824574d8d01b81679e8bab90cad5fb85f4538d4c8aa568cd"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Portable.zip",
+      "bytes": 68558833,
+      "sha256": "20fd88ce8ebb3f8ca23c3bdcfa9f3cd382a1e73c7aae06b4f0d94d22695d2bf8"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Source.zip",
+      "bytes": 18225501,
+      "sha256": "5596a51196b03804f94c93230396bc221ea2c18fb2d9aa5c55969b4a6cfebbfd"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Windows-x64.exe",
+      "bytes": 50109883,
+      "sha256": "72c8bf4352c43757f23785e4d95b000997ea4d0e93956cbb28f587ca48277c34"
+    },
+    {
+      "file": "universal-book-to-sql-lab_0.2.1_amd64.deb",
+      "bytes": 277516,
+      "sha256": "daeae61e7b6ed48be7c350d0358e4cb08940fcbb97c27582d8af172cbf09f592"
+    },
+    {
+      "file": "universal_book_to_sql_lab-0.2.1-py3-none-any.whl",
+      "bytes": 134144,
+      "sha256": "20739a43d6c50b0dc77e32510f734554a9d776fc32ebd4a314f7da3b4cc61966"
+    },
+    {
+      "file": "universal_book_to_sql_lab-0.2.1.tar.gz",
+      "bytes": 425245,
+      "sha256": "186be98f793276492df9141f6ce380a2092fa0f6dc94a6c4c83a7e0931ffcbda"
+    },
+    {
+      "file": "World-English-Bible-engwebp-PostgreSQL.dump",
+      "bytes": 3584082,
+      "sha256": "bdbcbf2a0bd4707c1146556da8f280736be63d94f23585b0d07208ae097d9b93"
+    },
+    {
+      "file": "World-English-Bible-engwebp.zip",
+      "bytes": 43220729,
+      "sha256": "0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454"
+    },
+    {
+      "file": "UNIVERSAL-BOOK-TO-SQL-LAB-0.2.1-Complete.zip",
+      "bytes": 522048002,
+      "sha256": "8fee7d98b2eeb9caf7458055bc56fbdddb3f679ab3be17864fbc8bcb7d5fda7e"
+    },
+    {
+      "file": "RELEASE-MANIFEST.json",
+      "bytes": 3794,
+      "sha256": "2209d6cf46191ebeec30c7e1221da87abdad38a8f7724fa3c63af86e6cce36a3"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 2076,
+      "sha256": "9f10cf449063be4b546cc1a9c4e0ffbd1b414577e353f319115ef94d074350e4"
+    }
+  ],
+  "independent_archive_verification": {
+    "source_commit": "0557a1c3a272096ce51254d4e9dd864c651edd2e",
+    "sha256_checked": 19,
+    "complete_nested_payloads": 17,
+    "ownership_manifests": 18,
+    "manuals": "passed"
+  },
+  "private_local_diagnostics": "artifacts/UBSL-004-LOCAL-DIAGNOSTICS.json"
+}
