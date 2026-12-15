@@ -2,4 +2,6 @@
 
 ## 0.1.0
 
+First public experimental release. Windows self-extractor and portable runtime, Linux installation archive, Python distributions, the upstream Android reader and the annotated public-domain example are available from GitHub Releases. The release acceptance covers both SQL script restores, emulator import, offline search, narration and fresh desktop installations. [Build report](BUILD-REPORT.md)
+
 Added a local Python/Tk document laboratory, versioned SQLite model, publisher archive acquisition, source snapshots, review ledger, rich USFM and publisher VPL integration, independent instrument comparisons, word-level OCR evidence and SQL exports. Added actual Free Bible Reader host and Android import checks, native server restore experiments, a multilingual workbench and local distribution builds. [Mission receipt](reports/UBSL-001-FINAL.md)

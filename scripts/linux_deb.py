@@ -1,0 +1,48 @@
+"""Build the architecture-independent Debian installer for the included Python wheel."""
+import pathlib
+import tempfile
+import subprocess
+import sys
+import shutil
+
+def build(wheel,out):
+    with tempfile.TemporaryDirectory() as name:
+        root=pathlib.Path(name)
+        control=root/"DEBIAN";control.mkdir()
+        (control/"control").write_text("""Package: universal-book-to-sql-lab
+Version: 0.1.0
+Section: text
+Priority: optional
+Architecture: all
+Maintainer: Universal Book to SQL Lab contributors <noreply@github.com>
+Depends: python3 (>= 3.10), python3-venv, python3-tk
+Description: Book conversion and database verification laboratory
+ Includes the application wheel and a per-user isolated installation command.
+""")
+        share=root/"usr/share/universal-book-to-sql-lab";share.mkdir(parents=True)
+        shutil.copyfile(wheel,share/wheel.name)
+        docs=root/"usr/share/doc/universal-book-to-sql-lab";docs.mkdir(parents=True)
+        shutil.copyfile("LICENSE",docs/"copyright")
+        bin=root/"usr/bin";bin.mkdir(parents=True)
+        launch=bin/"ubsl-lab"
+        launch.write_text("""#!/bin/sh
+set -eu
+envdir="${XDG_DATA_HOME:-$HOME/.local/share}/universal-book-to-sql-lab/venv"
+if [ "${1:-}" = setup ]; then
+    python3 -m venv "$envdir"
+    for wheel in /usr/share/universal-book-to-sql-lab/*.whl; do
+        "$envdir/bin/python" -m pip install "$wheel[usfm,sword]"
+    done
+    exit 0
+fi
+if [ ! -x "$envdir/bin/booklab" ]; then
+    echo 'Run ubsl-lab setup to install the application into your user environment.' >&2
+    exit 1
+fi
+if [ "$#" -eq 0 ]; then set -- gui; fi
+exec "$envdir/bin/booklab" "$@"
+""")
+        launch.chmod(0o755)
+        subprocess.run(["dpkg-deb","--root-owner-group","--build",root,out],check=True)
+if __name__=="__main__":
+    build(pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]))

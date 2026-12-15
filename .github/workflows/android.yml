@@ -1,0 +1,32 @@
+name: Android companion and platform harness
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tests/android/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile the lab's Android platform integration harness
+        run: |
+          set -eu
+          platform=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)
+          buildtools=$(find "$ANDROID_HOME/build-tools" -type f -name d8 | sort -V | tail -1 | xargs dirname)
+          mkdir -p classes
+          javac --release 11 -classpath "$platform" -d classes tests/android/BookLabOffline.java
+          "$buildtools/d8" --min-api 26 --lib "$platform" --output lab-platform-harness.jar classes/*.class
+          curl -fsSL --retry 3 https://github.com/chatgptopenaiagi/Free-Bible-Reader/releases/download/v0.4.2-rc.1/Free-Bible-Reader-0.4.2-rc.1-android-complete.apk -o reader.apk
+          echo '0cb4f0069ed1d1aad297075f048d07f573651824f2bbf16bc873e2cff5e23020  reader.apk' | sha256sum --check
+          "$buildtools/apksigner" verify --verbose reader.apk
+          "$buildtools/aapt" dump badging reader.apk | grep "native-code:.*arm64-v8a.*x86_64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-lab-harness
+          path: lab-platform-harness.jar

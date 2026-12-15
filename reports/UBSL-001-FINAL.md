@@ -1,5 +1,7 @@
 # UBSL-001 engineering receipt
 
+The following records describe the UBSL-001 local builds. For the public binaries, redistribution terms and final platform checks, see the [v0.1.0 build report](../BUILD-REPORT.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
 **PARTIAL SUCCESS**. The full public-domain World English Bible was converted, independently compared, packaged and imported into the actual rights-cleared reader. The Windows application, CLI and Python distributions ran from clean locations. The four blocked acceptance groups below are tracked independently from automated test results.
 
 Repository `UNIVERSAL-BOOK-TO-SQL-LAB`, branch `main`, local checkpoint `2bf766af5bce33ab27b1497c1c7f9915512f5e43`. The worktree contains additional source and engineering records created after that commit. The machine-readable receipt lists the complete source inventory and checkpoint-relative changes. No GitHub publication was performed.
@@ -33,17 +35,17 @@ The preserved archive also includes front matter and a glossary. Four nonverse n
 
 | Local artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [World-English-Bible-engwebp.zip](../artifacts/World-English-Bible-engwebp.zip) | 43,220,729 | `0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454` |
-| [bible.sqlite](../artifacts/World-English-Bible-engwebp/bible.sqlite) | 8,298,496 | `727529599b04450576fa990bac99808d92ed8d060c480b62192bdbbaf32c5c4f` |
-| [universal.sqlite](../artifacts/World-English-Bible-engwebp/universal.sqlite) | 25,292,800 | `1d8a04638541e301b057081063e0346197a6fb7c8a970eea457c33ead0422ab0` |
-| [UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Portable.zip](../artifacts/software/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Portable.zip) | 68,470,715 | `068b29e9a359c43fdb3648dd66298aee87dccbc6b88cdfbf5ba3047890af857d` |
-| [UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Windows-x64.exe](../artifacts/software/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Windows-x64.exe) | 50,064,794 | `835f8b1f21e794c3f3ca053ee286332c4d12f2e92fe64d9e150263120811f1bc` |
-| [universal_book_to_sql_lab-0.1.0-py3-none-any.whl](../artifacts/software/universal_book_to_sql_lab-0.1.0-py3-none-any.whl) | 98,016 | `bcea485486e97039693701311270a9d65ce5cf790fc566af5b1fcf2001455b9e` |
-| [universal_book_to_sql_lab-0.1.0.tar.gz](../artifacts/software/universal_book_to_sql_lab-0.1.0.tar.gz) | 244,615 | `06c8853e39a0060929354c255cced9ac5173118d909f86480df64c944f239085` |
-| [Free-Bible-Reader-0.4.2-rc.1-Complete-UBSL-Test.apk](../artifacts/android-test/Free-Bible-Reader-0.4.2-rc.1-Complete-UBSL-Test.apk) | 196,308,509 | `b7dbdd9f06513c752c80a35a35bce23fbd0ee4571d2cf345072428ce61a19013` |
-| [UBSL-Reader-Acceptance.apk](../artifacts/android-test/UBSL-Reader-Acceptance.apk) | 3,522,296 | `9ee2581bc88c4fbf440d7a5502395e087bbc419d4346c56b0069797e55da1d47` |
-| [book.postgresql.dump](../artifacts/engwebp-postgresql/book.postgresql.dump) | 3,583,676 | `76f110d9875fe7716366c93eacb7160064648b1d15d4cb8db8a233a0ac0241ea` |
-| [engwebp.bak](../dist/engwebp.bak) | 22,111,744 | `80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc` |
+| `World-English-Bible-engwebp.zip` | 43,220,729 | `0e1eb8949a0218e328ef8c9a641ffea86f8cd3d0f197ee9cdc8e685b23583454` |
+| `bible.sqlite` | 8,298,496 | `727529599b04450576fa990bac99808d92ed8d060c480b62192bdbbaf32c5c4f` |
+| `universal.sqlite` | 25,292,800 | `1d8a04638541e301b057081063e0346197a6fb7c8a970eea457c33ead0422ab0` |
+| `UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Portable.zip` | 68,470,715 | `068b29e9a359c43fdb3648dd66298aee87dccbc6b88cdfbf5ba3047890af857d` |
+| `UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Windows-x64.exe` | 50,064,794 | `835f8b1f21e794c3f3ca053ee286332c4d12f2e92fe64d9e150263120811f1bc` |
+| `universal_book_to_sql_lab-0.1.0-py3-none-any.whl` | 98,016 | `bcea485486e97039693701311270a9d65ce5cf790fc566af5b1fcf2001455b9e` |
+| `universal_book_to_sql_lab-0.1.0.tar.gz` | 244,615 | `06c8853e39a0060929354c255cced9ac5173118d909f86480df64c944f239085` |
+| `Free-Bible-Reader-0.4.2-rc.1-Complete-UBSL-Test.apk` | 196,308,509 | `b7dbdd9f06513c752c80a35a35bce23fbd0ee4571d2cf345072428ce61a19013` |
+| `UBSL-Reader-Acceptance.apk` | 3,522,296 | `9ee2581bc88c4fbf440d7a5502395e087bbc419d4346c56b0069797e55da1d47` |
+| `book.postgresql.dump` | 3,583,676 | `76f110d9875fe7716366c93eacb7160064648b1d15d4cb8db8a233a0ac0241ea` |
+| `engwebp.bak` | 22,111,744 | `80f37443f328e84ab87b2600438705466b008bb9cbfb181baf13db286bf997dc` |
 
 The accompanying JSON includes every edition file, sizes, digests, database versions, dependency records, task id, file inventory and remaining acceptance conditions. The executable and portable ZIP are unsigned local validation artifacts. [Full receipt](UBSL-001-FINAL.json) · [Installation](../docs/INSTALLATION.md) · [License review](../docs/DEPENDENCY_LICENSES.md)
 

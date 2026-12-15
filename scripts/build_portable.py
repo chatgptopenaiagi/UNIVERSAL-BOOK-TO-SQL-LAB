@@ -52,11 +52,13 @@ def assemble(dest,launcher):
     registry.mkdir(parents=True)
     for name in ("catalog.json","upstream.json","computational-instruments.json","capabilities.json"):
         shutil.copyfile(ROOT/"registry"/name,registry/name)
-    for item in ("LICENSE","README.md"):
+    for item in ("LICENSE","README.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md","SOFTWARE-BILL-OF-MATERIALS.json"):
         if (ROOT/item).is_file():shutil.copyfile(ROOT/item,dest/item)
+    if (ROOT/"licenses").is_dir():
+        shutil.copytree(ROOT/"licenses",dest/"licenses")
     shutil.copyfile(launcher,dest/"Universal Book to SQL Lab.exe")
     (dest/"booklab.cmd").write_text('@echo off\r\n"%~dp0runtime\\python.exe" -I -m booklab %*\r\n',encoding="ascii",newline="")
-    (dest/"COMPONENTS.txt").write_text("Local validation build. Preserve runtime and package notices before any distribution.\n"
+    (dest/"COMPONENTS.txt").write_text("Windows distribution. See THIRD_PARTY_NOTICES.md, licenses and the matching release sources.\n"
         +"Python "+sys.version.split()[0]+"\n"+"\n".join(sorted(f"{n} {p.version}" for n,p in files.items()))+"\n",encoding="utf-8")
     inventory=dest/"checksums.sha256"
     with inventory.open("x",encoding="utf-8") as out:

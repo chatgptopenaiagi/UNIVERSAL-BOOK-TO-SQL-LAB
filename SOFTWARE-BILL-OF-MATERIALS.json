@@ -1,0 +1,472 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "UNIVERSAL-BOOK-TO-SQL-LAB",
+      "version": "0.1.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "26.1.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "langid",
+      "version": "1.1.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/ea/4c/0fb7d900d3b0b9c8703be316fbddffecdab23c64e1b46c7a83561d78bd43/langid-1.1.6.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "044bcae1912dab85c33d8e98f2811b8f4ff1213e5e9a9e9510137b84da2cb293"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.1.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pymupdf",
+      "version": "1.28.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/a3/fb/b6761fa2d5266f2cdb24c3b91f4023070ab7848381417678e7a289a1d52a/pymupdf-1.28.2.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5e0be7908a715aa20333caddd73f1d6f01e4cd0c26e869fa2dd0b7f344da2249"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pysword",
+      "version": "0.2.8",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/3c/d9/4fdf24472c91c63703281e3bb3868f59caf49ca11d606c95742652db7e7e/pysword-0.2.8.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6302f350c22f39090e2556729551fac57a4c25ceb268f90cd7fd0584b9cca4f0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rapidfuzz",
+      "version": "3.14.7",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/9a/60/4556b7bbb1481b7dd6e74c5d6cade032a50eb9f85e755f006d7d9ab474f0/rapidfuzz-3.14.7.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "referencing",
+      "version": "0.37.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "reportlab",
+      "version": "4.5.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/4d/3f/b3861b7e40c9d66f4a04e018958d681d16b948bfd1963c962d43a8c23f66/reportlab-4.5.1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9fdf68f4de9171ec66acb4a5feed8f8ca2af43479e707a6fbb0daa75d88e5494"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tree-sitter",
+      "version": "0.27.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/6f/ed/07c594be37b6fd8d4b43b1deb7acc03008a613bf0fa6e3e8576ebb5639fe/tree_sitter-0.27.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5ac47f29033af9c01b034f79f0234cde40d73a36976bce05256b3dbf05a2db4b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tree-sitter-usfm3",
+      "version": "3.2.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/df/92/6a27db3d924e4c941bffbe7765cd79c5cc9a3942fbdca668dc710e68d1ec/tree_sitter_usfm3-3.2.3.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2e9652a8fb73c0028698d98847447717063b4abc6ae244959172cbd2b7060c20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "usfm-grammar",
+      "version": "3.2.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/36/a9/87aab11a9408e3525f70d323fa6d3593027c163f0c6c204e196d41b77e1c/usfm_grammar-3.2.3.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a9489e9834eeffde434595c198262f52c4bad31d88597e51d2fb7783523cce9f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MuPDF",
+      "version": "1.28.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://mupdf.com/downloads/archive/mupdf-1.28.2-source.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "7-Zip SFX",
+      "version": "26.05",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.05/7z2605-src.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0b6080b8c3e7a579161d2d495224c0e51c467576cb4c7048b0ab485ef44cc22e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "CPython",
+      "version": "3.12.14",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SQLite",
+      "version": "3.53.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://sqlite.org/src/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Tcl/Tk",
+      "version": "8.6.12",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.tcl-lang.org/software/tcltk/"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "Free Bible Reader",
+      "version": "0.4.2-rc.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/chatgptopenaiagi/Free-Bible-Reader/releases/download/v0.4.2-rc.1/Free-Bible-Reader-0.4.2-rc.1-android-complete.apk",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0cb4f0069ed1d1aad297075f048d07f573651824f2bbf16bc873e2cff5e23020"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

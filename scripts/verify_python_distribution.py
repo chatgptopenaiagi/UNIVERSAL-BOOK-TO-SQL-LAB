@@ -17,7 +17,7 @@ def run(args,cwd,env):
 
 def main(directory,builder):
     wheel,=directory.glob("*.whl")
-    sdist,=directory.glob("*.tar.gz")
+    sdist,=directory.glob("universal_book_to_sql_lab-*.tar.gz")
     portable,=directory.glob("*-Portable.zip")
     with tempfile.TemporaryDirectory(dir=ROOT/".work") as tmp:
         base=Path(tmp).resolve()
@@ -60,4 +60,4 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument("--directory",type=Path,required=True);cli.add_argument("--builder",type=Path,required=True)
     opt=cli.parse_args();result=main(opt.directory.resolve(),opt.builder.resolve())
     (ROOT/"reports/python-runtime.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(result)
+    print(json.dumps(result,ensure_ascii=True))

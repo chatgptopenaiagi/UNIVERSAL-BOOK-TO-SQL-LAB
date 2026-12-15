@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
-  "zip_members_verified": 3980,
-  "sfx_members_verified": 3981,
+  "zip_members_verified": 4009,
+  "sfx_members_verified": 4010,
   "self_extractor_integrity": "7z t, actual extraction and full manifest passed",
   "symbols": "unsigned x64 binaries",
   "relocated_desktop": "Window titled Universal Book to SQL Lab opened and closed through WM_CLOSE",

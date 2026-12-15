@@ -1,0 +1,39 @@
+name: Public release checksum verification
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public release and verify every file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir published
+          cd published
+          gh release download v0.1.0 --repo "$GITHUB_REPOSITORY"
+          sha256sum --check SHA256SUMS.txt
+          sha256sum * > ../downloaded.sha256
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and exercise the exact published Linux archive
+        run: |
+          set -eu
+          tar xzf published/*Linux.tar.gz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/booklab-0.1.0/install.sh" "$RUNNER_TEMP/release-venv"
+          cd "$RUNNER_TEMP"
+          unzip -q "$GITHUB_WORKSPACE/published/World-English-Bible-engwebp.zip" -d edition
+          edition=$(dirname "$(find edition -name 'universal.sqlite' -print -quit)")
+          "$RUNNER_TEMP/release-venv/bin/booklab" verify "$edition"
+          "$RUNNER_TEMP/release-venv/bin/booklab" search "$edition" beginning > matches.json
+          python -c "import json; assert json.load(open('matches.json'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-release-digests
+          path: downloaded.sha256

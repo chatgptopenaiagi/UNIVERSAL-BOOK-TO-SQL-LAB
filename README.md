@@ -1,10 +1,39 @@
+![Universal Book to SQL Lab](docs/media/banner.svg)
+
 # UNIVERSAL-BOOK-TO-SQL-LAB
 
-Convert a book once and read it from SQLite, PostgreSQL, or SQL Server. The lab archives the original input byte for byte and creates separately identifiable reading text, search indexes, validation evidence and human-reviewed proposals.
+[![Test and build](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/actions/workflows/test.yml) [![GitHub release](https://img.shields.io/github/v/release/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB?include_prereleases)](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases) · **English** · [Română](docs/ro/README.md) · [Deutsch](docs/de/README.md)
 
-## Run the laboratory
+Turn a book into a searchable edition for a desktop, Android reader or database server. The same conversion engine preserves the source bytes, records how each reading unit was extracted and keeps proposed corrections in a human review ledger.
 
-The full UBSL-EXP-001 edition is in `artifacts/World-English-Bible-engwebp.zip`. Its reader projection preserves all 31,103 publisher verse records. Its universal database also records 1,232 footnotes, 340 cross-references and byte offsets into the archived USFM. Extract the complete Windows portable application under `artifacts/software` and open **Universal Book to SQL Lab.exe**. [English, Romanian and German quick start](docs/QUICKSTART.md) · [Engineering receipt](reports/UBSL-001-FINAL.md) · [Android acceptance](docs/ANDROID_INTEGRATION.md)
+## Download v0.1.0
+
+| Platform or material | Download | Getting started |
+| --- | --- | --- |
+| Windows x64 | [Self-extracting EXE](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Windows-x64.exe) · [Portable ZIP](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Portable.zip) | Extract to a writable folder and open **Universal Book to SQL Lab.exe**. Both builds are unsigned. |
+| Android companion | [Free Bible Reader APK](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/Free-Bible-Reader-UBSL-Companion-0.1.0-Android.apk) | Development-signed reader 0.4.2-rc.1 for Android 8+, ARM64 and x86_64. Import the edition’s `bible.sqlite`. |
+| Linux | [Linux distribution](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Linux.tar.gz) | Extract the archive and run `./install.sh`. The initial installation needs Python 3.12, venv and internet access. Install Tk to use the GUI. |
+| Debian / Ubuntu | [Debian package](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/universal-book-to-sql-lab_0.1.0_all.deb) | Install the package, run `ubsl-lab setup` once, then launch `ubsl-lab`. |
+| Python | [Wheel](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/universal_book_to_sql_lab-0.1.0-py3-none-any.whl) · [Source distribution](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/universal_book_to_sql_lab-0.1.0.tar.gz) | Install the wheel with pip. Add the `usfm,sword` extras for the Bible formats. |
+| World English Bible | [Complete example edition](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/World-English-Bible-engwebp.zip) · [Native PostgreSQL dump](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/World-English-Bible-engwebp-PostgreSQL.dump) | The edition includes the reader database, universal database, server scripts, original sources and verification report. |
+| Source and manuals | [Project source](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Source.zip) · [Documentation](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Documentation.zip) · [Third-party sources](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Third-Party-Sources.zip) | Includes build and extension instructions. |
+| Full distribution | [Complete ZIP](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/UNIVERSAL-BOOK-TO-SQL-LAB-0.1.0-Complete.zip) · [SHA-256 checksums](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.1.0/SHA256SUMS.txt) | Compare the SHA-256 of your download with the line bearing its filename. |
+
+**First reading session.** Extract the World English Bible edition, open **Bible library → Open edition folder**, then choose the folder containing `universal.sqlite`. Open **Database explorer** and search for *beginning*. The dashboard counts front matter and nonverse anchors in the universal database. The reader edition contains **66 biblical books, 1,189 chapters and 31,103 verse records**. [Quick start](docs/QUICKSTART.md)
+
+![Desktop dashboard displaying the World English Bible edition](docs/media/library.png)
+
+## Independent verification
+
+Eighteen of the 20 investigated instruments completed content-checked benchmarks. Seven Bible conversion paths found the same 25 references in Philemon. On a two-line Romanian and German scan, EasyOCR reproduced the reference, PaddleOCR differed by two characters, and Tesseract by four. These are measurements of those fixtures. The lab records disagreements, execution time and memory use so a reviewer can trace each result. [Measurements](docs/ENGINE_COMPARISON.md) · [Instrument inventory](DEPENDENCIES.md)
+
+![Computational Instruments tab in the Windows desktop application](docs/media/instruments.png)
+
+The workbench offers English, Romanian and German navigation. Piper and eSpeak provide local narration when the chosen engine and voice are installed. Voice licensing applies to each model. The companion APK completed offline import, search, restart and English native narration on an x86_64 emulator. A physical Vivo V50 Lite 5G remains untested. [Narration guide](docs/NARRATION.md) · [Android integration](docs/ANDROID_INTEGRATION.md)
+
+
+
+## Install from source
 
 Use Python 3.12 with SQLite FTS5. Install the two scripture extras to enable the USFM grammar and SWORD ZIP readers.
 
@@ -70,3 +99,9 @@ Corrections live in a separate review ledger. `booklab propose` records a pendin
 - [Verification fixtures and results](reports/instrument-fixtures.json)
 
 Run `python -m pytest -q` for the regression suite. Run `python -m booklab.benchmark tesseract` for an installed instrument. Local fixtures include Romanian and German diacritics. External program, model and text licenses apply separately from the lab's MIT license.
+
+## Development and roadmap
+
+Developers can extend the shared passage model with importers, exporters and independently measured adapters. Upcoming work includes physical ARM64 testing, larger multi-column OCR fixtures and a live Paperless-ngx round trip. BibleCompiler remains unavailable as a runnable upstream implementation. [Contribution guide](CONTRIBUTING.md) · [Extension guide](docs/PLUGIN_DEVELOPMENT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Licenses and attribution](THIRD_PARTY_NOTICES.md)
+
+<img src="docs/media/logo.svg" width="54" height="54" alt="Project logo">
