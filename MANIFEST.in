@@ -16,3 +16,8 @@ global-exclude *.pyc
 prune .work
 prune artifacts
 prune dist
+
+recursive-include miaumiau_ai *.py *.json
+recursive-include booklab/ai *.ttf LICENSE_DEJAVU
+recursive-include examples/ai *.py
+recursive-include docs *.md

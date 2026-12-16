@@ -1,5 +1,10 @@
 # Changes
 
+## 0.4.0 · Intelligent Document Research Edition
+
+Adds the optional Codex ACP research desk, isolated runtime installation, reusable engine contract, approved local workflows, fingerprinted citations and multilingual research reports. Classic mode and the sealed edition schema remain compatible. [Acceptance measurements](reports/AI-INTEGRATION-REPORT.md)
+
+
 ## 0.3.0
 
 [Complete 12-page edition benchmark](reports/DOCLING-GPU-MIXED.md)

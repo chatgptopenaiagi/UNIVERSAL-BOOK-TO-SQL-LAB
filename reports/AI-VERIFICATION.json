@@ -1,0 +1,145 @@
+{
+  "version": "0.4.0",
+  "baseline": "ad7eddbe7fb770c12d16d4f68449acfa0f9d6151",
+  "contract": 1,
+  "protocol": 1,
+  "agent": {
+    "name": "@agentclientprotocol/codex-acp",
+    "title": "Codex",
+    "version": "2.16.0"
+  },
+  "capabilities": {
+    "auth": {
+      "logout": {},
+      "status": {}
+    },
+    "providers": {},
+    "quota": {},
+    "loadSession": true,
+    "promptCapabilities": {
+      "embeddedContext": true,
+      "image": true
+    },
+    "sessionCapabilities": {
+      "resume": {},
+      "list": {},
+      "close": {},
+      "delete": {},
+      "fork": {},
+      "options": {},
+      "title": {},
+      "additionalDirectories": {},
+      "systemPrompt": {}
+    },
+    "mcpCapabilities": {
+      "acp": true,
+      "http": true,
+      "sse": false
+    },
+    "_meta": {
+      "authStatus": {}
+    }
+  },
+  "advertised_auth": [
+    "api-key",
+    "chat-gpt"
+  ],
+  "local_model": {
+    "protocol": 1,
+    "provider": "Codex ACP · local",
+    "model": "booklab-qwen[medium]",
+    "stop": "end_turn",
+    "contains_source_city": true,
+    "seconds": 12.344000000011874,
+    "usage": {
+      "totalTokens": 4518,
+      "inputTokens": 4497,
+      "cachedReadTokens": 1,
+      "cachedWriteTokens": 0,
+      "outputTokens": 20,
+      "thoughtTokens": 0
+    },
+    "model_proposed_and_executed": [
+      {
+        "tool": "database.count_records",
+        "data": {
+          "columns": [
+            "records"
+          ],
+          "rows": [
+            [
+              1
+            ]
+          ],
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "database": {
+    "books": 67,
+    "chapters": 1191,
+    "paragraphs": 31107,
+    "verses": 31103
+  },
+  "blank_paragraphs": 9,
+  "web_sqlite_sha256": "1d8a04638541e301b057081063e0346197a6fb7c8a970eea457c33ead0422ab0",
+  "postgresql": "PASS · private loopback cluster and fixed table/count queries",
+  "sqlserver": "PASS · integrated-auth fixed catalog query",
+  "benchmarks": [
+    {
+      "input": "sample.png",
+      "cpu": 4.202573749993462,
+      "gpu": 0.5522015000024112,
+      "speedup": 7.610580105224472,
+      "board_peak_mib": 2716,
+      "same_markdown": true
+    },
+    {
+      "input": "inventory.pdf",
+      "cpu": 5.233487550009158,
+      "gpu": 0.8318379000120331,
+      "speedup": 6.291475238064354,
+      "board_peak_mib": 2255,
+      "same_markdown": true
+    },
+    {
+      "input": "reading-page.png",
+      "cpu": 22.07294885000738,
+      "gpu": 4.977966549995472,
+      "speedup": 4.434129604592754,
+      "board_peak_mib": 2683,
+      "same_markdown": true
+    },
+    {
+      "input": "12-page cold edition",
+      "cpu": 52.33003870001994,
+      "gpu": 28.86865299998317,
+      "speedup": 1.8126941599959807,
+      "board_peak_mib": 2427,
+      "same_markdown": true
+    }
+  ],
+  "small_query_median_s": {
+    "classic": 0.0010444500076118857,
+    "assisted": 0.023100399994291365,
+    "agent": 0.02263130000210367
+  },
+  "startup": {
+    "classic": {
+      "median_process_launch_open_close_s": 1.2192498000222258,
+      "max_observed_rss_bytes": 57151488
+    },
+    "assisted": {
+      "median_process_launch_open_close_s": 1.2247162999992725,
+      "max_observed_rss_bytes": 58130432
+    },
+    "agent": {
+      "median_process_launch_open_close_s": 1.293372400017688,
+      "max_observed_rss_bytes": 58208256
+    }
+  },
+  "optional_engine_fixture": 62,
+  "classification_hosted_account": "UNTESTED",
+  "classification_physical_android": "UNTESTED"
+}

@@ -6,7 +6,7 @@
     "component": {
       "type": "application",
       "name": "UNIVERSAL-BOOK-TO-SQL-LAB",
-      "version": "0.3.0"
+      "version": "0.4.0"
     }
   },
   "components": [
@@ -555,6 +555,605 @@
         {
           "name": "ubsl:installation",
           "value": "Optional project-local Docling GPU environment"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "miaumiau-ai-engine",
+      "version": "0.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "DejaVuSans.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "DejaVu, Bitstream Vera and Arev font terms"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@agentclientprotocol/codex-acp",
+      "version": "2.16.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@agentclientprotocol/sdk",
+      "version": "2.15.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex",
+      "version": "0.177.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-darwin-arm64",
+      "version": "0.177.4-darwin-arm64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-darwin-x64",
+      "version": "0.177.4-darwin-x64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-linux-arm64",
+      "version": "0.177.4-linux-arm64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-linux-x64",
+      "version": "0.177.4-linux-x64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-win32-arm64",
+      "version": "0.177.4-win32-arm64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@openai/codex-win32-x64",
+      "version": "0.177.4-win32-x64",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bundle-name",
+      "version": "4.1.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "default-browser",
+      "version": "5.5.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "default-browser-id",
+      "version": "5.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "define-lazy-prop",
+      "version": "3.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "diff",
+      "version": "9.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-docker",
+      "version": "3.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-in-ssh",
+      "version": "1.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-inside-container",
+      "version": "1.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-wsl",
+      "version": "3.1.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "isexe",
+      "version": "2.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "open",
+      "version": "11.0.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-key",
+      "version": "3.1.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "powershell-utils",
+      "version": "0.2.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "run-applescript",
+      "version": "7.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vscode-jsonrpc",
+      "version": "9.0.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "which",
+      "version": "2.0.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wsl-utils",
+      "version": "1.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "ubsl:distribution",
+          "value": "user-installed from official npm lock"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
         }
       ]
     }

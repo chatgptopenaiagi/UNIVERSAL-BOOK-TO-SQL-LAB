@@ -15,14 +15,22 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -c requirements/release-0.1.0.txt build ".[test,usfm,sword]"
       - run: python -m pytest -q
+      - run: python -m booklab ai tools --json
+      - run: python examples/ai/minimal.py
+      - name: Verify the locked ACP adapter without an account
+        env:
+          BOOKLAB_HOME: ${{ runner.temp }}/booklab-acp
+        run: |
+          python -m booklab ai install
+          python -m booklab ai verify
       - run: python -m build
       - run: python scripts/smoke_distribution.py dist
       - name: Install Linux distribution in a clean folder
         if: runner.os == 'Linux'
         run: |
-          python scripts/linux_release.py dist/*.whl dist/UNIVERSAL-BOOK-TO-SQL-LAB-0.3.0-Linux.tar.gz
+          python scripts/linux_release.py dist/*.whl dist/UNIVERSAL-BOOK-TO-SQL-LAB-0.4.0-Linux.tar.gz
           tar xzf dist/*Linux.tar.gz -C "$RUNNER_TEMP"
-          "$RUNNER_TEMP/booklab-0.3.0/install.sh" "$RUNNER_TEMP/linux-test"
+          "$RUNNER_TEMP/booklab-0.4.0/install.sh" "$RUNNER_TEMP/linux-test"
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/linux-test/bin/booklab" --version
           "$RUNNER_TEMP/linux-test/bin/python" -c 'from usfm_grammar import USFMParser; from pysword.modules import SwordModules'
@@ -33,8 +41,8 @@ jobs:
       - name: Build and verify Debian package
         if: runner.os == 'Linux'
         run: |
-          python scripts/linux_deb.py dist/*.whl universal-book-to-sql-lab_0.3.0_all.deb
-          sudo apt-get install -y ./universal-book-to-sql-lab_0.3.0_all.deb
+          python scripts/linux_deb.py dist/*.whl universal-book-to-sql-lab_0.4.0_all.deb
+          sudo apt-get install -y ./universal-book-to-sql-lab_0.4.0_all.deb
           ubsl-lab setup
           cd "$RUNNER_TEMP"
           ubsl-lab --version
@@ -42,7 +50,7 @@ jobs:
         if: runner.os == 'Linux'
         with:
           name: debian-all
-          path: universal-book-to-sql-lab_0.3.0_all.deb
+          path: universal-book-to-sql-lab_0.4.0_all.deb
   windows-distribution:
     runs-on: windows-latest
     steps:

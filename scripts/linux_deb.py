@@ -37,7 +37,7 @@ def build(wheel,out,parser_wheel=None):
         root=pathlib.Path(name)
         control=root/"DEBIAN";control.mkdir()
         (control/"control").write_bytes("""Package: universal-book-to-sql-lab
-Version: 0.3.0
+Version: 0.4.0
 Section: text
 Priority: optional
 Architecture: {arch}

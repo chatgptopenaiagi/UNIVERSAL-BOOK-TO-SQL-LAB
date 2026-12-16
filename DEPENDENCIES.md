@@ -26,3 +26,7 @@ The Windows package includes CPython, Tcl/Tk, SQLite, PyMuPDF and the Python lib
 | [EasyOCR](https://github.com/JaidedAI/EasyOCR) · Neural text detection and reading order | 1.7.2 | booklab instruments install easyocr, provision Latin OCR models | Apache-2.0. External. | INTEGRATED AND FUNCTIONALLY VERIFIED |
 
 GPL/AGPL/LGPL components retain the applicable source, license and modification obligations. For MPL-covered files retain their file-level license and provide required source. MIT, BSD and Apache components retain copyright notices and applicable attribution. Public domain and Unlicense declarations apply to the identified software. Dependencies embedded by upstream can carry additional terms. [Individual source and license references](docs/COMPUTATIONAL_INSTRUMENTS.md)
+
+## Optional research runtime
+
+The npm lock in miaumiau_ai/assets records exact versions, official package URLs and integrity digests for the adapter, Codex and native variants. The desktop and Python packages carry the lock and client code. Installing the adapter downloads platform-compatible dependencies into a private generation. The DejaVu Sans font accompanies the report writer with its license. [Compatibility and upstream sources](docs/ENGINE-COMPATIBILITY.md)

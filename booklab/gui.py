@@ -208,7 +208,15 @@ def launch():
     tree=panel.tree
     from .workbench import LibraryDesk
     desk=LibraryDesk(tabs,work,center,panel)
+    from .ai.gui import ResearchDesk
+    research=ResearchDesk(tabs,desk)
+    def open_research():
+        tabs.select(research.frame)
+        if desk.folder:research.choose("edition",desk.folder)
+    desk.open_research=open_research
+    desk.draw()
     def close_window():
+        research.close()
         panel.cancel.set()
         if panel.worker and panel.worker.is_alive():
             root.after(100,close_window)

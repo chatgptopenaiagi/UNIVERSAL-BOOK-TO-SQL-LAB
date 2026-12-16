@@ -47,14 +47,17 @@ def assemble(dest,launcher):
                 out=site/rel
                 out.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(src,out)
-    shutil.copytree(ROOT/"booklab",site/"booklab",ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+    for package in ("booklab","miaumiau_ai"):
+        shutil.copytree(ROOT/package,site/package,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     registry=runtime/"share/universal-book-to-sql-lab"
     registry.mkdir(parents=True)
     for name in ("catalog.json","upstream.json","computational-instruments.json","capabilities.json"):
         shutil.copyfile(ROOT/"registry"/name,registry/name)
     for item in ("LICENSE","README.md","THIRD_PARTY_NOTICES.md","DEPENDENCIES.md","SOFTWARE-BILL-OF-MATERIALS.json"):
         if (ROOT/item).is_file():shutil.copyfile(ROOT/item,dest/item)
-    for relative in ("docs/DOCLING_GPU.md", "docs/ro/DOCLING_GPU.md", "docs/de/DOCLING_GPU.md",
+    for relative in ("docs/AI-ASSISTANT.md","docs/ro/AI-ASSISTANT.md","docs/de/AI-ASSISTANT.md",
+                     "docs/AI-INSTALLATION.md","docs/AI-PRIVACY.md","docs/media/ai-research.png",
+                     "reports/AI-INTEGRATION-REPORT.md","docs/DOCLING_GPU.md", "docs/ro/DOCLING_GPU.md", "docs/de/DOCLING_GPU.md",
                      "reports/DOCLING-GPU.md", "reports/DOCLING-GPU-RESULTS.json", "reports/DOCLING-GPU-PACKAGES.json",
                      "reports/DOCLING-GPU-DISCOVERY.md"):
         target = dest/relative

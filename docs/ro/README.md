@@ -1,4 +1,7 @@
 # Laboratorul de conversie a cărților
+
+**v0.4.0** · [Asistentul de cercetare](AI-ASSISTANT.md)
+
 [Descărcări pentru versiunea 0.3.0](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/tag/v0.3.0)
 
 Pe Windows, extrageți arhiva portabilă și porniți **Universal Book to SQL Lab.exe**. Dacă folosiți fișierul EXE de distribuție, alegeți un dosar de extragere, apoi deschideți aplicația din acel dosar. În **Settings**, selectați **Română**. Documentația tehnică și unele controale ale instrumentelor sunt în engleză.

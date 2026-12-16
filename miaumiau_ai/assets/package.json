@@ -1,0 +1,1 @@
+{"name":"miaumiau-managed-acp","version":"0.4.0","private":true,"dependencies":{"@agentclientprotocol/codex-acp":"2.16.0","@openai/codex":"0.177.4"}}

@@ -26,7 +26,7 @@ def main(directory,builder):
         env.pop("PYTHONPATH",None)
         with ZipFile(portable) as zip:
             for n in zip.namelist():
-                if n.startswith("runtime/") and not n.startswith(("runtime/Lib/site-packages/booklab/","runtime/share/")):
+                if n.startswith("runtime/") and not n.startswith(("runtime/Lib/site-packages/booklab/","runtime/Lib/site-packages/miaumiau_ai/","runtime/share/")):
                     zip.extract(n,base)
         python=base/"runtime/python.exe";work=base/"fresh";work.mkdir()
         run([builder,"-I","-m","pip","--python",python,"install","--no-deps","--no-index",wheel],work,env)
@@ -35,10 +35,10 @@ def main(directory,builder):
         assert "tesseract" in tools and "docling" in tools
         cli=base/"runtime/Scripts/ubsl.exe"
         assert run([cli,"--version"],work,env)==ver
-        source=work/"local.txt";source.write_bytes("Originală. Grüße.".encode())
+        source=work/"local.txt";source.write_bytes("OriginalÄƒ. GrÃ¼ÃŸe.".encode())
         m=work/"edition.json";m.write_text(json.dumps(dict(id="wheel",title="Wheel",source="Authored fixture",language="mul",genre="literature")),encoding="utf-8")
         run([cli,"convert",source,m,work/"book"],work,env)
-        rows=json.loads(run([cli,"search",work/"book","Grüße"],work,env))
+        rows=json.loads(run([cli,"search",work/"book","GrÃ¼ÃŸe"],work,env))
         assert rows[0][1]==source.read_text(encoding="utf-8")
         with tarfile.open(sdist) as tar:
             paths=tar.getnames()

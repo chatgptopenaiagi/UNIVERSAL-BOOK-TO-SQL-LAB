@@ -12,10 +12,14 @@ from .packaging import convert, export_data, load_json, portable, verify, univer
 
 
 def main():
+    if sys.argv[1:2]==['ai']:
+        from .ai.cli import main as assistant
+        return assistant(sys.argv[2:])
     parser=argparse.ArgumentParser(prog="booklab",description="Convert, compare and verify local editions")
     from . import __version__
     parser.add_argument("--version",action="version",version=__version__)
     sub=parser.add_subparsers(dest="action",required=True)
+    sub.add_parser("ai",help="Research assistant, evidence and optional ACP setup")
     sub.add_parser("doctor")
     p=sub.add_parser("sources")
     p.add_argument("operation",choices=["list","search"]);p.add_argument("--language")

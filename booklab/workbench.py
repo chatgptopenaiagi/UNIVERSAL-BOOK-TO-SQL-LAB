@@ -267,6 +267,8 @@ class LibraryDesk:
     def draw(self):
         for parent in (self.nav,self.body):
             for w in parent.winfo_children():w.destroy()
+        if getattr(self,"open_research",None):
+            self.button(self.nav,("Research assistant","Asistent de cercetare","Forschungsassistent"),self.open_research)
         for i,labels in enumerate(PAGES):
             self.button(self.nav,labels,lambda n=i:self.page_open(n),style="Selected.TButton" if i==self.page else "TButton")
         ttk.Label(self.body,text=PAGES[self.page][self.lang],style="Title.TLabel").pack(anchor="w")

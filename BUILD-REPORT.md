@@ -1,3 +1,7 @@
+# Build history
+
+For v0.4.0 see the [research integration results](reports/AI-INTEGRATION-REPORT.md) and the downloadable build report and manifest. The following report documents the previous build.
+
 # Build and verification reports
 
 The v0.3.0 measurements cover GPU and CPU inference, reading quality, offline model use and the database round trips. The release includes the acceptance results for its distributable artifacts. [GPU verification](reports/DOCLING-GPU.md) · [Release build report](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/download/v0.3.0/BUILD-REPORT.md)

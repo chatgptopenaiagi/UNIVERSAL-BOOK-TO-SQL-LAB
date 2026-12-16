@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "universal-book-to-sql-lab"
-version = "0.3.0"
+version = "0.4.0"
 description = "Preserve, structure and verify books for offline readers and SQL servers"
 requires-python = ">=3.10"
 license = "MIT"
@@ -20,10 +20,15 @@ booklab = "booklab.cli:main"
 ubsl = "booklab.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["booklab*"]
+include = ["booklab*", "miaumiau_ai*"]
 
 [tool.setuptools.package-data]
+"booklab.ai" = ["DejaVuSans.ttf", "LICENSE_DEJAVU"]
+miaumiau_ai = ["assets/*.json"]
 booklab = ["*.sql", "installer_assets.json", "installer_estimates.json", "installer_path_samples.json", "docling_profile.json", "docling_models.json", "HaiolaConvert.cs"]
 
 [tool.setuptools.data-files]
 "share/universal-book-to-sql-lab" = ["registry/catalog.json", "registry/upstream.json", "registry/computational-instruments.json", "registry/capabilities.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

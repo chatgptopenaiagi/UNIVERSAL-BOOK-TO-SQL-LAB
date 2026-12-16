@@ -1,5 +1,8 @@
 # Bücher in durchsuchbare Datenbanken umwandeln
 
+**v0.4.0** · [KI-Forschungsassistent](AI-ASSISTANT.md)
+
+
 [Downloads für Version 0.3.0](https://github.com/chatgptopenaiagi/UNIVERSAL-BOOK-TO-SQL-LAB/releases/tag/v0.3.0)
 
 Entpacken Sie unter Windows das portable ZIP-Archiv und starten Sie **Universal Book to SQL Lab.exe**. Bei der selbstentpackenden EXE wählen Sie zuerst einen Zielordner und starten die Anwendung daraus. Wählen Sie unter **Settings** die Sprache **Deutsch**. Die technische Dokumentation und einzelne Instrumentenansichten verwenden Englisch.

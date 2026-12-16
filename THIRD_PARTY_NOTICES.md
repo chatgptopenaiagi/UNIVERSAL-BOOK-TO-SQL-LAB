@@ -13,3 +13,7 @@ The original laboratory code and project artwork are MIT licensed. The Windows a
 | Optional software and voices | The Windows download supplies the PDF, USFM, SWORD reader and SQLite libraries. Other OCR workers, external converters, database services, TTS engines and separately acquired model weights are installed by the operator. [Instrument-specific inventory](DEPENDENCIES.md) |
 
 To rebuild the project use the source archive, `pyproject.toml`, the build scripts and the exact source references in the SBOM. The Windows third-party source archive omits PyMuPDF upstream test documents. Its original unmodified sdist digest and upstream location are recorded in the source index. Changes to reading text must be reviewed before publishing a derivative.
+
+## Research interface
+
+The unchanged DejaVu Sans font is distributed with the Bitstream and Arev notices in [LICENSE_DEJAVU](booklab/ai/LICENSE_DEJAVU). The font file comes from the [Matplotlib v3.10.8 font distribution](https://github.com/matplotlib/matplotlib/tree/v3.10.8/lib/matplotlib/mpl-data/fonts/ttf). Optional Codex ACP, Codex and the ACP SDK are Apache-2.0 upstream projects. Node.js and the npm dependency tree retain their own licenses in the optional installation. External inference services and model weights have separate terms. The application and MIAUMIAU integration are independent projects. [Dependency matrix](docs/ENGINE-COMPATIBILITY.md)
